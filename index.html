@@ -134,6 +134,13 @@
       [data-mq="footer-legal"] { flex-direction: column !important; align-items: center !important; gap: 6px !important; text-align: center; }
     }
     #hero-photo { object-fit: cover; object-position: center 35%; }
+    @media (max-width: 768px) {
+      #top { min-height: 0 !important; height: auto !important; }
+      #top > picture { position: relative !important; inset: auto !important; display: block !important; width: 100% !important; margin: 64px 0 0 !important; aspect-ratio: 1200 / 774; order: -1; }
+      #hero-photo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center center !important; }
+      #hero-scrim { display: none !important; }
+      #top > div:first-of-type { flex: none !important; justify-content: flex-start !important; padding: 28px 22px 40px !important; gap: 16px !important; }
+    }
     [data-mq="field-strip"] { scrollbar-width: none; }
     [data-mq="field-strip"]::-webkit-scrollbar { display: none; }
     #dormer-open:focus-visible,
@@ -221,10 +228,10 @@
     </div>
   </div>
   <picture style="position:absolute; inset:0; z-index:0; display:block; margin:0;">
-    <source media="(max-width: 760px)" srcset="assets/hero-cape-1200.jpg">
+    <source media="(max-width: 768px)" srcset="assets/hero-cape-1200.jpg">
     <img id="hero-photo" src="assets/hero-cape-2400.jpg" alt="Finished Cwenar Construction renovation: white brick cape with new dormers and attached two-car garage addition." style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; display:block;">
   </picture>
-  <div aria-hidden="true" style="position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse 120% 85% at 50% 18%, rgba(15,29,51,.42) 0%, rgba(15,29,51,.62) 72%);"></div>
+  <div id="hero-scrim" aria-hidden="true" style="position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse 120% 85% at 50% 18%, rgba(15,29,51,.42) 0%, rgba(15,29,51,.62) 72%);"></div>
 </div>
 
 <!-- WHO WE ARE -->
