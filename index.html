@@ -65,7 +65,6 @@
       #nav-menu-wrap { top: 60px !important; left: 10px !important; }
       /* hero */
       #top { min-height: 100svh !important; }
-      #hero-photo { object-position: 18% center !important; }
       #top > div:first-of-type { padding: 104px 24px 44px !important; gap: 22px !important; }
       #hero-logo-static { width: min(350px, 87vw) !important; }
       #top h1 { font-size: 38px !important; line-height: 1.16 !important; white-space: normal !important; }
@@ -134,12 +133,12 @@
       [data-mq="footer-legal"] { flex-direction: column !important; align-items: center !important; gap: 6px !important; text-align: center; }
     }
     #hero-photo { object-fit: cover; object-position: center 35%; }
-    @media (max-width: 768px) {
-      #top { min-height: 0 !important; height: auto !important; }
-      #top > picture { position: relative !important; inset: auto !important; display: block !important; width: 100% !important; margin: 64px 0 0 !important; aspect-ratio: 1200 / 774; order: -1; }
-      #hero-photo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center center !important; }
-      #hero-scrim { display: none !important; }
-      #top > div:first-of-type { flex: none !important; justify-content: flex-start !important; padding: 28px 22px 40px !important; gap: 16px !important; }
+    @media (max-width: 767px) {
+      #top { background-image: radial-gradient(ellipse 120% 85% at 50% -20%, #1B3A6B 0%, #0F1D33 64%); }
+      #top > picture, #hero-scrim { display: none !important; }
+    }
+    @media (min-width: 768px) {
+      #field-cape { display: none !important; }
     }
     [data-mq="field-strip"] { scrollbar-width: none; }
     [data-mq="field-strip"]::-webkit-scrollbar { display: none; }
@@ -228,8 +227,8 @@
     </div>
   </div>
   <picture style="position:absolute; inset:0; z-index:0; display:block; margin:0;">
-    <source media="(max-width: 768px)" srcset="assets/hero-cape-1200.jpg">
-    <img id="hero-photo" src="assets/hero-cape-2400.jpg" alt="Finished Cwenar Construction renovation: white brick cape with new dormers and attached two-car garage addition." style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; display:block;">
+    <source media="(min-width: 768px)" srcset="assets/hero-cape-2400.jpg">
+    <img id="hero-photo" alt="Finished Cwenar Construction renovation: white brick cape with new dormers and attached two-car garage addition." style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; display:block;">
   </picture>
   <div id="hero-scrim" aria-hidden="true" style="position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse 120% 85% at 50% 18%, rgba(15,29,51,.42) 0%, rgba(15,29,51,.62) 72%);"></div>
 </div>
@@ -565,6 +564,14 @@
     </div>
     <div data-reveal>
       <div data-mq="field-strip" ref="{{ fieldStripRef }}" onScroll="{{ fieldScroll }}" style="display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px 6px 26px; -webkit-overflow-scrolling:touch;">
+        <figure id="field-cape" style="flex:0 0 auto; width:270px; margin:0; scroll-snap-align:start; background:#FDFCF9; border:1px solid #E0D8C6; border-radius:2px; padding:9px 9px 11px; box-shadow:0 12px 26px rgba(15,29,51,.10); transform:rotate(-1.2deg); transition:transform .25s ease, box-shadow .25s ease;" style-hover="transform:rotate(0deg) translateY(-6px); box-shadow:0 20px 38px rgba(15,29,51,.16);">
+          <div style="width:100%; aspect-ratio:4/3; position:relative;">
+            <img src="assets/hero-cape-1200.jpg" alt="Finished Cwenar Construction renovation: white brick cape with new dormers and attached two-car garage addition." loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%; display:block;">
+          </div>
+          <figcaption style="display:flex; align-items:baseline; gap:10px; padding:10px 3px 2px;">
+            <span style="font-size:10.5px; font-weight:600; letter-spacing:.14em; color:#6B6350;">WHITE CAPE RENOVATION &mdash; COMPLETED</span>
+          </figcaption>
+        </figure>
         <figure style="flex:0 0 auto; width:270px; margin:0; scroll-snap-align:start; background:#FDFCF9; border:1px solid #E0D8C6; border-radius:2px; padding:9px 9px 11px; box-shadow:0 12px 26px rgba(15,29,51,.10); transform:rotate(-1.1deg); transition:transform .25s ease, box-shadow .25s ease;" style-hover="transform:rotate(0deg) translateY(-6px); box-shadow:0 20px 38px rgba(15,29,51,.16);">
           <div style="width:100%; aspect-ratio:4/3; position:relative;">
             <img src="assets/field-01.jpg" alt="New-build farmhouse exterior with standing-seam metal roof — Bucks County, PA" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;">
@@ -1145,7 +1152,7 @@ class Component extends DCLogic {
     const el = this._fieldStripRef && this._fieldStripRef.current;
     if (!el) return;
     const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
-    const offs = Array.prototype.map.call(el.querySelectorAll('figure'), (f) => f.offsetLeft - pad);
+    const offs = Array.prototype.filter.call(el.querySelectorAll('figure'), (f) => f.getClientRects().length).map((f) => f.offsetLeft - pad);
     if (!offs.length) return;
     const max = el.scrollWidth - el.clientWidth;
     let cur = 0;
