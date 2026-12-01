@@ -257,27 +257,28 @@
       #walkthrough { padding: 58px 22px 62px !important; }
       #about { padding: 54px 22px 58px !important; }
       #contact { padding: 54px 22px 58px !important; }
-      [data-screen-label="Footer"] { padding: 28px 22px calc(96px + env(safe-area-inset-bottom)) !important; }
+      [data-screen-label="Footer"] { padding: 28px 22px 26px !important; }
       h2 { font-size: 34px !important; line-height: 1.12 !important; }
       /* readable body copy */
       #work [style*="color:#4A4638"], #work [style*="color:#5A5546"], #field [style*="color:#4A4638"], #about [style*="color:#4A4638"] { color: #36332B !important; }
       #walkthrough p { color: rgba(247,244,238,.9) !important; }
       #walkthrough p[style*="italic"] { color: rgba(247,244,238,.72) !important; }
       #contact [style*="color:rgba(247,244,238,.68)"] { color: rgba(247,244,238,.86) !important; }
-      /* hero + header: the call bar takes over */
-      [data-mq="nh-cta"] { display: none !important; }
-      [data-mq="nh-mobile"] > a[href^="tel:"] { display: none !important; }
-      .cw-callbar.cw-ph { display: grid; }
-      .cw-callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(11,22,40,.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(253,252,249,.12); }
-      .cw-callbar a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 2px; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
-      .cw-cb-call { color: #FDFCF9; border: 1px solid rgba(253,252,249,.4); }
-      .cw-cb-start { color: #0B1628; background: #A9873F; }
+      /* hero: the whole house on top, the headline below it on navy */
+      [data-mq="nh-hero"] { height: auto !important; min-height: 0 !important; padding-top: 58px; display: flex; flex-direction: column; background: #0B1628 !important; }
+      [data-mq="nh-hero"] img { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 10 / 7; object-position: 50% 50% !important; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 80%, transparent 100%); }
+      [data-mq="nh-hero"] > div[aria-hidden="true"] { display: none !important; }
+      [data-mq="nh-hero"] > .nh-wrap { height: auto !important; padding: 0 22px !important; margin-top: -30px; position: relative; }
+      [data-mq="nh-hero"] > .nh-wrap > div { padding: 0 0 40px !important; gap: 18px !important; }
+      [data-mq="nh-h1"] { font-size: 46px !important; line-height: 1.02 !important; text-shadow: none !important; }
       /* what we build */
       #work > div > [data-reveal]:first-child { gap: 10px !important; }
-      [data-mq="work-tabs"] { flex-direction: row !important; overflow-x: auto; gap: 8px !important; margin: 0 -22px !important; padding: 2px 22px 6px !important; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      [data-mq="work-tabs"]::-webkit-scrollbar { display: none; }
-      [data-mq="work-tabs"] > button { width: auto !important; flex: 0 0 auto !important; padding: 11px 18px !important; scroll-snap-align: start; scroll-margin-left: 22px; }
-      [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 16px !important; }
+      [data-mq="work-tabs"] { display: flex !important; flex-direction: row !important; gap: 0 !important; padding: 4px !important; border: 1px solid #CFC6B2; border-radius: 999px; background: #FFFFFF; }
+      [data-mq="work-tabs"] > button { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; padding: 11px 9px !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; transition: background-color .25s ease !important; }
+      [data-mq="work-tabs"] > button[aria-pressed="true"] { background: #0F1D33 !important; }
+      [data-mq="work-tabs"] > button > div:first-child { min-width: 0; }
+      [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 15px !important; white-space: nowrap; }
+      [data-mq="work-tabs"] > button[aria-pressed="true"] > div:first-child > div:first-child { color: #FDFCF9 !important; }
       #work-grid { gap: 18px !important; }
       #work-grid > div:nth-child(2) { margin: 0 -22px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
       #cw-dwg { padding: 18px 0 4px !important; }
@@ -318,6 +319,16 @@
       [data-mq="notes-panel"] { padding: 18px 16px !important; }
       [data-mq="notes-form"] { flex-direction: column !important; }
       [data-mq="notes-form"] > * { width: 100% !important; }
+      #cw-n-email { font-size: 16px !important; }
+      .cw-replay { width: 42px; height: 42px; margin-top: -15px; }
+      [data-mq="photo-panel"] > div { min-width: 0 !important; }
+      [data-mq="contact-info"] a[href^="tel:"] { padding: 6px 0; }
+    }
+    @media (max-width: 380px) {
+      [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 14px !important; }
+      [data-mq="work-tabs"] > button { padding: 11px 7px !important; }
+      .cw-st-name { font-size: 12px !important; white-space: nowrap; }
+      [data-mq="footer-brand"] > div > a { padding: 12px 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       #cw-dwg svg [data-amb] { display: none !important; }
@@ -390,7 +401,7 @@
       <a class="nh-link" href="#walkthrough">Walkthroughs</a>
       <a class="nh-link" href="#about">About</a>
     </nav>
-    <a data-mq="nh-phone" class="nh-link" href="tel:+12155006311" style="font-family:'Libre Caslon Text', Georgia, serif; font-size:17px; letter-spacing:.01em; text-transform:none; color:#FDFCF9; white-space:nowrap;">{{ phone }}</a>
+    <a data-mq="nh-phone" class="nh-link" href="tel:+12155006311" style="font-family:'Libre Caslon Text', Georgia, serif; font-size:17px; letter-spacing:.01em; text-transform:none; color:#FDFCF9; white-space:nowrap;">(215) 500-6311</a>
     <a data-mq="nh-cta-nav" class="nh-btn {{ navCta }}" href="#contact" style="min-height:44px; padding:0 22px; font-size:11.5px;">Contact</a>
     <div data-mq="nh-mobile" style="display:none; align-items:center; gap:6px;">
       <a href="tel:+12155006311" aria-label="Call Cwenar Construction" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; color:#C4A055;"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
@@ -409,7 +420,7 @@
     </nav>
     <div style="margin-top:32px; display:flex; flex-direction:column; gap:18px;">
       <a class="nh-btn nh-brass" href="#contact" onClick="{{ closeMenu }}">Start a project</a>
-      <a class="nh-menu-link" href="tel:+12155006311" onClick="{{ closeMenu }}" style="font-family:'Libre Caslon Display', Georgia, serif; font-size:30px; padding-top:8px;">{{ phone }}</a>
+      <a class="nh-menu-link" href="tel:+12155006311" onClick="{{ closeMenu }}" style="font-family:'Libre Caslon Display', Georgia, serif; font-size:30px; padding-top:8px;">(215) 500-6311</a>
     </div>
   </div>
 </sc-if>
@@ -461,23 +472,23 @@
     <div id="work-grid" data-motion="{{ drawMotion }}" data-reveal style="display:grid; grid-template-columns:400px 1fr; gap:28px; align-items:stretch;">
       <!-- selector -->
       <div data-mq="work-tabs" style="display:flex; flex-direction:column; gap:14px;">
-        <button type="button" onClick="{{ pickTab1 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab1Border }}; background:{{ tab1Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab1Shift }};" style-hover="border-color:#0F1D33;">
+        <button type="button" aria-pressed="{{ isTab1 }}" onClick="{{ pickTab1 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab1Border }}; background:{{ tab1Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab1Shift }};" style-hover="border-color:#0F1D33;">
           <div style="display:flex; flex-direction:column; gap:7px; flex:1;">
-            <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;">Whole-home renovation</div>
+            <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;"><span class="cw-dt">Whole-home renovation</span><span class="cw-ph">Renovation</span></div>
             <div style="font-family:'Libre Caslon Text', serif; font-size:14px; line-height:1.6; color:#5A5546;">The house taken back to its frame and rebuilt — plan, structure, systems, additions.</div>
           </div>
           <div style="font-size:16px; color:{{ tab1Num }}; transition:color .25s ease;">→</div>
         </button>
-        <button type="button" onClick="{{ pickTab0 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab0Border }}; background:{{ tab0Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab0Shift }};" style-hover="border-color:#0F1D33;">
+        <button type="button" aria-pressed="{{ isTab0 }}" onClick="{{ pickTab0 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab0Border }}; background:{{ tab0Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab0Shift }};" style-hover="border-color:#0F1D33;">
           <div style="display:flex; flex-direction:column; gap:7px; flex:1;">
-            <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;">Ground-up construction</div>
+            <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;"><span class="cw-dt">Ground-up construction</span><span class="cw-ph">New homes</span></div>
             <div style="font-family:'Libre Caslon Text', serif; font-size:14px; line-height:1.6; color:#5A5546;">Complete residences and their outbuildings, from excavation to keys.</div>
           </div>
           <div style="font-size:16px; color:{{ tab0Num }}; transition:color .25s ease;">→</div>
         </button>
-        <button type="button" onClick="{{ pickTab2 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab2Border }}; background:{{ tab2Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab2Shift }};" style-hover="border-color:#0F1D33;">
+        <button type="button" aria-pressed="{{ isTab2 }}" onClick="{{ pickTab2 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab2Border }}; background:{{ tab2Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab2Shift }};" style-hover="border-color:#0F1D33;">
           <div style="display:flex; flex-direction:column; gap:7px; flex:1;">
-            <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;">Kitchens, baths &amp; repairs</div>
+            <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;"><span class="cw-dt">Kitchens, baths &amp; repairs</span><span class="cw-ph">Kitchens &amp; baths</span></div>
             <div style="font-family:'Libre Caslon Text', serif; font-size:14px; line-height:1.6; color:#5A5546;">Single-room remodels and the fixes that keep a house sound.</div>
           </div>
           <div style="font-size:16px; color:{{ tab2Num }}; transition:color .25s ease;">→</div>
@@ -1006,7 +1017,7 @@
       <div style="font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.7; color:rgba(247,244,238,.68);">New builds, renovations, and repairs across Bucks County, the Main Line and New Jersey.</div>
       <div data-mq="contact-info" style="display:flex; flex-direction:column; gap:0; border-top:1px solid rgba(247,244,238,.16);">
         <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; padding:20px 0; border-bottom:1px solid rgba(247,244,238,.16);">
-          <a href="tel:+12155006311" style="font-family:'Libre Caslon Display', serif; font-size:30px; line-height:1.15; color:#F7F4EE;" style-hover="color:#C4A055;">{{ phone }}</a>
+          <a href="tel:+12155006311" style="font-family:'Libre Caslon Display', serif; font-size:30px; line-height:1.15; color:#F7F4EE;" style-hover="color:#C4A055;">(215) 500-6311</a>
           <span style="font-family:'Libre Caslon Text', serif; font-size:15px; color:rgba(247,244,238,.62);">Call or text</span>
         </div>
         <div style="padding:18px 0; border-bottom:1px solid rgba(247,244,238,.16); font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.6; color:#F7F4EE;">Based in New Hope, Pennsylvania</div>
@@ -1062,7 +1073,7 @@
           <div style="font-family:'Libre Caslon Display', serif; font-size:32px; line-height:1.2; color:#0F1D33;">Thank you{{ sentName }}.</div>
           <div style="font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.7; color:#4A4638;">Your note is in. We typically reply within a business day.</div>
           <div style="display:flex; align-items:center; gap:12px; border-top:1px solid #D9D2C2; padding-top:16px; width:100%;">
-            <div style="font-size:14.5px; font-weight:700; color:#0F1D33;">{{ phone }}</div>
+            <div style="font-size:14.5px; font-weight:700; color:#0F1D33;">(215) 500-6311</div>
             <div style="flex:1;"></div>
             <button type="button" onClick="{{ resetForm }}" style="font-family:'Archivo', sans-serif; background:none; border:none; cursor:pointer; font-size:11.5px; font-weight:700; letter-spacing:.16em; color:#A9873F; padding:0;" style-hover="color:#16305B;">SEND ANOTHER →</button>
           </div>
@@ -1139,10 +1150,6 @@
     </div>
   </div>
 </div>
-<div class="cw-ph cw-callbar" role="navigation" aria-label="Call or start a project">
-  <a class="cw-cb-call" href="{{ telHref }}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a1.9 1.9 0 0 1-2.1 1.9A16.6 16.6 0 0 1 4.7 5.6 1.9 1.9 0 0 1 6.6 3.5z" fill="none" stroke="#C4A055" stroke-width="1.6" stroke-linejoin="round"></path></svg>Call or text</a>
-  <a class="cw-cb-start" href="#contact">Start a project</a>
-</div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"typeface": {"editor": "enum", "options": ["Newsreader + Hanken Grotesk", "All sans (Archivo + Hanken)", "Caslon (current)"], "default": "Newsreader + Hanken Grotesk", "tsType": "string", "section": "Type"}, "phone": {"editor": "text", "default": "(215) 500-6311", "tsType": "string", "section": "Contact"}, "showAnnotations": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "explainOnHover": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "jobStages": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "ambientMotion": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "drawingMotion": {"editor": "enum", "options": ["Line draw (current)", "Quick reveal", "Still"], "default": "Quick reveal", "tsType": "string", "section": "Drawings"}}'>
 class Component extends DCLogic {
@@ -1157,6 +1164,12 @@ class Component extends DCLogic {
     if (!this._stagesOn() || this._reduced()) { this.setState({ stage: 4, hot: '' }); return; }
     this.setState({ stage: 1, hot: '' });
     this._stT = [[2, 1500], [3, 3000], [4, 4500]].map((p) => setTimeout(() => this.setState({ stage: p[0] }), p[1]));
+    // On a phone there is no hover, so once the build finishes the first point opens on its own to show the drawing can be tapped.
+    this._stT.push(setTimeout(() => {
+      if (window.innerWidth > 760 || !(this.props.explainOnHover ?? true) || this.state.hot) return;
+      const first = (this._dwgData().hots[String(this.state.tab)] || [])[0];
+      if (first) this.setState({ hot: first.k });
+    }, 5300));
   }
   _pickStage(n) { this._clearStages(); this.setState({ stage: n, hot: '' }); }
   _touched() { return Date.now() - (this._touchT || 0) < 900; }
@@ -1383,7 +1396,7 @@ class Component extends DCLogic {
     const motionPick = this.props.drawingMotion ?? 'Quick reveal';
     const motion = motionPick === 'Quick reveal' ? 'reveal' : (motionPick === 'Still' ? 'fade' : 'draw');
     return {
-      navBg: navSolid ? 'rgba(11,22,40,.97)' : 'rgba(11,22,40,0)',
+      navBg: navSolid ? 'rgba(11,22,40,1)' : 'rgba(11,22,40,0)',
       navLine: navSolid ? 'rgba(253,252,249,.1)' : 'rgba(253,252,249,0)',
       navH: this.state.solid ? '74px' : '96px',
       logoW: this.state.solid ? '96px' : '118px',
