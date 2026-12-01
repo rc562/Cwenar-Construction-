@@ -222,6 +222,7 @@
     .cw-hot:hover span, .cw-hot[data-on="1"] span { transform: scale(1.3); background: #0F1D33; }
     .cw-hot:focus-visible { outline: 2px solid #0F1D33; outline-offset: 0; border-radius: 50%; }
     @keyframes cwping { 0% { transform: scale(.55); opacity: .9; } 75%, 100% { transform: scale(1.7); opacity: 0; } }
+    .cw-callout, .cw-leader { display: none; }
     .cw-info { position: relative; border-top: 1px solid #ECE6D8; min-height: 78px; }
     .cw-info[data-stages="off"] { min-height: 0; border-top: 0; }
     .cw-note { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 28px 0 30px; background: #FFFFFF; border-left: 2px solid #A9873F; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
@@ -362,7 +363,7 @@
       [data-mq="work-tabs"] > button[aria-pressed="true"] { border-bottom-color: #A9873F !important; }
       [data-mq="work-tabs"] > button:focus-visible { outline: 2px solid #0F1D33; outline-offset: 4px; }
       #work { padding-top: 52px !important; }
-      .cw-svgbox { width: clamp(360px, calc((100vh - 420px) * 1.415), 820px); max-width: 100%; margin: 0 auto; }
+      .cw-svgbox { width: clamp(360px, calc((100vh - 420px) * 1.415), 820px); max-width: max(360px, calc(100% - 600px)); margin: 0 auto; }
       #cw-dwg { padding: 22px 28px 4px !important; }
       /* bottom bar: description on the left, build steps on the right, one row */
       #work-grid > .cw-panel { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(360px, 40%); }
@@ -372,12 +373,22 @@
       .cw-stages { width: 100%; box-sizing: border-box; padding: 16px 24px 14px 20px !important; gap: 14px !important; }
       .cw-note { left: 0 !important; right: 0 !important; width: auto !important; transform: none !important; padding: 0 22px 0 24px !important; }
       .cw-info[data-stages="off"] .cw-note { transform: none; width: auto; margin: 0 auto; max-width: 880px; }
+      .cw-note { display: none !important; }
+      .cw-info[data-stages="off"] { display: none !important; }
+      #cw-dwg { position: relative; }
+      .cw-callout { display: block !important; position: absolute; z-index: 3; box-sizing: border-box; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; }
+      .cw-leader { display: block !important; position: absolute; height: 0; border-top: 1px solid #A9873F; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+      #cw-dwg:not([data-hot=""]) .cw-callout { opacity: 1; transform: none; }
+      #cw-dwg:not([data-hot=""]) .cw-leader { opacity: 1; }
+      .cw-callout[data-mode="gutter"] { padding: 0; }
+      .cw-callout[data-mode="overlay"] { background: #FDFCF9; border: 1px solid #E0D9C8; border-top: 2px solid #A9873F; box-shadow: 0 16px 36px rgba(15,29,51,.14); padding: 14px 16px; }
     }
     @media (min-width: 761px) and (max-width: 1180px) {
       [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 19px !important; }
       [data-mq="work-tabs"] { gap: 8px 28px !important; }
       [data-mq="work-tabs"] .cw-dt { display: none !important; }
       [data-mq="work-tabs"] span.cw-ph { display: inline !important; }
+      .cw-st-name { font-size: 12.5px !important; white-space: nowrap; }
     }
     /* short browser windows: tighten the section so the whole thing fits */
     @media (min-width: 761px) and (max-height: 820px) {
@@ -830,6 +841,11 @@
               <button type="button" class="cw-hot" aria-label="{{ h.title }}" aria-pressed="{{ h.on }}" data-on="{{ h.onAttr }}" onMouseEnter="{{ h.enter }}" onMouseLeave="{{ h.leave }}" onTouchStart="{{ h.touch }}" onFocus="{{ h.focus }}" onBlur="{{ h.blur }}" onClick="{{ h.click }}" style="left:{{ h.x }}; top:{{ h.y }}; animation-delay:{{ h.delay }};"><span></span></button>
             </sc-for>
           </div>
+          <div class="cw-leader" aria-hidden="true" style="left:{{ ldL }}; top:{{ ldT }}; width:{{ ldW }};"></div>
+          <div class="cw-callout" data-mode="{{ coMode }}" aria-hidden="true" style="left:{{ coL }}; top:{{ coT }}; width:{{ coW }};">
+            <div style="font-family:'Libre Caslon Display', serif; font-size:21px; line-height:1.2; color:#0F1D33;">{{ noteTitle }}</div>
+            <div style="font-family:'Libre Caslon Text', serif; font-size:14.5px; line-height:1.6; color:#4A4638; margin-top:6px;">{{ noteBody }}</div>
+          </div>
         </div>
         <sc-if value="{{ infoOn }}" hint-placeholder-val="{{ true }}">
         <div class="cw-info" data-hot="{{ dwHot }}" data-stages="{{ dwStages }}">
@@ -1116,7 +1132,7 @@
             <textarea id="cw-f-project" rows="5" placeholder="What would you like to build or restore?" style="width:100%; box-sizing:border-box; font-family:'Archivo', sans-serif; font-size:14.5px; color:#0F1D33; background:#FFFFFF; border:1px solid #D8CFBA; border-radius:3px; padding:13px 14px; outline:none; resize:vertical; width:100%; min-width:0; box-sizing:border-box;" style-focus="border-color:#A9873F;"></textarea>
           </div>
           <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
-            <button type="button" onClick="{{ submitForm }}" style="font-family:'Archivo', sans-serif; background:#A9873F; color:#0F1D33; font-size:12.5px; font-weight:700; letter-spacing:.18em; padding:17px 30px; border:none; border-radius:3px; cursor:pointer; transition:background .2s ease;" style-hover="background:#C4A055;">REQUEST A SITE VISIT</button>
+            <button type="button" onClick="{{ submitForm }}" style="font-family:'Archivo', sans-serif; background:#A9873F; color:#0F1D33; font-size:12.5px; font-weight:700; letter-spacing:.18em; padding:17px 30px; border:none; border-radius:3px; cursor:pointer; transition:background .2s ease;" style-hover="background:#C4A055;">SEND</button>
             <sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}">
               <div style="font-size:12px; font-weight:600; letter-spacing:.06em; color:#A03A2C;">Please include your name and a way to reach you.</div>
             </sc-if>
@@ -1229,6 +1245,28 @@ class Component extends DCLogic {
     this.setState({ tab: t, svcClicked: true, stage: 4, hot: phone && first ? first.k : '' });
   }
   _touched() { return Date.now() - (this._touchT || 0) < 900; }
+  _place(k, el) {
+    // put the note in the white space beside the drawing, level with the dot, with a hairline to it
+    const D = document.getElementById('cw-dwg');
+    const S = D && D.querySelector('.cw-svgbox');
+    if (!D || !S || !el || !el.getBoundingClientRect) { this.setState({ hot: k }); return; }
+    const d = D.getBoundingClientRect(), sv = S.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2 - d.left, y = r.top + r.height / 2 - d.top;
+    const onLeft = (r.left + r.width / 2) < (sv.left + sv.width / 2);
+    const gut = onLeft ? sv.left - d.left : d.right - sv.right;
+    let co;
+    if (gut >= 230) {
+      const w = Math.min(280, gut - 48);
+      const cl = onLeft ? (sv.left - d.left) - 24 - w : (sv.right - d.left) + 24;
+      const ct = Math.max(10, Math.min(y - 14, d.height - 150));
+      const a = onLeft ? cl + w + 10 : x + 13, b = onLeft ? x - 13 : cl - 10;
+      co = { mode: 'gutter', l: cl, t: ct, w: w, ll: Math.min(a, b), lt: Math.round(ct + 13), lw: Math.max(0, Math.abs(b - a)), ly: y };
+    } else {
+      const w = Math.min(300, d.width - 32);
+      co = { mode: 'overlay', l: onLeft ? d.width - w - 16 : 16, t: 14, w: w, ll: 0, lt: 0, lw: 0, ly: 0 };
+    }
+    this.setState({ hot: k, co: co });
+  }
   _dwgData() {
     if (!this._dwg) this._dwg = { hots: {"0": [{"k": "t0-roof", "x": 276, "y": 132, "title": "Standing-seam roof", "body": "Metal panels joined by raised, interlocking seams, with no exposed fasteners. Built to last for decades."}, {"k": "t0-porch", "x": 205, "y": 264, "title": "Covered porch", "body": "A deep porch ties the house to the land around it."}, {"k": "t0-pool", "x": 565, "y": 301, "title": "Outbuildings, built as one", "body": "Barns, guest houses and pool houses, designed and built alongside the main house."}, {"k": "t0-site", "x": 450, "y": 392, "title": "Site work to keys", "body": "Excavation, foundation, framing and finishes, all under one contract."}], "1": [{"k": "t1-shell", "x": 520, "y": 168, "title": "The original shell stays", "body": "We keep the frame and the character that comes with it, then rebuild everything inside."}, {"k": "t1-beam", "x": 380, "y": 256, "title": "Bearing wall out, beam in", "body": "A new beam carries the floor above, so the rooms below can open into one."}, {"k": "t1-plan", "x": 504, "y": 352, "title": "The plan, rethought", "body": "Walls and stairs move to fit the way you actually live in the house."}, {"k": "t1-systems", "x": 232, "y": 326, "title": "New systems, end to end", "body": "Wiring, plumbing and HVAC replaced throughout, not patched onto what was there."}], "2": [{"k": "t2-cab", "x": 246, "y": 184, "title": "Shop-built cabinetry", "body": "Built to the room’s exact dimensions, so every inch of wall gets used."}, {"k": "t2-hood", "x": 512, "y": 168, "title": "A hood that’s ducted out", "body": "Vented outside, so smoke and cooking air actually leave the house."}, {"k": "t2-sink", "x": 402, "y": 290, "title": "The sink stays put", "body": "Keeping the sink where the plumbing already runs holds the budget down."}]}, stages: {"0": ["Site work", "Framed", "Closed in", "Finished"], "1": ["As found", "Opened up", "Framed", "Finished"], "2": ["As found", "Stripped", "Built", "Finished"]} };
     return this._dwg;
@@ -1386,12 +1424,12 @@ class Component extends DCLogic {
     const hots = (hoverOn && st === 4) ? list.map((h, i) => ({
       x: ((h.x - vb[0]) / vb[2] * 100).toFixed(2) + '%', y: ((h.y - vb[1]) / vb[3] * 100).toFixed(2) + '%',
       title: h.title, on: hotKey === h.k, onAttr: hotKey === h.k ? '1' : '0', delay: (0.15 + i * 0.12).toFixed(2) + 's',
-      enter: () => { if (!this._touched()) this.setState({ hot: h.k }); },
+      enter: (e) => { if (!this._touched()) this._place(h.k, e && e.currentTarget); },
       leave: () => { if (!this._touched() && this.state.hot === h.k) this.setState({ hot: '' }); },
-      focus: () => { if (!this._touched()) this.setState({ hot: h.k }); },
+      focus: (e) => { if (!this._touched()) this._place(h.k, e && e.currentTarget); },
       blur: () => { if (!this._touched() && this.state.hot === h.k) this.setState({ hot: '' }); },
       touch: () => { this._touchT = Date.now(); },
-      click: (e) => { if (e && e.stopPropagation) e.stopPropagation(); const tap = this._touched(); this.setState((s) => ({ hot: (tap && s.hot === h.k) ? '' : h.k })); }
+      click: (e) => { if (e && e.stopPropagation) e.stopPropagation(); const tap = this._touched(); if (tap) { this.setState((s) => ({ hot: s.hot === h.k ? '' : h.k })); } else { this._place(h.k, e && e.currentTarget); } }
     })) : [];
     const a = list.find((h) => h.k === hotKey);
     if (a) this._note = { title: a.title, body: a.body };
@@ -1402,6 +1440,9 @@ class Component extends DCLogic {
       dwBgClick: () => { if (this.state.hot) this.setState({ hot: '' }); },
       hots: hots,
       noteTitle: n.title, noteBody: n.body,
+      coMode: (this.state.co || {}).mode || 'gutter',
+      coL: Math.round((this.state.co || {}).l || 0) + 'px', coT: Math.round((this.state.co || {}).t || 0) + 'px', coW: Math.round((this.state.co || {}).w || 260) + 'px',
+      ldL: Math.round((this.state.co || {}).ll || 0) + 'px', ldT: Math.round((this.state.co || {}).ly || 0) + 'px', ldW: Math.round((this.state.co || {}).lw || 0) + 'px',
       stagesOn: stagesOn, infoOn: stagesOn || hoverOn,
       stageFill: ((st - 1) / 3 * 75).toFixed(2) + '%',
       stageList: (D.stages[String(t)] || []).map((nm, i) => ({
