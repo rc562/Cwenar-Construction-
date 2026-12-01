@@ -73,7 +73,7 @@
       #work > div > [data-reveal]:first-child, #ideas > div > [data-reveal]:first-child { gap: 12px !important; }
       /* what-we-build: pill tabs + panel */
       #work-grid { display: flex !important; flex-direction: column !important; gap: 16px !important; }
-      #work-grid > div:nth-child(2) { min-height: 0 !important; }
+      #work-grid > .cw-panel { min-height: 0 !important; }
       [data-mq="work-tabs"] { flex-direction: column !important; gap: 8px !important; }
       [data-mq="work-tabs"] > button { width: 100% !important; transform: none !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 0 !important; padding: 14px 12px !important; border-radius: 999px !important; box-sizing: border-box; }
       [data-mq="work-tabs"] > button > div:first-child { flex: none !important; gap: 0 !important; }
@@ -139,6 +139,12 @@
     @keyframes cwsettle { from { transform: scale(1.06); } to { transform: scale(1); } }
     @keyframes cwhero { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
     @media (max-width: 1100px) { [data-mq="nh-links"] { display: none !important; } }
+    @media (max-width: 820px) {
+      header[data-solid="0"] .nh-wrap { height: 96px !important; }
+      header[data-solid="0"] .nh-wrap > a img { width: 118px !important; }
+      header[data-solid="1"] .nh-wrap { height: 74px !important; }
+      header[data-solid="1"] .nh-wrap > a img { width: 96px !important; }
+    }
     @media (max-width: 820px) {
       [data-mq="nh-phone"], [data-mq="nh-cta-nav"] { display: none !important; }
       [data-mq="nh-mobile"] { display: flex !important; }
@@ -279,7 +285,7 @@
       [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 15px !important; white-space: nowrap; }
       [data-mq="work-tabs"] > button[aria-pressed="true"] > div:first-child > div:first-child { color: #FDFCF9 !important; }
       #work-grid { gap: 18px !important; }
-      #work-grid > div:nth-child(2) { margin: 0 -22px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
+      #work-grid > .cw-panel { margin: 0 -22px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
       #cw-dwg { padding: 18px 0 4px !important; }
       .cw-svgbox { width: 128%; margin-left: -14%; }
       #cw-dwg svg [data-anno] { display: none !important; }
@@ -289,7 +295,7 @@
       .cw-hot { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
       .cw-stages { padding: 16px 22px 14px; gap: 12px; }
       .cw-st-name { font-size: 12.5px !important; }
-      #work-grid > div:nth-child(2) > div:last-child { padding: 16px 22px 22px !important; }
+      #work-grid > .cw-panel > div:last-child { padding: 16px 22px 22px !important; }
       /* walkthroughs: shorter card, button after it */
       [data-mq="wt-grid"] { gap: 30px !important; }
       #walkthrough [data-mq="wt-grid"] > div:first-child { gap: 22px !important; }
@@ -345,6 +351,31 @@
     }
     [data-away] { transition: opacity .3s ease, visibility .3s ease, background-color .25s cubic-bezier(.2,.6,.2,1), border-color .25s cubic-bezier(.2,.6,.2,1); }
     [data-away="1"] { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* What we build: tabs beside the heading, drawing full width (desktop) */
+    @media (min-width: 761px) {
+      [data-mq="work-tabs"] { flex-direction: row !important; flex-wrap: wrap; gap: 10px 38px !important; padding-bottom: 6px; }
+      [data-mq="work-tabs"] > button { flex: none !important; padding: 0 0 12px !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; background: transparent !important; transform: none !important; gap: 0 !important; transition: border-color .25s ease !important; }
+      [data-mq="work-tabs"] > button > div:first-child { gap: 0 !important; }
+      [data-mq="work-tabs"] > button > div:first-child > div:nth-child(2), [data-mq="work-tabs"] > button > div:nth-child(2) { display: none !important; }
+      [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 22px !important; color: #8D8776 !important; transition: color .2s ease; white-space: nowrap; }
+      [data-mq="work-tabs"] > button:hover > div:first-child > div:first-child, [data-mq="work-tabs"] > button[aria-pressed="true"] > div:first-child > div:first-child { color: #0F1D33 !important; }
+      [data-mq="work-tabs"] > button[aria-pressed="true"] { border-bottom-color: #A9873F !important; }
+      [data-mq="work-tabs"] > button:focus-visible { outline: 2px solid #0F1D33; outline-offset: 4px; }
+      .cw-svgbox { width: 100%; max-width: 940px; margin: 0 auto; }
+      #cw-dwg { padding: 34px 28px 10px !important; }
+      .cw-stages { max-width: 940px; margin: 0 auto; box-sizing: border-box; }
+      .cw-note { left: 50% !important; right: auto !important; width: min(940px, 100%); transform: translateX(-50%); box-sizing: border-box; }
+      #work-grid > .cw-panel > div:last-child { padding: 22px max(28px, calc(50% - 442px)) 28px !important; }
+      .cw-info[data-stages="off"] .cw-note { transform: none; width: auto; margin: 0 auto; max-width: 940px; }
+    }
+    @media (min-width: 761px) and (max-width: 1180px) {
+      [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 19px !important; }
+      [data-mq="work-tabs"] { gap: 8px 28px !important; }
+    }
+    @media (max-width: 760px) {
+      [data-mq="work-head"] { flex-direction: column !important; align-items: stretch !important; gap: 18px !important; }
+    }
     @media (prefers-reduced-motion: reduce) {
       #cw-dwg svg [data-amb] { display: none !important; }
       .cw-hot, .cw-hot span::after { animation: none !important; opacity: 1; }
@@ -404,7 +435,7 @@
 </svg>
 
 <!-- NAV -->
-<header style="position:fixed; top:0; left:0; right:0; z-index:100; background:{{ navBg }}; border-bottom:1px solid {{ navLine }}; transition:background-color .35s cubic-bezier(.2,.6,.2,1), border-color .35s cubic-bezier(.2,.6,.2,1);">
+<header data-solid="{{ navSolidAttr }}" style="position:fixed; top:0; left:0; right:0; z-index:100; background:{{ navBg }}; border-bottom:1px solid {{ navLine }}; transition:background-color .35s cubic-bezier(.2,.6,.2,1), border-color .35s cubic-bezier(.2,.6,.2,1);">
   <div class="nh-wrap" style="height:{{ navH }}; display:flex; align-items:center; gap:clamp(20px,2.6vw,40px); transition:height .35s cubic-bezier(.2,.6,.2,1);">
     <a href="#top" aria-label="Cwenar Construction, home" style="display:flex; align-items:center; flex:none;">
       <img src="assets/cwenar-logo.png" alt="Cwenar Construction, General Contractor" width="900" height="471" style="width:{{ logoW }}; height:auto; display:block; transition:width .35s cubic-bezier(.2,.6,.2,1);">
@@ -479,13 +510,9 @@
 <!-- THE WORK -->
 <div id="work" data-screen-label="The work — explorer" style="background:#F7F4EE; padding:60px 48px 68px;">
   <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:30px;">
-    <div data-reveal style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
+    <div data-reveal data-mq="work-head" style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px 48px; flex-wrap:wrap;">
       <h2 style="margin:0; font-family:'Libre Caslon Display', serif; font-weight:400; font-size:50px; line-height:1.1; color:#0F1D33; max-width:560px; text-wrap:balance;">What we build</h2>
-    </div>
-
-    <div id="work-grid" data-motion="{{ drawMotion }}" data-reveal style="display:grid; grid-template-columns:400px 1fr; gap:28px; align-items:stretch;">
-      <!-- selector -->
-      <div data-mq="work-tabs" style="display:flex; flex-direction:column; gap:14px;">
+      <div data-mq="work-tabs" role="group" aria-label="What we build" style="display:flex; flex-direction:column; gap:14px;">
         <button type="button" aria-pressed="{{ isTab1 }}" onClick="{{ pickTab1 }}" style="font-family:'Archivo', sans-serif; text-align:left; cursor:pointer; border:1px solid {{ tab1Border }}; background:{{ tab1Bg }}; border-radius:4px; padding:26px 28px; display:flex; gap:22px; align-items:center; flex:1; transition:border-color .25s ease, background .25s ease, transform .25s ease; transform:{{ tab1Shift }};" style-hover="border-color:#0F1D33;">
           <div style="display:flex; flex-direction:column; gap:7px; flex:1;">
             <div style="font-family:'Libre Caslon Display', serif; font-size:25px; line-height:1.15; color:#0F1D33;"><span class="cw-dt">Whole-home renovation</span><span class="cw-ph">Renovation</span></div>
@@ -508,9 +535,11 @@
           <div style="font-size:16px; color:{{ tab2Num }}; transition:color .25s ease;">→</div>
         </button>
       </div>
+    </div>
 
+    <div id="work-grid" data-motion="{{ drawMotion }}" data-reveal style="display:block;">
       <!-- panel -->
-      <div style="background:#FFFFFF; border:1px solid #E0D9C8; border-radius:4px; display:flex; flex-direction:column; overflow:hidden; min-height:560px;">
+      <div class="cw-panel" style="background:#FFFFFF; border:1px solid #E0D9C8; border-radius:4px; display:flex; flex-direction:column; overflow:hidden;">
         <div id="cw-dwg" data-stages="{{ dwStages }}" data-stage="{{ dwStage }}" data-hover="{{ dwHover }}" data-amb="{{ dwAmb }}" data-hot="{{ dwHot }}" onClick="{{ dwBgClick }}" style="flex:1; padding:30px 22px 6px; display:flex; flex-direction:column; justify-content:center;">
           <div class="cw-svgbox" style="position:relative;">
             <sc-if value="{{ isTab0 }}" hint-placeholder-val="{{ false }}">
@@ -1411,8 +1440,9 @@ class Component extends DCLogic {
     return {
       navBg: navSolid ? 'rgba(11,22,40,1)' : 'rgba(11,22,40,0)',
       navLine: navSolid ? 'rgba(253,252,249,.1)' : 'rgba(253,252,249,0)',
-      navH: this.state.solid ? '74px' : '96px',
-      logoW: this.state.solid ? '96px' : '118px',
+      navH: this.state.solid ? '76px' : '120px',
+      logoW: this.state.solid ? '100px' : '168px',
+      navSolidAttr: this.state.solid ? '1' : '0',
       menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
       drawMotion: (this.props.jobStages ?? true) ? 'stage' : (motion === 'reveal' && this.state.svcClicked ? 'fade' : motion),
       ...this._livingVals(),
