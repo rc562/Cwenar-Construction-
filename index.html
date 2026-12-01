@@ -343,6 +343,8 @@
       [data-mq="ft-row"] { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; }
       [data-mq="ft-legal"] { flex-direction: column !important; }
     }
+    [data-away] { transition: opacity .3s ease, visibility .3s ease, background-color .25s cubic-bezier(.2,.6,.2,1), border-color .25s cubic-bezier(.2,.6,.2,1); }
+    [data-away="1"] { opacity: 0; visibility: hidden; pointer-events: none; }
     @media (prefers-reduced-motion: reduce) {
       #cw-dwg svg [data-amb] { display: none !important; }
       .cw-hot, .cw-hot span::after { animation: none !important; opacity: 1; }
@@ -414,10 +416,10 @@
       <a class="nh-link" href="#walkthrough">Walkthroughs</a>
       <a class="nh-link" href="#about">About</a>
     </nav>
-    <a data-mq="nh-phone" class="nh-link" href="tel:+12155006311" style="font-family:'Libre Caslon Text', Georgia, serif; font-size:17px; letter-spacing:.01em; text-transform:none; color:#FDFCF9; white-space:nowrap;">(215) 500-6311</a>
-    <a data-mq="nh-cta-nav" class="nh-btn {{ navCta }}" href="#contact" style="min-height:44px; padding:0 22px; font-size:11.5px;">Contact</a>
+    <a data-mq="nh-phone" data-away="{{ atContact }}" class="nh-link" href="tel:+12155006311" style="font-family:'Libre Caslon Text', Georgia, serif; font-size:17px; letter-spacing:.01em; text-transform:none; color:#FDFCF9; white-space:nowrap;">(215) 500-6311</a>
+    <a data-mq="nh-cta-nav" data-away="{{ atContact }}" class="nh-btn {{ navCta }}" href="#contact" style="min-height:44px; padding:0 22px; font-size:11.5px;">Contact</a>
     <div data-mq="nh-mobile" style="display:none; align-items:center; gap:6px;">
-      <a href="tel:+12155006311" aria-label="Call Cwenar Construction" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; color:#C4A055;"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+      <a href="tel:+12155006311" data-away="{{ atContact }}" aria-label="Call Cwenar Construction" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; color:#C4A055;"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
       <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="cw-menu" style="min-height:44px; padding:0 2px 0 12px; background:none; border:0; color:#FDFCF9; cursor:pointer; font-family:'Archivo', 'Helvetica Neue', Arial, sans-serif; font-weight:600; font-size:12px; letter-spacing:.2em; text-transform:uppercase;">{{ menuLabel }}</button>
     </div>
   </div>
@@ -1196,6 +1198,12 @@ class Component extends DCLogic {
     this._onScroll = () => {
       const sol = window.scrollY > 40;
       if (sol !== this.state.solid) this.setState({ solid: sol });
+      const ct = document.getElementById('contact');
+      if (ct) {
+        const r = ct.getBoundingClientRect(), vh = window.innerHeight;
+        const at = r.top < vh * 0.55 && r.bottom > vh * 0.35;
+        if (at !== !!this.state.atContact) this.setState({ atContact: at });
+      }
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
     this._onScroll();
@@ -1412,6 +1420,7 @@ class Component extends DCLogic {
       phone: this.props.phone ?? '(215) 500-6311',
       telHref: 'tel:+1' + String(this.props.phone ?? '(215) 500-6311').replace(/[^0-9]/g, '').slice(-10),
       navCta: this.state.solid ? 'nh-brass' : 'nh-ghost',
+      atContact: this.state.atContact ? '1' : '0',
       notesOpen: !this.state.notesDone, notesDone: this.state.notesDone, notesErr: this.state.notesErr,
       joinNotes: () => {
         const v = ((document.getElementById('cw-n-email') || {}).value || '').trim();
