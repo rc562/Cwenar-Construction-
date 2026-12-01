@@ -355,6 +355,8 @@
       [data-mq="ft-legal"] { flex-direction: column !important; align-items: flex-start !important; }
       [data-mq="ft-legal"] a { padding: 10px 0; }
     }
+    header[data-hide="1"] { transform: translateY(-100%); }
+    header[data-hide="1"]:focus-within { transform: none; }
     [data-away] { transition: opacity .3s ease, visibility .3s ease, background-color .25s cubic-bezier(.2,.6,.2,1), border-color .25s cubic-bezier(.2,.6,.2,1); }
     [data-away="1"] { opacity: 0; visibility: hidden; pointer-events: none; }
 
@@ -510,7 +512,7 @@
 </svg>
 
 <!-- NAV -->
-<header data-solid="{{ navSolidAttr }}" style="position:fixed; top:0; left:0; right:0; z-index:100; background:{{ navBg }}; border-bottom:1px solid {{ navLine }}; transition:background-color .35s cubic-bezier(.2,.6,.2,1), border-color .35s cubic-bezier(.2,.6,.2,1);">
+<header data-solid="{{ navSolidAttr }}" data-hide="{{ atFooter }}" style="position:fixed; top:0; left:0; right:0; z-index:100; background:{{ navBg }}; border-bottom:1px solid {{ navLine }}; transition:background-color .35s cubic-bezier(.2,.6,.2,1), border-color .35s cubic-bezier(.2,.6,.2,1), transform .45s cubic-bezier(.2,.6,.2,1);">
   <div class="nh-wrap" style="height:{{ navH }}; display:flex; align-items:center; gap:clamp(20px,2.6vw,40px); transition:height .35s cubic-bezier(.2,.6,.2,1);">
     <a href="#top" aria-label="Cwenar Construction, home" style="display:flex; align-items:center; flex:none;">
       <img src="assets/cwenar-logo.png" alt="Cwenar Construction, General Contractor" width="900" height="471" style="width:{{ logoW }}; height:auto; display:block; transition:width .35s cubic-bezier(.2,.6,.2,1);">
@@ -1333,7 +1335,7 @@
   <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
     <div data-mq="ft-top" style="display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, .7fr) minmax(0, 1.25fr); gap:56px; align-items:start;">
       <div style="display:flex; flex-direction:column; align-items:flex-start; gap:18px;">
-        <img src="assets/cwenar-logo.png" alt="Cwenar Construction" style="width:156px; height:auto; display:block;">
+        <img data-ft-logo src="assets/cwenar-logo.png" alt="Cwenar Construction" style="width:156px; height:auto; display:block;">
         <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:rgba(247,244,238,.72); max-width:34ch; text-wrap:pretty;">Building across Pennsylvania and New Jersey since 1995.</div>
         <div style="font-family:'Libre Caslon Text', serif; font-size:14px; line-height:1.6; color:rgba(247,244,238,.5);">Licensed and insured in Pennsylvania and New Jersey</div>
       </div>
@@ -1446,6 +1448,11 @@ class Component extends DCLogic {
         const r = ct.getBoundingClientRect(), vh = window.innerHeight;
         const at = r.top < vh * 0.55 && r.bottom > vh * 0.35;
         if (at !== !!this.state.atContact) this.setState({ atContact: at });
+      }
+      const fl = document.querySelector('[data-ft-logo]');
+      if (fl) {
+        const af = fl.getBoundingClientRect().top < window.innerHeight - 8;
+        if (af !== !!this.state.atFooter) this.setState({ atFooter: af });
       }
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
@@ -1687,6 +1694,7 @@ class Component extends DCLogic {
       telHref: 'tel:+1' + String(this.props.phone ?? '(215) 500-6311').replace(/[^0-9]/g, '').slice(-10),
       navCta: this.state.solid ? 'nh-brass' : 'nh-ghost',
       atContact: this.state.atContact ? '1' : '0',
+      atFooter: this.state.atFooter && !this.state.menuOpen ? '1' : '0',
       notesOpen: !this.state.notesDone, notesDone: this.state.notesDone, notesErr: this.state.notesErr,
       joinNotes: () => {
         const v = ((document.getElementById('cw-n-email') || {}).value || '').trim();
