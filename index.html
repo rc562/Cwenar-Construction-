@@ -257,7 +257,6 @@
       #walkthrough { padding: 58px 22px 62px !important; }
       #about { padding: 54px 22px 58px !important; }
       #contact { padding: 54px 22px 58px !important; }
-      [data-screen-label="Footer"] { padding: 28px 22px 26px !important; }
       h2 { font-size: 34px !important; line-height: 1.12 !important; }
       /* readable body copy */
       #work [style*="color:#4A4638"], #work [style*="color:#5A5546"], #field [style*="color:#4A4638"], #about [style*="color:#4A4638"] { color: #36332B !important; }
@@ -329,6 +328,21 @@
       [data-mq="work-tabs"] > button { padding: 11px 7px !important; }
       .cw-st-name { font-size: 12px !important; white-space: nowrap; }
       [data-mq="footer-brand"] > div > a { padding: 12px 4px; }
+    }
+
+    [data-mq="ft-form"]:focus-within { border-bottom-color: #C4A055 !important; }
+    @media (max-width: 900px) {
+      [data-mq="ft-top"] { grid-template-columns: minmax(0, 1fr) !important; gap: 44px !important; align-items: start !important; }
+      [data-mq="ft-top"] > div:last-child { justify-self: start !important; max-width: none !important; }
+    }
+    @media (max-width: 760px) {
+      [data-screen-label="Footer"] { padding: 52px 22px 30px !important; }
+      [data-screen-label="Footer"] > div { gap: 40px !important; }
+      [data-mq="ft-links"] { gap: 4px 22px !important; }
+      [data-mq="ft-links"] > a { padding: 13px 0; }
+      [data-mq="ft-row"] { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; }
+      [data-mq="ft-row"] > a[href^="tel:"] { padding: 9px 0; }
+      [data-mq="ft-legal"] { flex-direction: column !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       #cw-dwg svg [data-amb] { display: none !important; }
@@ -1100,53 +1114,47 @@
   <input type="text" name="bot-field">
 </form>
 <!-- FOOTER -->
-<div data-screen-label="Footer" style="background:#0B1628; padding:40px 48px 22px; border-top:1px solid rgba(247,244,238,.1);">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:22px;">
-    <div data-mq="footer-cards" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px;">
-    <div data-mq="notes-panel" style="border:1px solid rgba(247,244,238,.16); border-radius:6px; padding:22px 28px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
-      <div style="font-family:'Libre Caslon Display', serif; font-size:30px; line-height:1.2; color:#F7F4EE; text-wrap:balance;">Notes from the field</div>
-      <div style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.7; color:rgba(247,244,238,.66); max-width:56ch; text-wrap:pretty;">Once a month: what we&rsquo;re seeing on jobs, building trends worth knowing, and local news for homeowners.</div>
-      <sc-if value="{{ notesOpen }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-          <div data-mq="notes-form" style="display:flex; gap:10px;">
-            <input id="cw-n-email" type="email" autocomplete="email" aria-label="Email address" placeholder="Your email" style="flex:1; min-width:0; box-sizing:border-box; font-family:'Archivo', sans-serif; font-size:15px; color:#F7F4EE; background:rgba(247,244,238,.06); border:1px solid rgba(247,244,238,.28); border-radius:3px; padding:13px 14px; outline:none;">
-            <button type="button" onClick="{{ joinNotes }}" style="flex:none; font-family:'Archivo', sans-serif; background:#A9873F; color:#0F1D33; font-size:11.5px; font-weight:700; letter-spacing:.16em; padding:15px 24px; border:none; border-radius:3px; cursor:pointer; transition:background .2s ease;" style-hover="background:#C4A055;">SIGN UP</button>
+<div data-screen-label="Footer" style="background:#0B1628; border-top:1px solid rgba(247,244,238,.1); padding:68px 48px 30px;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:52px;">
+    <div data-mq="ft-top" style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:64px; align-items:end;">
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:20px;">
+        <img src="assets/cwenar-logo.png" alt="Cwenar Construction" style="width:150px; height:auto; display:block;">
+        <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:rgba(247,244,238,.62); max-width:34ch; text-wrap:pretty;">Building in New Hope and the river towns of Bucks County since 1995.</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; max-width:520px; width:100%; justify-self:end;">
+        <div style="font-family:'Libre Caslon Display', serif; font-size:28px; line-height:1.2; color:#F7F4EE;">Notes from the field</div>
+        <div style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.65; color:rgba(247,244,238,.62); text-wrap:pretty;">Once a month: what we&rsquo;re seeing on jobs, building trends worth knowing, and local news for homeowners.</div>
+        <sc-if value="{{ notesOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <div data-mq="ft-form" style="display:flex; align-items:center; gap:20px; border-bottom:1px solid rgba(247,244,238,.32); transition:border-color .2s ease;">
+              <input id="cw-n-email" type="email" autocomplete="email" aria-label="Email address" placeholder="Your email" style="flex:1; min-width:0; box-sizing:border-box; font-family:'Archivo', sans-serif; font-size:16px; color:#F7F4EE; background:transparent; border:0; padding:13px 0; outline:none;">
+              <button type="button" onClick="{{ joinNotes }}" style="flex:none; background:none; border:0; padding:13px 0; cursor:pointer; font-family:'Archivo', sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; color:#C4A055; transition:color .2s ease;" style-hover="color:#F7F4EE;">SIGN UP &rarr;</button>
+            </div>
+            <sc-if value="{{ notesErr }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:13px; color:#E8B29F;">Please enter a valid email address.</div>
+            </sc-if>
           </div>
-          <sc-if value="{{ notesErr }}" hint-placeholder-val="{{ false }}">
-            <div style="font-size:13px; color:#E8B29F;">Please enter a valid email address.</div>
-          </sc-if>
-        </div>
-      </sc-if>
-      <sc-if value="{{ notesDone }}" hint-placeholder-val="{{ false }}">
-        <div style="font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.6; color:#F7F4EE; animation:cwrise .5s ease both;">You&rsquo;re on the list. Thanks for reading.</div>
-      </sc-if>
-    </div>
-    <div data-mq="photo-panel" style="border:1px solid rgba(247,244,238,.16); border-radius:6px; padding:22px 28px; display:flex; align-items:center; gap:32px; flex-wrap:wrap;">
-      <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-width:300px;">
-        <div style="font-family:'Libre Caslon Display', serif; font-size:30px; line-height:1.2; color:#F7F4EE; text-wrap:balance;">Did we build your house?</div>
-        <div style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.7; color:rgba(247,244,238,.66); max-width:56ch; text-wrap:pretty;">Thirty years of projects — and not nearly enough pictures of them. If you live in one, a phone snapshot of how it looks today would mean a lot. We&rsquo;ll do the rest.</div>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:12px; align-items:stretch;">
-        <a href="sms:+12155006311?&amp;body=Hi%20Bob%20%E2%80%94%20photos%20of%20our%20Cwenar%20project%3A" style="background:#A9873F; color:#0F1D33; text-align:center; font-size:11.5px; font-weight:700; letter-spacing:.16em; padding:15px 28px; border-radius:3px; transition:background .2s ease; white-space:nowrap;" style-hover="background:#C4A055; color:#0F1D33;">SUBMIT PHOTOS</a>
+        </sc-if>
+        <sc-if value="{{ notesDone }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:8px; padding:13px 0; border-bottom:1px solid rgba(247,244,238,.32); font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.6; color:#F7F4EE; animation:cwrise .5s ease both;">You&rsquo;re on the list. Thanks for reading.</div>
+        </sc-if>
       </div>
     </div>
-    </div>
-    <div data-mq="footer-brand" style="display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;">
-      <img src="assets/cwenar-logo.png" alt="Cwenar Construction" style="width:148px; height:auto;">
-      <div style="display:flex; align-items:center; gap:30px;">
-        <a href="#work" style="font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.6);" style-hover="color:#FFFFFF;">WORK</a>
-        <a href="#walkthrough" style="font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.6);" style-hover="color:#FFFFFF;">WALKTHROUGHS</a>
-        <a href="#about" style="font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.6);" style-hover="color:#FFFFFF;">ABOUT</a>
-        <a href="#contact" style="font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.6);" style-hover="color:#FFFFFF;">CONTACT</a>
+    <div style="border-top:1px solid rgba(247,244,238,.12); padding-top:24px; display:flex; flex-direction:column; gap:16px;">
+      <div data-mq="ft-row" style="display:flex; justify-content:space-between; align-items:center; gap:20px 40px; flex-wrap:wrap;">
+        <nav aria-label="Footer" data-mq="ft-links" style="display:flex; align-items:center; gap:30px; flex-wrap:wrap;">
+          <a href="#field" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">WORK</a>
+          <a href="#work" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">WHAT WE BUILD</a>
+          <a href="#walkthrough" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">WALKTHROUGHS</a>
+          <a href="#about" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">ABOUT</a>
+          <a href="#contact" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">CONTACT</a>
+        </nav>
+        <a href="tel:+12155006311" style="font-family:'Libre Caslon Display', serif; font-size:21px; line-height:1.2; color:#F7F4EE;" style-hover="color:#C4A055;">(215) 500-6311</a>
       </div>
-    </div>
-    <div data-mq="footer-legal" style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid rgba(247,244,238,.1); padding-top:13px; flex-wrap:wrap;">
-      <div style="display:flex; align-items:center; gap:14px;">
-        
-        
-        <div style="font-size:13px; color:rgba(247,244,238,.55);">© 2026 Cwenar Construction · New Hope, Pennsylvania</div>
+      <div data-mq="ft-legal" style="display:flex; justify-content:space-between; gap:8px 24px; flex-wrap:wrap; font-size:13px; line-height:1.6; color:rgba(247,244,238,.5);">
+        <div>&copy; 2026 Cwenar Construction &middot; New Hope, Pennsylvania</div>
+        <div>Licensed and insured in Pennsylvania and New Jersey</div>
       </div>
-      <div style="font-size:13px; color:rgba(247,244,238,.55);">Licensed and insured in Pennsylvania and New Jersey</div>
     </div>
   </div>
 </div>
