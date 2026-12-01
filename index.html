@@ -287,7 +287,6 @@
       #work-grid { gap: 18px !important; }
       #work-grid > .cw-panel { margin: 0 -22px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
       #cw-dwg { padding: 18px 0 4px !important; }
-      .cw-svgbox { width: 128%; margin-left: -14%; }
       #cw-dwg svg [data-anno] { display: none !important; }
       .cw-info { min-height: 0; }
       .cw-note { position: static !important; display: none !important; margin: 0 22px 16px; padding: 12px 16px 13px !important; background: #F7F4EE; border-top: 0 !important; }
@@ -362,12 +361,14 @@
       [data-mq="work-tabs"] > button:hover > div:first-child > div:first-child, [data-mq="work-tabs"] > button[aria-pressed="true"] > div:first-child > div:first-child { color: #0F1D33 !important; }
       [data-mq="work-tabs"] > button[aria-pressed="true"] { border-bottom-color: #A9873F !important; }
       [data-mq="work-tabs"] > button:focus-visible { outline: 2px solid #0F1D33; outline-offset: 4px; }
-      .cw-svgbox { width: 100%; max-width: 940px; margin: 0 auto; }
-      #cw-dwg { padding: 34px 28px 10px !important; }
-      .cw-stages { max-width: 940px; margin: 0 auto; box-sizing: border-box; }
-      .cw-note { left: 50% !important; right: auto !important; width: min(940px, 100%); transform: translateX(-50%); box-sizing: border-box; }
-      #work-grid > .cw-panel > div:last-child { padding: 22px max(28px, calc(50% - 442px)) 28px !important; }
-      .cw-info[data-stages="off"] .cw-note { transform: none; width: auto; margin: 0 auto; max-width: 940px; }
+      #work { padding-top: 52px !important; }
+      .cw-svgbox { width: clamp(400px, calc((100vh - 440px) * 1.415), 860px); max-width: 100%; margin: 0 auto; }
+      #cw-dwg { padding: 22px 28px 4px !important; }
+      .cw-stages { max-width: 880px; margin: 0 auto; box-sizing: border-box; padding-top: 14px !important; padding-bottom: 14px !important; }
+      .cw-info { min-height: 72px !important; }
+      .cw-note { left: 50% !important; right: auto !important; width: min(880px, 100%); transform: translateX(-50%); box-sizing: border-box; }
+      #work-grid > .cw-panel > div:last-child { padding: 18px max(28px, calc(50% - 412px)) 22px !important; }
+      .cw-info[data-stages="off"] .cw-note { transform: none; width: auto; margin: 0 auto; max-width: 880px; }
     }
     @media (min-width: 761px) and (max-width: 1180px) {
       [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 19px !important; }
@@ -537,13 +538,13 @@
       </div>
     </div>
 
-    <div id="work-grid" data-motion="{{ drawMotion }}" data-reveal style="display:block;">
+    <div id="work-grid" data-motion="{{ drawMotion }}" style="display:block;">
       <!-- panel -->
       <div class="cw-panel" style="background:#FFFFFF; border:1px solid #E0D9C8; border-radius:4px; display:flex; flex-direction:column; overflow:hidden;">
         <div id="cw-dwg" data-stages="{{ dwStages }}" data-stage="{{ dwStage }}" data-hover="{{ dwHover }}" data-amb="{{ dwAmb }}" data-hot="{{ dwHot }}" onClick="{{ dwBgClick }}" style="flex:1; padding:30px 22px 6px; display:flex; flex-direction:column; justify-content:center;">
           <div class="cw-svgbox" style="position:relative;">
             <sc-if value="{{ isTab0 }}" hint-placeholder-val="{{ false }}">
-              <svg viewBox="0 0 760 440" style="width:100%; height:auto; display:block; overflow:visible;" aria-hidden="true">
+              <svg viewBox="{{ dwVB }}" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
                 <g data-amb="1" fill="#EBD49A" stroke="none">
                   <rect class="cw-amb cw-g1" x="185" y="207" width="46" height="44"></rect>
                   <rect class="cw-amb cw-g3" x="267" y="207" width="46" height="44"></rect>
@@ -659,7 +660,7 @@
               </svg>
             </sc-if>
             <sc-if value="{{ isTab1 }}" hint-placeholder-val="{{ true }}">
-              <svg viewBox="0 0 760 440" style="width:100%; height:auto; display:block; overflow:visible;" aria-hidden="true">
+              <svg viewBox="{{ dwVB }}" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
                 <g data-part="t1-none"><line x1="30" y1="392" x2="730" y2="392" stroke="#16305B" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .05s forwards;"></line><line x1="30" y1="398" x2="730" y2="398" stroke="#16305B" stroke-width="1" opacity="0.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .15s forwards;"></line></g>
                 <g data-part="t1-shell">
                   <path d="M180,392 L180,208 L380,80 L580,208 L580,392" fill="none" stroke="#93A9C6" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw 1.1s ease .25s forwards;"></path>
@@ -721,7 +722,7 @@
               </svg>
             </sc-if>
             <sc-if value="{{ isTab2 }}" hint-placeholder-val="{{ false }}">
-              <svg viewBox="0 0 760 440" style="width:100%; height:auto; display:block; overflow:visible;" aria-hidden="true">
+              <svg viewBox="{{ dwVB }}" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
                 <g data-part="t2-none"><line x1="30" y1="392" x2="730" y2="392" stroke="#16305B" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .05s forwards;"></line><line x1="30" y1="398" x2="730" y2="398" stroke="#16305B" stroke-width="1" opacity="0.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .15s forwards;"></line></g>
                 <line x1="140" y1="96" x2="620" y2="96" stroke="#16305B" stroke-width="1.8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .7s ease .25s forwards;"></line>
                 <path d="M140,96 L140,392 M620,96 L620,392" fill="none" stroke="#16305B" stroke-width="1.8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .4s forwards;"></path>
@@ -840,13 +841,13 @@
         </sc-if>
         <div style="padding:22px 28px 26px; border-top:1px solid #ECE6D8; display:flex; flex-direction:column; gap:14px;">
           <sc-if value="{{ isTab0 }}" hint-placeholder-val="{{ false }}">
-            <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:#4A4638;"><span class="cw-dt">Complete residences carried from site work to keys under one contract — and, where the property calls for it, the full program around them: barns, guest houses, pool houses, drives, and terraces, built as one composition.</span><span class="cw-ph">Complete homes from site work to keys under one contract, along with the barns, guest houses and pool houses around them.</span></div>
+            <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:#4A4638;">Complete homes from site work to keys under one contract, along with the barns, guest houses and pool houses around them.</div>
           </sc-if>
           <sc-if value="{{ isTab1 }}" hint-placeholder-val="{{ true }}">
-            <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:#4A4638;"><span class="cw-dt">The largest share of our work. The house comes back to its frame; the plan is rethought room by room; bearing walls move, steel goes in, wiring, plumbing, and HVAC are replaced end to end — and additions go up where the plan needs room. Families usually move out; what they move back into is a different house inside the one they bought.</span><span class="cw-ph">The largest share of our work. The house comes back to its frame and is rebuilt inside: a new plan, new structure and new systems.</span></div>
+            <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:#4A4638;">The largest share of our work. The house comes back to its frame and is rebuilt inside: a new plan, new structure and new systems.</div>
           </sc-if>
           <sc-if value="{{ isTab2 }}" hint-placeholder-val="{{ false }}">
-            <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:#4A4638;"><span class="cw-dt">Kitchens, bathrooms, porches, water damage, structural corrections — single rooms and smaller projects, run by the same crew and to the same standard as the big work.</span><span class="cw-ph">Kitchens, baths, porches and repairs, run by the same crew and to the same standard as the big work.</span></div>
+            <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:#4A4638;">Kitchens, baths, porches and repairs, run by the same crew and to the same standard as the big work.</div>
           </sc-if>
         </div>
       </div>
@@ -1199,15 +1200,22 @@ class Component extends DCLogic {
     this._clearStages();
     if (!this._stagesOn() || this._reduced()) { this.setState({ stage: 4, hot: '' }); return; }
     this.setState({ stage: 1, hot: '' });
-    this._stT = [[2, 1500], [3, 3000], [4, 4500]].map((p) => setTimeout(() => this.setState({ stage: p[0] }), p[1]));
+    this._stT = [[2, 850], [3, 1700], [4, 2550]].map((p) => setTimeout(() => this.setState({ stage: p[0] }), p[1]));
     // On a phone there is no hover, so once the build finishes the first point opens on its own to show the drawing can be tapped.
     this._stT.push(setTimeout(() => {
       if (window.innerWidth > 760 || !(this.props.explainOnHover ?? true) || this.state.hot) return;
       const first = (this._dwgData().hots[String(this.state.tab)] || [])[0];
       if (first) this.setState({ hot: first.k });
-    }, 5300));
+    }, 3100));
   }
   _pickStage(n) { this._clearStages(); this.setState({ stage: n, hot: '' }); }
+  _showTab(t) {
+    // a category click shows the finished drawing right away; on a phone its first point opens too
+    this._clearStages();
+    const first = (this._dwgData().hots[String(t)] || [])[0];
+    const phone = window.innerWidth <= 760 && (this.props.explainOnHover ?? true);
+    this.setState({ tab: t, svcClicked: true, stage: 4, hot: phone && first ? first.k : '' });
+  }
   _touched() { return Date.now() - (this._touchT || 0) < 900; }
   _dwgData() {
     if (!this._dwg) this._dwg = { hots: {"0": [{"k": "t0-roof", "x": 276, "y": 132, "title": "Standing-seam roof", "body": "Metal panels joined by raised, interlocking seams, with no exposed fasteners. Built to last for decades."}, {"k": "t0-porch", "x": 205, "y": 264, "title": "Covered porch", "body": "A deep porch ties the house to the land around it."}, {"k": "t0-pool", "x": 565, "y": 301, "title": "Outbuildings, built as one", "body": "Barns, guest houses and pool houses, designed and built alongside the main house."}, {"k": "t0-site", "x": 450, "y": 392, "title": "Site work to keys", "body": "Excavation, foundation, framing and finishes, all under one contract."}], "1": [{"k": "t1-shell", "x": 520, "y": 168, "title": "The original shell stays", "body": "We keep the frame and the character that comes with it, then rebuild everything inside."}, {"k": "t1-beam", "x": 380, "y": 256, "title": "Bearing wall out, beam in", "body": "A new beam carries the floor above, so the rooms below can open into one."}, {"k": "t1-plan", "x": 504, "y": 352, "title": "The plan, rethought", "body": "Walls and stairs move to fit the way you actually live in the house."}, {"k": "t1-systems", "x": 232, "y": 326, "title": "New systems, end to end", "body": "Wiring, plumbing and HVAC replaced throughout, not patched onto what was there."}], "2": [{"k": "t2-cab", "x": 246, "y": 184, "title": "Shop-built cabinetry", "body": "Built to the room’s exact dimensions, so every inch of wall gets used."}, {"k": "t2-hood", "x": 512, "y": 168, "title": "A hood that’s ducted out", "body": "Vented outside, so smoke and cooking air actually leave the house."}, {"k": "t2-sink", "x": 402, "y": 290, "title": "The sink stays put", "body": "Keeping the sink where the plumbing already runs holds the budget down."}]}, stages: {"0": ["Site work", "Framed", "Closed in", "Finished"], "1": ["As found", "Opened up", "Framed", "Finished"], "2": ["As found", "Stripped", "Built", "Finished"]} };
@@ -1240,7 +1248,7 @@ class Component extends DCLogic {
     if (grid && 'IntersectionObserver' in window) {
       this._drawIO = new IntersectionObserver((entries) => {
         entries.forEach((en) => { if (en.isIntersecting) { en.target.setAttribute('data-inview', '1'); this._drawIO.disconnect(); this._playStages(); } });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.2 });
       this._drawIO.observe(grid);
     } else if (grid) {
       grid.setAttribute('data-inview', '1');
@@ -1362,8 +1370,9 @@ class Component extends DCLogic {
     const st = stagesOn ? this.state.stage : 4;
     const hotKey = this.state.hot || '';
     const list = D.hots[String(t)] || [];
+    const vb = hoverOn ? [96, 20, 580, 410] : [0, 0, 760, 440];
     const hots = (hoverOn && st === 4) ? list.map((h, i) => ({
-      x: (h.x / 760 * 100).toFixed(2) + '%', y: (h.y / 440 * 100).toFixed(2) + '%',
+      x: ((h.x - vb[0]) / vb[2] * 100).toFixed(2) + '%', y: ((h.y - vb[1]) / vb[3] * 100).toFixed(2) + '%',
       title: h.title, on: hotKey === h.k, onAttr: hotKey === h.k ? '1' : '0', delay: (0.15 + i * 0.12).toFixed(2) + 's',
       enter: () => { if (!this._touched()) this.setState({ hot: h.k }); },
       leave: () => { if (!this._touched() && this.state.hot === h.k) this.setState({ hot: '' }); },
@@ -1376,6 +1385,7 @@ class Component extends DCLogic {
     if (a) this._note = { title: a.title, body: a.body };
     const n = this._note || { title: '', body: '' };
     return {
+      dwVB: vb.join(' '),
       dwStages: stagesOn ? 'on' : 'off', dwStage: String(st), dwHover: hoverOn ? 'on' : 'off', dwAmb: ambOn ? 'on' : 'off', dwHot: hotKey,
       dwBgClick: () => { if (this.state.hot) this.setState({ hot: '' }); },
       hots: hots,
@@ -1461,9 +1471,9 @@ class Component extends DCLogic {
       pickWalk: () => { const sel = document.getElementById('cw-f-type'); if (sel) sel.value = 'Walkthrough before buying or renovating'; },
       annoOpacity: (this.props.showAnnotations ?? true) ? 1 : 0,
       isTab0: t === 0, isTab1: t === 1, isTab2: t === 2,
-      pickTab0: () => { this.setState({ tab: 0, svcClicked: true, hot: '' }); this._playStages(); },
-      pickTab1: () => { this.setState({ tab: 1, svcClicked: true, hot: '' }); this._playStages(); },
-      pickTab2: () => { this.setState({ tab: 2, svcClicked: true, hot: '' }); this._playStages(); },
+      pickTab0: () => this._showTab(0),
+      pickTab1: () => this._showTab(1),
+      pickTab2: () => this._showTab(2),
       tab0Border: s0.border, tab0Bg: s0.bg, tab0Num: s0.num, tab0Shift: s0.shift,
       tab1Border: s1.border, tab1Bg: s1.bg, tab1Num: s1.num, tab1Shift: s1.shift,
       tab2Border: s2.border, tab2Bg: s2.bg, tab2Num: s2.num, tab2Shift: s2.shift,
