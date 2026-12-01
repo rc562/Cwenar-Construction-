@@ -190,17 +190,23 @@
     #cw-dwg[data-hover="on"] svg [data-anno] { display: none !important; }
     /* hover: everything quiets, the part goes brass */
     #work-grid #cw-dwg:not([data-hot=""]) svg :is(line,path,rect,circle):not(.cw-amb) { stroke: #D3D9E1 !important; }
+    #work-grid #cw-dwg[data-hot="t0-barn"] svg [data-part~="t0-barn"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-barn"] svg :is(line,path,rect,circle)[data-part~="t0-barn"],
     #work-grid #cw-dwg[data-hot="t0-roof"] svg [data-part~="t0-roof"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-roof"] svg :is(line,path,rect,circle)[data-part~="t0-roof"],
     #work-grid #cw-dwg[data-hot="t0-porch"] svg [data-part~="t0-porch"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-porch"] svg :is(line,path,rect,circle)[data-part~="t0-porch"],
-    #work-grid #cw-dwg[data-hot="t0-pool"] svg [data-part~="t0-pool"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-pool"] svg :is(line,path,rect,circle)[data-part~="t0-pool"],
     #work-grid #cw-dwg[data-hot="t0-site"] svg [data-part~="t0-site"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-site"] svg :is(line,path,rect,circle)[data-part~="t0-site"],
-    #work-grid #cw-dwg[data-hot="t1-shell"] svg [data-part~="t1-shell"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-shell"] svg :is(line,path,rect,circle)[data-part~="t1-shell"],
+    #work-grid #cw-dwg[data-hot="t0-pool"] svg [data-part~="t0-pool"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-pool"] svg :is(line,path,rect,circle)[data-part~="t0-pool"],
+    #work-grid #cw-dwg[data-hot="t0-pav"] svg [data-part~="t0-pav"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t0-pav"] svg :is(line,path,rect,circle)[data-part~="t0-pav"],
+    #work-grid #cw-dwg[data-hot="t1-garage"] svg [data-part~="t1-garage"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-garage"] svg :is(line,path,rect,circle)[data-part~="t1-garage"],
+    #work-grid #cw-dwg[data-hot="t1-systems"] svg [data-part~="t1-systems"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-systems"] svg :is(line,path,rect,circle)[data-part~="t1-systems"],
     #work-grid #cw-dwg[data-hot="t1-beam"] svg [data-part~="t1-beam"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-beam"] svg :is(line,path,rect,circle)[data-part~="t1-beam"],
     #work-grid #cw-dwg[data-hot="t1-plan"] svg [data-part~="t1-plan"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-plan"] svg :is(line,path,rect,circle)[data-part~="t1-plan"],
-    #work-grid #cw-dwg[data-hot="t1-systems"] svg [data-part~="t1-systems"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-systems"] svg :is(line,path,rect,circle)[data-part~="t1-systems"],
+    #work-grid #cw-dwg[data-hot="t1-shell"] svg [data-part~="t1-shell"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-shell"] svg :is(line,path,rect,circle)[data-part~="t1-shell"],
+    #work-grid #cw-dwg[data-hot="t1-add"] svg [data-part~="t1-add"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t1-add"] svg :is(line,path,rect,circle)[data-part~="t1-add"],
+    #work-grid #cw-dwg[data-hot="t2-mud"] svg [data-part~="t2-mud"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t2-mud"] svg :is(line,path,rect,circle)[data-part~="t2-mud"],
     #work-grid #cw-dwg[data-hot="t2-cab"] svg [data-part~="t2-cab"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t2-cab"] svg :is(line,path,rect,circle)[data-part~="t2-cab"],
+    #work-grid #cw-dwg[data-hot="t2-sink"] svg [data-part~="t2-sink"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t2-sink"] svg :is(line,path,rect,circle)[data-part~="t2-sink"],
     #work-grid #cw-dwg[data-hot="t2-hood"] svg [data-part~="t2-hood"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t2-hood"] svg :is(line,path,rect,circle)[data-part~="t2-hood"],
-    #work-grid #cw-dwg[data-hot="t2-sink"] svg [data-part~="t2-sink"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t2-sink"] svg :is(line,path,rect,circle)[data-part~="t2-sink"] { stroke: #A9873F !important; }
+    #work-grid #cw-dwg[data-hot="t2-bath"] svg [data-part~="t2-bath"] :is(line,path,rect,circle), #work-grid #cw-dwg[data-hot="t2-bath"] svg :is(line,path,rect,circle)[data-part~="t2-bath"] { stroke: #A9873F !important; }
     /* ambient (off unless switched on, and only once the house is finished) */
     #cw-dwg svg [data-amb] .cw-amb { opacity: 0; }
     @keyframes cwglow { 0%, 30% { opacity: 0; } 46%, 82% { opacity: .55; } 100% { opacity: 0; } }
@@ -317,7 +323,6 @@
       [data-mq="about-photo"] > div:nth-child(2) > div:first-child { font-size: 25px !important; }
       [data-mq="about-photo"] > div:nth-child(2) > div:nth-child(2) { font-size: 16px !important; }
       /* contact: one line of service area, shorter form */
-      [data-mq="contact-info"] > div:nth-child(n+2) { display: none !important; }
       [data-opt] { display: none !important; }
       #contact textarea { min-height: 120px; }
       /* footer cards */
@@ -337,17 +342,18 @@
     }
 
     [data-mq="ft-form"]:focus-within { border-bottom-color: #C4A055 !important; }
-    @media (max-width: 900px) {
-      [data-mq="ft-top"] { grid-template-columns: minmax(0, 1fr) !important; gap: 44px !important; align-items: start !important; }
-      [data-mq="ft-top"] > div:last-child { justify-self: start !important; max-width: none !important; }
+    @media (max-width: 980px) {
+      [data-mq="ft-top"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 40px !important; }
+      [data-mq="ft-top"] > div:last-child { grid-column: 1 / -1; }
     }
     @media (max-width: 760px) {
-      [data-screen-label="Footer"] { padding: 52px 22px 30px !important; }
-      [data-screen-label="Footer"] > div { gap: 40px !important; }
-      [data-mq="ft-links"] { gap: 4px 22px !important; }
-      [data-mq="ft-links"] > a { padding: 13px 0; }
-      [data-mq="ft-row"] { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; }
-      [data-mq="ft-legal"] { flex-direction: column !important; }
+      [data-screen-label="Footer"] { padding: 48px 22px 28px !important; }
+      [data-screen-label="Footer"] > div { gap: 36px !important; }
+      [data-mq="ft-top"] { grid-template-columns: minmax(0, 1fr) !important; gap: 34px !important; }
+      [data-mq="ft-links"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px !important; padding-top: 0 !important; }
+      [data-mq="ft-links"] > a { padding: 12px 0; }
+      [data-mq="ft-legal"] { flex-direction: column !important; align-items: flex-start !important; }
+      [data-mq="ft-legal"] a { padding: 10px 0; }
     }
     [data-away] { transition: opacity .3s ease, visibility .3s ease, background-color .25s cubic-bezier(.2,.6,.2,1), border-color .25s cubic-bezier(.2,.6,.2,1); }
     [data-away="1"] { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -363,7 +369,7 @@
       [data-mq="work-tabs"] > button[aria-pressed="true"] { border-bottom-color: #A9873F !important; }
       [data-mq="work-tabs"] > button:focus-visible { outline: 2px solid #0F1D33; outline-offset: 4px; }
       #work { padding-top: 52px !important; }
-      .cw-svgbox { width: clamp(360px, calc((100vh - 420px) * 1.415), 820px); max-width: max(360px, calc(100% - 600px)); margin: 0 auto; }
+      .cw-svgbox { width: clamp(360px, calc((100vh - 420px) * 2.857), 100%); max-width: 100%; margin: 0 auto; }
       #cw-dwg { padding: 22px 28px 4px !important; }
       /* bottom bar: description on the left, build steps on the right, one row */
       #work-grid > .cw-panel { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(360px, 40%); }
@@ -376,12 +382,14 @@
       .cw-note { display: none !important; }
       .cw-info[data-stages="off"] { display: none !important; }
       #cw-dwg { position: relative; }
-      .cw-callout { display: block !important; position: absolute; z-index: 3; box-sizing: border-box; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; }
-      .cw-leader { display: block !important; position: absolute; height: 0; border-top: 1px solid #A9873F; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
-      #cw-dwg:not([data-hot=""]) .cw-callout { opacity: 1; transform: none; }
+      .cw-callout { display: block !important; position: absolute; z-index: 3; box-sizing: border-box; pointer-events: none; opacity: 0; transition: opacity .2s ease, transform .2s ease; background: #FDFCF9; border: 1px solid #E0D9C8; border-top: 2px solid #A9873F; box-shadow: 0 16px 36px rgba(15,29,51,.16); padding: 14px 16px 15px; }
+      .cw-callout[data-mode="above"] { transform: translateY(calc(-100% + 5px)); }
+      .cw-callout[data-mode="below"] { transform: translateY(5px); }
+      #cw-dwg:not([data-hot=""]) .cw-callout { opacity: 1; }
+      #cw-dwg:not([data-hot=""]) .cw-callout[data-mode="above"] { transform: translateY(-100%); }
+      #cw-dwg:not([data-hot=""]) .cw-callout[data-mode="below"] { transform: none; }
+      .cw-leader { display: block !important; position: absolute; width: 0; border-left: 1px solid #A9873F; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
       #cw-dwg:not([data-hot=""]) .cw-leader { opacity: 1; }
-      .cw-callout[data-mode="gutter"] { padding: 0; }
-      .cw-callout[data-mode="overlay"] { background: #FDFCF9; border: 1px solid #E0D9C8; border-top: 2px solid #A9873F; box-shadow: 0 16px 36px rgba(15,29,51,.14); padding: 14px 16px; }
     }
     @media (min-width: 761px) and (max-width: 1180px) {
       [data-mq="work-tabs"] > button > div:first-child > div:first-child { font-size: 19px !important; }
@@ -400,6 +408,49 @@
     @media (max-width: 760px) {
       [data-mq="work-head"] { flex-direction: column !important; align-items: stretch !important; gap: 18px !important; }
     }
+
+    /* walkthrough icons: still at rest, they act out on hover (and once when the card comes into view) */
+    [data-mq="wt-item"] { align-items: center !important; gap: 18px !important; }
+    .wt-icw { flex: none; width: 52px; height: 52px; display: block; }
+    .wt-ic { display: block; overflow: visible; width: 100%; height: 100%; }
+    @media (max-width: 760px) { .wt-icw { width: 44px; height: 44px; } [data-mq="wt-item"] { gap: 14px !important; } }
+    .wt-ic * { transform-box: view-box; }
+    .wk-l1, .wk-l2, .wk-arm { transform-origin: 16.2px 20.2px; }
+    .wk-arm { transform-origin: 16.8px 15px; }
+    .hm-arm { transform-origin: 8.5px 23px; }
+    .nt-l { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    @keyframes wkL1 { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+    @keyframes wkL2 { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+    @keyframes wkArm { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+    @keyframes wkFig { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1px, -0.7px); } 50% { transform: translate(2px, 0); } 75% { transform: translate(3px, -0.7px); } }
+    @keyframes ntDraw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+    @keyframes ntPen { 0%, 100% { transform: translate(-7px, -10px); } 12% { transform: translate(-3px, -9px); } 24% { transform: translate(-7px, -6px); } 36% { transform: translate(-3px, -5px); } 48% { transform: translate(-7px, -2px); } 60% { transform: translate(-5px, -1px); } 80% { transform: translate(0, 0); } }
+    @keyframes clKey { 0%, 100% { fill: #FFFFFF; transform: none; } 30% { fill: #A9873F; transform: translateY(0.5px); } 60% { fill: #FFFFFF; transform: none; } }
+    @keyframes clNum { 0%, 100% { transform: scaleX(1); } 40% { transform: scaleX(.35); } 70% { transform: scaleX(.75); } }
+    @keyframes hmSwing { 0%, 100% { transform: rotate(-18deg); } 55% { transform: rotate(-26deg); } 74% { transform: rotate(33deg); } 84% { transform: rotate(28deg); } }
+    @keyframes hmNail { 0%, 72% { transform: translateY(0); } 76%, 100% { transform: translateY(1.2px); } }
+    [data-mq="wt-item"]:hover .wk-l1, [data-wt-play] .wk-l1 { animation: wkL1 .42s ease-in-out infinite alternate; }
+    [data-mq="wt-item"]:hover .wk-l2, [data-wt-play] .wk-l2 { animation: wkL2 .42s ease-in-out infinite alternate; }
+    [data-mq="wt-item"]:hover .wk-arm, [data-wt-play] .wk-arm { animation: wkArm .42s ease-in-out infinite alternate; }
+    [data-mq="wt-item"]:hover .wk-fig, [data-wt-play] .wk-fig { animation: wkFig .84s linear infinite; }
+    [data-mq="wt-item"]:hover .nt-l1, [data-wt-play] .nt-l1 { animation: ntDraw .5s ease-out both; }
+    [data-mq="wt-item"]:hover .nt-l2, [data-wt-play] .nt-l2 { animation: ntDraw .5s ease-out .5s both; }
+    [data-mq="wt-item"]:hover .nt-l3, [data-wt-play] .nt-l3 { animation: ntDraw .4s ease-out 1s both; }
+    [data-mq="wt-item"]:hover .nt-pen, [data-wt-play] .nt-pen { animation: ntPen 1.5s ease-in-out both; }
+    [data-mq="wt-item"]:hover .cl-num, [data-wt-play] .cl-num { transform-origin: 12.6px 9.5px; animation: clNum 1.1s ease-in-out infinite; }
+    [data-mq="wt-item"]:hover .cl-k4, [data-wt-play] .cl-k4 { animation: clKey .55s ease-in-out 0.00s infinite; }
+    [data-mq="wt-item"]:hover .cl-k0, [data-wt-play] .cl-k0 { animation: clKey .55s ease-in-out 0.12s infinite; }
+    [data-mq="wt-item"]:hover .cl-k8, [data-wt-play] .cl-k8 { animation: clKey .55s ease-in-out 0.24s infinite; }
+    [data-mq="wt-item"]:hover .cl-k2, [data-wt-play] .cl-k2 { animation: clKey .55s ease-in-out 0.36s infinite; }
+    [data-mq="wt-item"]:hover .cl-k6, [data-wt-play] .cl-k6 { animation: clKey .55s ease-in-out 0.48s infinite; }
+    [data-mq="wt-item"]:hover .cl-k1, [data-wt-play] .cl-k1 { animation: clKey .55s ease-in-out 0.60s infinite; }
+    [data-mq="wt-item"]:hover .cl-k5, [data-wt-play] .cl-k5 { animation: clKey .55s ease-in-out 0.72s infinite; }
+    [data-mq="wt-item"]:hover .cl-k3, [data-wt-play] .cl-k3 { animation: clKey .55s ease-in-out 0.84s infinite; }
+    [data-mq="wt-item"]:hover .cl-k7, [data-wt-play] .cl-k7 { animation: clKey .55s ease-in-out 0.96s infinite; }
+    [data-mq="wt-item"]:hover .hm-arm, [data-wt-play] .hm-arm { animation: hmSwing .75s cubic-bezier(.5,0,.4,1) infinite; }
+    [data-mq="wt-item"]:hover .hm-nail, [data-wt-play] .hm-nail { animation: hmNail .75s linear infinite; }
+    .hm-arm { transform: rotate(-18deg); }
+    @media (prefers-reduced-motion: reduce) { .wt-ic * { animation: none !important; } }
     @media (prefers-reduced-motion: reduce) {
       #cw-dwg svg [data-amb] { display: none !important; }
       .cw-hot, .cw-hot span::after { animation: none !important; opacity: 1; }
@@ -567,7 +618,43 @@
         <div id="cw-dwg" data-stages="{{ dwStages }}" data-stage="{{ dwStage }}" data-hover="{{ dwHover }}" data-amb="{{ dwAmb }}" data-hot="{{ dwHot }}" onClick="{{ dwBgClick }}" style="flex:1; padding:30px 22px 6px; display:flex; flex-direction:column; justify-content:center;">
           <div class="cw-svgbox" style="position:relative;">
             <sc-if value="{{ isTab0 }}" hint-placeholder-val="{{ false }}">
-              <svg viewBox="{{ dwVB }}" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
+              <svg viewBox="20 40 1200 420" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
+<g data-part="t0-site"><line x1="24" y1="414" x2="1216" y2="414" stroke="#16305B" stroke-width="2"></line><line x1="24" y1="420" x2="1216" y2="420" stroke="#16305B" stroke-width="1" opacity="0.3"></line></g>
+<g data-amb="1" fill="#EBD49A" stroke="none"><circle class="cw-amb cw-g2" cx="1080" cy="362" r="16"></circle></g>
+<g data-st="1" data-gone="3" data-part="t0-barn" stroke="#16305B" fill="none" stroke-width="1.2">
+  <path d="M90,421 L90,436 L330,436 L330,421" stroke-dasharray="6 4"></path><rect x="80" y="436" width="20" height="7"></rect><rect x="320" y="436" width="20" height="7"></rect>
+</g>
+<g data-st="2" data-part="t0-barn" stroke="#16305B" fill="none" stroke-width="1.7">
+  <path d="M90,414 L90,272 M330,272 L330,414"></path><path d="M78,272 L112,212 L210,172 L308,212 L342,272"></path><path d="M90,272 L330,272" stroke-width="1.4"></path>
+</g>
+<g data-st="2" data-gone="3" stroke="#16305B" stroke-width="0.9" opacity="0.4"><line x1="110" y1="272" x2="110" y2="414"></line><line x1="130" y1="272" x2="130" y2="414"></line><line x1="150" y1="272" x2="150" y2="414"></line><line x1="170" y1="272" x2="170" y2="414"></line><line x1="190" y1="272" x2="190" y2="414"></line><line x1="210" y1="272" x2="210" y2="414"></line><line x1="230" y1="272" x2="230" y2="414"></line><line x1="250" y1="272" x2="250" y2="414"></line><line x1="270" y1="272" x2="270" y2="414"></line><line x1="290" y1="272" x2="290" y2="414"></line><line x1="310" y1="272" x2="310" y2="414"></line></g>
+<g data-st="3" data-part="t0-barn" stroke="#16305B" fill="none" stroke-width="1.3">
+  <g stroke-width="0.8" opacity="0.35"><line x1="102" y1="272" x2="102" y2="414"></line><line x1="114" y1="272" x2="114" y2="414"></line><line x1="126" y1="272" x2="126" y2="414"></line><line x1="138" y1="272" x2="138" y2="414"></line><line x1="150" y1="272" x2="150" y2="414"></line><line x1="162" y1="272" x2="162" y2="320"></line><line x1="174" y1="272" x2="174" y2="320"></line><line x1="186" y1="272" x2="186" y2="320"></line><line x1="198" y1="272" x2="198" y2="320"></line><line x1="210" y1="272" x2="210" y2="320"></line><line x1="222" y1="272" x2="222" y2="320"></line><line x1="234" y1="272" x2="234" y2="320"></line><line x1="246" y1="272" x2="246" y2="320"></line><line x1="258" y1="272" x2="258" y2="320"></line><line x1="270" y1="272" x2="270" y2="414"></line><line x1="282" y1="272" x2="282" y2="414"></line><line x1="294" y1="272" x2="294" y2="414"></line><line x1="306" y1="272" x2="306" y2="414"></line><line x1="318" y1="272" x2="318" y2="414"></line></g>
+  <rect x="162" y="322" width="96" height="92" fill="#FFFFFF"></rect>
+  <path d="M210,322 L210,414 M162,322 L210,414 M210,322 L162,414 M210,322 L258,414 M258,322 L210,414" stroke-width="1"></path>
+  <path d="M150,314 L270,314" stroke-width="1.6"></path>
+  <rect x="192" y="222" width="36" height="38" fill="#FFFFFF"></rect><path d="M192,222 L228,260 M228,222 L192,260" stroke-width="0.9"></path>
+</g>
+<g data-st="4" data-part="t0-barn" stroke="#16305B" fill="none" stroke-width="1.3">
+  <rect x="198" y="148" width="24" height="26" fill="#FFFFFF"></rect><path d="M194,148 L210,134 L226,148"></path><path d="M210,134 L210,116 M202,121 L218,121" stroke-width="1"></path>
+  <rect x="144" y="328" width="8" height="12"></rect><rect x="268" y="328" width="8" height="12"></rect>
+</g>
+<g data-st="1" data-gone="3" data-part="t0-pav" stroke="#16305B" fill="none" stroke-width="1.2" stroke-dasharray="4 3">
+  <rect x="990" y="421" width="20" height="10"></rect><rect x="1070" y="421" width="20" height="10"></rect><rect x="1150" y="421" width="20" height="10"></rect>
+</g>
+<g data-st="2" data-part="t0-pav" stroke="#16305B" fill="none" stroke-width="1.7">
+  <path d="M1000,414 L1000,336 M1080,414 L1080,336 M1160,414 L1160,336"></path><path d="M986,336 L1174,336" stroke-width="1.5"></path>
+</g>
+<g data-st="3" data-part="t0-pav" stroke="#16305B" fill="none" stroke-width="1.6">
+  <path d="M976,338 L1080,286 L1184,338"></path><g stroke-width="0.8" opacity="0.4"><line x1="1000" y1="328.0" x2="1000" y2="336"></line><line x1="1018" y1="319.0" x2="1018" y2="336"></line><line x1="1036" y1="310.0" x2="1036" y2="336"></line><line x1="1054" y1="301.0" x2="1054" y2="336"></line><line x1="1072" y1="292.0" x2="1072" y2="336"></line><line x1="1090" y1="293.0" x2="1090" y2="336"></line><line x1="1108" y1="302.0" x2="1108" y2="336"></line><line x1="1126" y1="311.0" x2="1126" y2="336"></line><line x1="1144" y1="320.0" x2="1144" y2="336"></line><line x1="1162" y1="329.0" x2="1162" y2="336"></line></g>
+</g>
+<g data-st="4" data-part="t0-pav" stroke="#16305B" fill="none" stroke-width="1.3">
+  <rect x="1068" y="266" width="24" height="22" fill="#FFFFFF"></rect><path d="M1064,266 L1080,254 L1096,266"></path>
+  <rect x="984" y="394" width="34" height="20"></rect><rect x="1142" y="394" width="34" height="20"></rect>
+  <path d="M984,404 L1018,404 M1001,394 L1001,404 M1142,404 L1176,404 M1159,404 L1159,414" stroke-width="0.8"></path>
+  <path d="M1080,336 L1080,350"></path><rect x="1074" y="350" width="12" height="16"></rect>
+</g>
+<g transform="translate(260 22)">
                 <g data-amb="1" fill="#EBD49A" stroke="none">
                   <rect class="cw-amb cw-g1" x="185" y="207" width="46" height="44"></rect>
                   <rect class="cw-amb cw-g3" x="267" y="207" width="46" height="44"></rect>
@@ -577,7 +664,7 @@
                   <rect class="cw-amb cw-g3" x="493" y="337" width="46" height="54"></rect>
                   <rect class="cw-amb cw-g1" x="553" y="337" width="46" height="54"></rect>
                 </g>
-                <g data-part="t0-site"><line x1="30" y1="392" x2="730" y2="392" stroke="#16305B" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .05s forwards;"></line><line x1="30" y1="398" x2="730" y2="398" stroke="#16305B" stroke-width="1" opacity="0.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .15s forwards;"></line></g>
+                
                 <g data-st="1" data-gone="2" data-part="t0-site" stroke="#16305B" fill="none" stroke-width="1.1">
                   <path d="M118,376 L462,376" stroke-dasharray="2 5"></path>
                   <path d="M128,366 L128,392 M452,366 L452,392 M122,366 L134,366 M446,366 L458,366"></path>
@@ -663,28 +750,49 @@
                   <line x1="552" y1="336" x2="600" y2="392"></line>
                   <rect x="614" y="336" width="30" height="56"></rect>
                 </g>
-                <g data-st="4" data-anno="1" style="opacity:{{ annoOpacity }}; transition:opacity .4s ease;">
-                  <g style="opacity:0; animation:cwfade .6s ease 1.5s forwards;">
-                    <text x="46" y="76" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">STANDING-SEAM ROOF</text>
-                    <path d="M112,84 L150,110" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="150" cy="110" r="2.4" fill="#A9873F"></circle>
-                    <text x="34" y="250" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">COVERED PORCH</text>
-                    <path d="M80,258 L146,282" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="146" cy="282" r="2.4" fill="#A9873F"></circle>
-                    <text x="560" y="252" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">POOL HOUSE</text>
-                    <path d="M596,260 L580,300" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="580" cy="300" r="2.4" fill="#A9873F"></circle>
-                    <line x1="150" y1="414" x2="668" y2="414" stroke="#A9873F" stroke-width="1"></line>
-                    <line x1="150" y1="408" x2="150" y2="420" stroke="#A9873F" stroke-width="1"></line>
-                    <line x1="668" y1="408" x2="668" y2="420" stroke="#A9873F" stroke-width="1"></line>
-                    <text x="368" y="432" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="2" fill="#A9873F">OVERALL 92&prime;-6&Prime;</text>
-                  </g>
                 </g>
-              </svg>
+</svg>
             </sc-if>
             <sc-if value="{{ isTab1 }}" hint-placeholder-val="{{ true }}">
-              <svg viewBox="{{ dwVB }}" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
-                <g data-part="t1-none"><line x1="30" y1="392" x2="730" y2="392" stroke="#16305B" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .05s forwards;"></line><line x1="30" y1="398" x2="730" y2="398" stroke="#16305B" stroke-width="1" opacity="0.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .15s forwards;"></line></g>
+              <svg viewBox="20 40 1200 420" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
+<g data-part="t1-none"><line x1="24" y1="414" x2="1216" y2="414" stroke="#16305B" stroke-width="2"></line><line x1="24" y1="420" x2="1216" y2="420" stroke="#16305B" stroke-width="1" opacity="0.3"></line></g>
+<g data-st="1" data-gone="3" data-demo="1" stroke="#16305B" fill="none" stroke-width="1.5">
+  <path d="M300,414 L300,336 L420,308 L420,414"></path><path d="M292,338 L428,306"></path><rect x="340" y="354" width="40" height="60"></rect>
+</g>
+<g data-st="2" data-gone="4" data-part="t1-garage" stroke="#16305B" fill="none" stroke-width="1.2">
+  <path d="M160,421 L160,432 L470,432 L470,421" stroke-dasharray="6 4"></path><rect x="150" y="432" width="20" height="7"></rect><rect x="390" y="432" width="20" height="7"></rect>
+</g>
+<g data-st="3" data-part="t1-garage" stroke="#16305B" fill="none" stroke-width="1.7">
+  <path d="M160,414 L160,300 L400,300 L400,414"></path><path d="M148,300 L280,222 L412,300"></path>
+  <path d="M400,330 L480,330" stroke-width="1.5"></path><path d="M412,330 L412,414 M468,330 L468,414" stroke-width="1.3"></path>
+</g>
+<g data-st="3" data-gone="4" stroke="#16305B" stroke-width="0.9" opacity="0.4"><line x1="180" y1="300" x2="180" y2="414"></line><line x1="200" y1="300" x2="200" y2="414"></line><line x1="220" y1="300" x2="220" y2="414"></line><line x1="240" y1="300" x2="240" y2="414"></line><line x1="260" y1="300" x2="260" y2="414"></line><line x1="280" y1="300" x2="280" y2="414"></line><line x1="300" y1="300" x2="300" y2="414"></line><line x1="320" y1="300" x2="320" y2="414"></line><line x1="340" y1="300" x2="340" y2="414"></line><line x1="360" y1="300" x2="360" y2="414"></line><line x1="380" y1="300" x2="380" y2="414"></line>
+  <path d="M176,290 L280,228 M200,276 L280,228 M384,290 L280,228 M360,276 L280,228"></path>
+</g>
+<g data-st="4" data-part="t1-garage" stroke="#16305B" fill="none" stroke-width="1.3">
+  <rect x="176" y="336" width="98" height="78"></rect><rect x="286" y="336" width="98" height="78"></rect>
+  <path d="M176,356 L274,356 M176,376 L274,376 M176,396 L274,396 M286,356 L384,356 M286,376 L384,376 M286,396 L384,396" stroke-width="0.9" opacity="0.7"></path>
+  <rect x="266" y="252" width="28" height="24"></rect><path d="M266,258 L294,258 M266,264 L294,264 M266,270 L294,270" stroke-width="0.8"></path>
+  <path d="M270,228 L270,206 L290,206 L290,228 M264,206 L280,192 L296,206"></path>
+  <rect x="424" y="352" width="34" height="62"></rect>
+</g>
+<g data-st="2" data-gone="4" data-part="t1-add" stroke="#16305B" fill="none" stroke-width="1.2">
+  <path d="M880,421 L880,434 L1104,434 L1104,421" stroke-dasharray="6 4"></path><rect x="1094" y="434" width="20" height="7"></rect>
+</g>
+<g data-st="3" data-part="t1-add" stroke="#16305B" fill="none" stroke-width="1.7">
+  <path d="M1104,414 L1104,284 L880,284"></path><path d="M872,284 L992,206 L1112,284"></path><path d="M880,348 L1104,348" stroke-width="1.3"></path>
+</g>
+<g data-st="3" data-gone="4" stroke="#16305B" stroke-width="0.9" opacity="0.4"><line x1="902" y1="284" x2="902" y2="344"></line><line x1="902" y1="352" x2="902" y2="414"></line><line x1="925" y1="284" x2="925" y2="344"></line><line x1="925" y1="352" x2="925" y2="414"></line><line x1="948" y1="284" x2="948" y2="344"></line><line x1="948" y1="352" x2="948" y2="414"></line><line x1="971" y1="284" x2="971" y2="344"></line><line x1="971" y1="352" x2="971" y2="414"></line><line x1="994" y1="284" x2="994" y2="344"></line><line x1="994" y1="352" x2="994" y2="414"></line><line x1="1017" y1="284" x2="1017" y2="344"></line><line x1="1017" y1="352" x2="1017" y2="414"></line><line x1="1040" y1="284" x2="1040" y2="344"></line><line x1="1040" y1="352" x2="1040" y2="414"></line><line x1="1063" y1="284" x2="1063" y2="344"></line><line x1="1063" y1="352" x2="1063" y2="414"></line><line x1="1086" y1="284" x2="1086" y2="344"></line><line x1="1086" y1="352" x2="1086" y2="414"></line>
+  <path d="M900,272 L992,212 M930,252 L992,212 M1084,272 L992,212 M1054,252 L992,212"></path>
+</g>
+<g data-st="4" data-part="t1-add" stroke="#16305B" fill="none" stroke-width="1.3">
+  <g stroke-width="0.8" opacity="0.22"><path d="M884,296 L1100,296 M884,310 L1100,310 M884,324 L1100,324 M884,338 L1100,338 M884,362 L1100,362 M884,376 L1100,376 M884,390 L1100,390 M884,404 L1100,404"></path></g>
+  <rect x="912" y="362" width="42" height="46" fill="#FFFFFF"></rect><path d="M933,362 L933,408 M912,385 L954,385" stroke-width="0.9"></path>
+  <rect x="1030" y="362" width="42" height="46" fill="#FFFFFF"></rect><path d="M1051,362 L1051,408 M1030,385 L1072,385" stroke-width="0.9"></path>
+  <rect x="976" y="298" width="32" height="38" fill="#FFFFFF"></rect><path d="M992,298 L992,336 M976,317 L1008,317" stroke-width="0.9"></path>
+</g>
+<g transform="translate(300 22)">
+                
                 <g data-part="t1-shell">
                   <path d="M180,392 L180,208 L380,80 L580,208 L580,392" fill="none" stroke="#93A9C6" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw 1.1s ease .25s forwards;"></path>
                   <g stroke="#93A9C6" stroke-width="1" opacity="0.45" style="opacity:0; animation:cwfade .6s ease 1s forwards;">
@@ -726,27 +834,60 @@
                   <path class="cw-flow" d="M470,272 L470,236" stroke="#2E6FB4" stroke-width="1.2" stroke-dasharray="5 4" fill="none"></path>
                   <circle cx="470" cy="232" r="4" fill="none" stroke="#2E6FB4" stroke-width="1.2"></circle>
                 </g>
-                <g data-st="4" data-anno="1" style="opacity:{{ annoOpacity }}; transition:opacity .4s ease;">
-                  <g style="opacity:0; animation:cwfade .6s ease 1.7s forwards;">
-                    <text x="600" y="120" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">ORIGINAL SHELL,</text>
-                    <text x="600" y="136" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">RETAINED</text>
-                    <path d="M596,124 L520,168" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="520" cy="168" r="2.4" fill="#A9873F"></circle>
-                    <text x="40" y="230" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">NEW STRUCTURAL</text>
-                    <text x="40" y="246" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">BEAM</text>
-                    <path d="M148,240 L208,254" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="208" cy="254" r="2.4" fill="#A9873F"></circle>
-                    <text x="600" y="330" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">NEW WIRING</text>
-                    <text x="600" y="346" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">&amp; PLUMBING</text>
-                    <path d="M596,336 L564,324" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="564" cy="324" r="2.4" fill="#A9873F"></circle>
-                  </g>
                 </g>
-              </svg>
+</svg>
             </sc-if>
             <sc-if value="{{ isTab2 }}" hint-placeholder-val="{{ false }}">
-              <svg viewBox="{{ dwVB }}" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
-                <g data-part="t2-none"><line x1="30" y1="392" x2="730" y2="392" stroke="#16305B" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .05s forwards;"></line><line x1="30" y1="398" x2="730" y2="398" stroke="#16305B" stroke-width="1" opacity="0.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .15s forwards;"></line></g>
+              <svg viewBox="20 40 1200 420" style="width:100%; height:auto; display:block; overflow:hidden;" aria-hidden="true">
+<g data-part="t2-none"><line x1="120" y1="414" x2="1200" y2="414" stroke="#16305B" stroke-width="2"></line><line x1="120" y1="420" x2="1200" y2="420" stroke="#16305B" stroke-width="1" opacity="0.3"></line></g>
+<path d="M140,118 L440,118 M920,118 L1180,118" stroke="#16305B" stroke-width="1.8" fill="none"></path>
+<path d="M140,118 L140,414 M1180,118 L1180,414" stroke="#16305B" stroke-width="1.8" fill="none"></path>
+<g stroke="#16305B" fill="none" stroke-width="1.4">
+  <rect x="352" y="196" width="66" height="218"></rect><rect x="362" y="208" width="46" height="80"></rect>
+  <path d="M377,208 L377,288 M392,208 L392,288 M362,235 L408,235 M362,262 L408,262" stroke-width="0.8"></path><circle cx="409" cy="322" r="3"></circle>
+  <rect x="1110" y="168" width="44" height="62"></rect><path d="M1132,168 L1132,230" stroke-width="0.8"></path>
+</g>
+<g data-st="1" data-gone="3" data-demo="1" stroke="#16305B" fill="none" stroke-width="1.4">
+  <path d="M168,214 L322,214 M180,214 L190,226 M310,214 L300,226"></path><path d="M180,250 L310,250 M200,250 L200,260 M240,250 L240,260 M280,250 L280,260"></path>
+  <rect x="180" y="352" width="112" height="40"></rect>
+  <rect x="948" y="332" width="96" height="82"></rect><rect x="966" y="222" width="60" height="70"></rect><path d="M958,208 L1034,208"></path>
+  <rect x="1060" y="364" width="112" height="50"></rect>
+</g>
+<g data-st="2" data-gone="3" stroke="#16305B" stroke-width="0.9" opacity="0.35"><line x1="164" y1="118" x2="164" y2="414"></line><line x1="188" y1="118" x2="188" y2="414"></line><line x1="212" y1="118" x2="212" y2="414"></line><line x1="236" y1="118" x2="236" y2="414"></line><line x1="260" y1="118" x2="260" y2="414"></line><line x1="284" y1="118" x2="284" y2="414"></line><line x1="308" y1="118" x2="308" y2="414"></line><line x1="332" y1="118" x2="332" y2="414"></line><line x1="356" y1="118" x2="356" y2="196"></line><line x1="380" y1="118" x2="380" y2="196"></line><line x1="404" y1="118" x2="404" y2="196"></line><line x1="428" y1="118" x2="428" y2="414"></line><line x1="944" y1="118" x2="944" y2="414"></line><line x1="968" y1="118" x2="968" y2="414"></line><line x1="992" y1="118" x2="992" y2="414"></line><line x1="1016" y1="118" x2="1016" y2="414"></line><line x1="1040" y1="118" x2="1040" y2="414"></line><line x1="1064" y1="118" x2="1064" y2="414"></line><line x1="1088" y1="118" x2="1088" y2="414"></line><line x1="1112" y1="118" x2="1112" y2="168"></line><line x1="1112" y1="230" x2="1112" y2="414"></line><line x1="1136" y1="118" x2="1136" y2="168"></line><line x1="1136" y1="230" x2="1136" y2="414"></line><line x1="1160" y1="118" x2="1160" y2="168"></line><line x1="1160" y1="230" x2="1160" y2="414"></line></g>
+<g data-st="2" data-gone="3" fill="none">
+  <rect x="300" y="300" width="9" height="13" stroke="#16305B" stroke-width="1.1"></rect>
+  <path d="M990,414 L990,328 M1002,414 L1002,328 M1118,414 L1118,372" stroke="#2E6FB4" stroke-width="1.3" stroke-dasharray="5 4"></path>
+  <rect x="1120" y="140" width="22" height="12" stroke="#16305B" stroke-width="1.1"></rect>
+</g>
+<g data-st="3" data-part="t2-mud" stroke="#16305B" fill="none" stroke-width="1.5">
+  <rect x="162" y="150" width="170" height="62"></rect><path d="M204.5,150 L204.5,212 M247,150 L247,212 M289.5,150 L289.5,212" stroke-width="1.1"></path>
+  <path d="M162,212 L162,344 M332,212 L332,344" stroke-width="1.2"></path>
+  <g stroke-width="0.8" opacity="0.3"><line x1="172" y1="212" x2="172" y2="344"></line><line x1="182" y1="212" x2="182" y2="344"></line><line x1="192" y1="212" x2="192" y2="344"></line><line x1="202" y1="212" x2="202" y2="344"></line><line x1="212" y1="212" x2="212" y2="344"></line><line x1="222" y1="212" x2="222" y2="344"></line><line x1="232" y1="212" x2="232" y2="344"></line><line x1="242" y1="212" x2="242" y2="344"></line><line x1="252" y1="212" x2="252" y2="344"></line><line x1="262" y1="212" x2="262" y2="344"></line><line x1="272" y1="212" x2="272" y2="344"></line><line x1="282" y1="212" x2="282" y2="344"></line><line x1="292" y1="212" x2="292" y2="344"></line><line x1="302" y1="212" x2="302" y2="344"></line><line x1="312" y1="212" x2="312" y2="344"></line><line x1="322" y1="212" x2="322" y2="344"></line></g>
+  <path d="M156,344 L338,344" stroke-width="2.2"></path><rect x="162" y="346" width="170" height="68"></rect><path d="M162,372 L332,372 M219,372 L219,414 M276,372 L276,414" stroke-width="1.1"></path>
+</g>
+<g data-st="4" data-part="t2-mud" stroke="#16305B" fill="none" stroke-width="1.3">
+  <path d="M180,232 L180,242 Q180,248 186,248 M208,232 L208,242 Q208,248 214,248 M236,232 L236,242 Q236,248 242,248 M264,232 L264,242 Q264,248 270,248 M292,232 L292,242 Q292,248 298,248"></path>
+  <path d="M170,380 L210,380 L206,410 L174,410 Z M227,380 L267,380 L263,410 L231,410 Z M284,380 L324,380 L320,410 L288,410 Z" stroke-width="1"></path>
+</g>
+<g data-st="3" data-part="t2-bath" stroke="#16305B" fill="none" stroke-width="1.4">
+  <path d="M920,290 L1180,290" stroke-width="1.2"></path>
+  <g stroke-width="0.8" opacity="0.25"><path d="M920,308 L1180,308 M920,326 L1180,326 M920,344 L1180,344 M920,362 L1180,362 M920,380 L1180,380 M920,398 L1180,398"></path></g>
+  <rect x="944" y="338" width="104" height="76" fill="#FFFFFF"></rect><path d="M938,338 L1054,338" stroke-width="2.2"></path><path d="M996,338 L996,414" stroke-width="1.1"></path>
+  <path d="M1056,414 L1062,378 Q1064,368 1074,368 L1160,368 Q1170,368 1172,378 L1176,414" fill="#FFFFFF"></path>
+</g>
+<g data-st="4" data-part="t2-bath" stroke="#16305B" fill="none" stroke-width="1.3">
+  <path d="M996,338 L996,326 Q996,320 1003,320 L1010,320"></path>
+  <rect x="966" y="212" width="60" height="84" rx="2"></rect>
+  <path d="M952,232 L952,252 M1040,232 L1040,252"></path><circle cx="952" cy="228" r="4"></circle><circle cx="1040" cy="228" r="4"></circle>
+  <path d="M1066,300 L1104,300 M1066,296 L1066,304 M1104,296 L1104,304"></path>
+  <path d="M1166,414 L1166,346 Q1166,340 1160,340 L1152,340"></path>
+</g>
+<g data-amb="1" fill="none" stroke="#9AA6B6" stroke-width="1.2" stroke-linecap="round">
+  <path class="cw-amb cw-s1" d="M1094,364 C1089,352 1100,344 1095,332 C1090,320 1099,312 1095,300"></path>
+  <path class="cw-amb cw-s3" d="M1130,364 C1135,351 1124,343 1130,330 C1135,318 1126,310 1130,298"></path>
+</g>
+<g transform="translate(300 22)">
+                
                 <line x1="140" y1="96" x2="620" y2="96" stroke="#16305B" stroke-width="1.8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .7s ease .25s forwards;"></line>
                 <path d="M140,96 L140,392 M620,96 L620,392" fill="none" stroke="#16305B" stroke-width="1.8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:cwdraw .8s ease .4s forwards;"></path>
                 <g stroke="#16305B" fill="none" style="opacity:0; animation:cwfade .55s ease 1.05s forwards;">
@@ -815,33 +956,14 @@
                   <line x1="184" y1="232" x2="184" y2="296"></line><line x1="208" y1="232" x2="208" y2="296"></line><line x1="232" y1="232" x2="232" y2="296"></line><line x1="256" y1="232" x2="256" y2="296"></line><line x1="280" y1="232" x2="280" y2="296"></line><line x1="304" y1="232" x2="304" y2="296"></line><line x1="328" y1="232" x2="328" y2="296"></line>
                   <line x1="160" y1="264" x2="332" y2="264"></line>
                 </g>
-                <g data-st="4" data-anno="1" style="opacity:{{ annoOpacity }}; transition:opacity .4s ease;">
-                  <g style="opacity:0; animation:cwfade .6s ease 1.7s forwards;">
-                    <text x="36" y="118" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">CABINETS,</text>
-                    <text x="36" y="134" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">SHOP-BUILT</text>
-                    <path d="M124,126 L196,150" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="196" cy="150" r="2.4" fill="#A9873F"></circle>
-                    <text x="624" y="116" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">VENTED HOOD,</text>
-                    <text x="624" y="132" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">DUCTED OUT</text>
-                    <path d="M620,124 L540,164" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="540" cy="164" r="2.4" fill="#A9873F"></circle>
-                    <text x="36" y="246" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">SINK STAYS PUT —</text>
-                    <text x="36" y="262" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#8D8776">PLUMBING COST DOWN</text>
-                    <path d="M148,254 L388,288" stroke="#A9873F" stroke-width="1" fill="none"></path>
-                    <circle cx="388" cy="288" r="2.4" fill="#A9873F"></circle>
-                    <line x1="160" y1="414" x2="600" y2="414" stroke="#A9873F" stroke-width="1"></line>
-                    <line x1="160" y1="408" x2="160" y2="420" stroke="#A9873F" stroke-width="1"></line>
-                    <line x1="600" y1="408" x2="600" y2="420" stroke="#A9873F" stroke-width="1"></line>
-                    <text x="380" y="432" text-anchor="middle" font-family="Archivo, sans-serif" font-size="10.5" letter-spacing="2" fill="#A9873F">CABINET RUN 14&prime;-8&Prime;</text>
-                  </g>
                 </g>
-              </svg>
+</svg>
             </sc-if>
             <sc-for list="{{ hots }}" as="h" hint-placeholder-count="4">
               <button type="button" class="cw-hot" aria-label="{{ h.title }}" aria-pressed="{{ h.on }}" data-on="{{ h.onAttr }}" onMouseEnter="{{ h.enter }}" onMouseLeave="{{ h.leave }}" onTouchStart="{{ h.touch }}" onFocus="{{ h.focus }}" onBlur="{{ h.blur }}" onClick="{{ h.click }}" style="left:{{ h.x }}; top:{{ h.y }}; animation-delay:{{ h.delay }};"><span></span></button>
             </sc-for>
           </div>
-          <div class="cw-leader" aria-hidden="true" style="left:{{ ldL }}; top:{{ ldT }}; width:{{ ldW }};"></div>
+          <div class="cw-leader" aria-hidden="true" style="left:{{ ldL }}; top:{{ ldT }}; height:{{ ldW }};"></div>
           <div class="cw-callout" data-mode="{{ coMode }}" aria-hidden="true" style="left:{{ coL }}; top:{{ coT }}; width:{{ coW }};">
             <div style="font-family:'Libre Caslon Display', serif; font-size:21px; line-height:1.2; color:#0F1D33;">{{ noteTitle }}</div>
             <div style="font-family:'Libre Caslon Text', serif; font-size:14.5px; line-height:1.6; color:#4A4638; margin-top:6px;">{{ noteBody }}</div>
@@ -1008,7 +1130,7 @@
       <h2 style="margin:0; font-family:'Libre Caslon Display', serif; font-weight:400; font-size:clamp(42px,4.8vw,66px); line-height:1.05; color:#F7F4EE; text-wrap:balance;">We&rsquo;ll help you plan what comes next.</h2>
       <p style="margin:0; max-width:54ch; font-family:'Libre Caslon Text', serif; font-size:clamp(17px,1.35vw,19px); line-height:1.7; color:rgba(247,244,238,.82); text-wrap:pretty;">A lot of the houses around New Hope are older than they look. Before you buy one, or before you open up the one you own, we&rsquo;ll walk it with you and tell you what&rsquo;s behind the walls, what the work will take, and what can wait.</p>
       <p style="margin:0; max-width:54ch; border-top:1px solid rgba(247,244,238,.22); padding-top:24px; font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.7; color:rgba(247,244,238,.72); text-wrap:pretty;">Our walkthroughs are led by a builder of thirty years who is also a certified home inspector and a licensed Pennsylvania Realtor. Few people read an old house from all three sides.</p>
-      <p style="margin:0; max-width:54ch; font-family:'Libre Caslon Text', serif; font-style:italic; font-size:16px; line-height:1.65; color:rgba(247,244,238,.6);">For buyers before closing, owners planning a renovation, and agents who want a builder&rsquo;s read for a client.</p>
+      <p style="margin:0; max-width:54ch; font-family:'Libre Caslon Text', serif; font-style:italic; font-size:16px; line-height:1.65; color:rgba(247,244,238,.6);">For buyers before closing, owners planning a renovation, and agents who want a builder&rsquo;s read for a client. Booked separately from our free estimates.</p>
       <div class="cw-dt" style="margin-top:4px;"><a class="nh-btn nh-brass" href="#contact" onClick="{{ pickWalk }}">Book a walkthrough</a></div>
     </div>
     <div data-reveal data-mq="wt-sheet" style="position:relative; padding:0 16px 16px 0;">
@@ -1016,32 +1138,66 @@
       <div style="position:relative; background:#F7F4EE; border-radius:2px; padding:12px; box-shadow:0 34px 80px rgba(5,10,20,.42);">
         <div style="border:1px solid rgba(22,48,91,.2); padding:clamp(26px,2.8vw,40px) clamp(24px,2.8vw,38px) clamp(14px,1.6vw,20px); display:flex; flex-direction:column;">
           <div data-mq="wt-sketch" style="margin:0 0 22px; padding:0 4px;">
-              <svg viewBox="236 4 388 142" role="img" aria-label="Elevation sketch of a house with three spots circled for attention" style="width:100%; height:auto; display:block;">
-                <line x1="30" y1="132" x2="870" y2="132" stroke="#16305B" stroke-width="2"></line>
-                <line x1="30" y1="138" x2="870" y2="138" stroke="#16305B" stroke-width="1" opacity="0.3"></line>
-                <path d="M310,132 L310,66 M550,132 L550,66" stroke="#16305B" stroke-width="1.6"></path>
-                <path d="M296,66 L430,18 L564,66" fill="none" stroke="#16305B" stroke-width="1.8"></path>
-                <line x1="296" y1="66" x2="564" y2="66" stroke="#16305B" stroke-width="1" opacity="0.5"></line>
-                <rect x="414" y="88" width="32" height="44" fill="none" stroke="#16305B" stroke-width="1.3"></rect>
-                <g fill="none" stroke="#16305B" stroke-width="1.2"><rect x="336" y="80" width="28" height="32"></rect><rect x="496" y="80" width="28" height="32"></rect></g>
-                <g stroke="#16305B" stroke-width="0.9" opacity="0.7"><line x1="350" y1="80" x2="350" y2="112"></line><line x1="336" y1="96" x2="364" y2="96"></line><line x1="510" y1="80" x2="510" y2="112"></line><line x1="496" y1="96" x2="524" y2="96"></line></g>
-                <g fill="none" stroke="#A9873F" stroke-width="1.4"><circle cx="298" cy="64" r="11"></circle><circle cx="350" cy="113" r="11"></circle><circle cx="446" cy="130" r="11"></circle></g>
+              <svg viewBox="40 6 380 172" role="img" aria-label="Front elevation of an old stone farmhouse with a kitchen wing" style="width:100%; height:auto; display:block;">
+                <g fill="none" stroke="#16305B" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M44,152 L416,152" stroke-width="1.8"></path><path d="M44,157 L416,157" stroke-width="0.9" opacity="0.3"></path>
+                  <path d="M94,30 L94,10 L110,10 L110,30 M290,30 L290,10 L306,10 L306,30" stroke-width="1.4"></path><path d="M91,10 L113,10 M287,10 L309,10" stroke-width="1.8"></path>
+                  <path d="M60,70 L88,30 L312,30 L340,70 Z" stroke-width="1.6" fill="#F7F4EE"></path>
+                  <g stroke-width="0.7" opacity="0.35"><path d="M74,60 L326,60 M81,50 L319,50 M88,40 L312,40"></path></g>
+                  <path d="M70,70 L70,152 M330,70 L330,152" stroke-width="1.6"></path><path d="M70,70 L330,70" stroke-width="1.2"></path>
+                  <path d="M73,77 L83,77 M89,77 L97,77 M121,77 L127,77 M133,77 L139,77 M173,77 L179,77 M185,77 L193,77 M223,77 L235,77 M271,77 L279,77 M315,77 L321,77 M79,84 L85,84 M91,84 L99,84 M135,84 L141,84 M173,84 L181,84 M187,84 L197,84 M221,84 L229,84 M235,84 L241,84 M263,84 L271,84 M277,84 L283,84 M319,84 L325,84 M73,91 L79,91 M85,91 L91,91 M129,91 L141,91 M181,91 L193,91 M215,91 L225,91 M231,91 L239,91 M273,91 L279,91 M319,91 L326,91 M79,98 L91,98 M125,98 L131,98 M137,98 L149,98 M169,98 L179,98 M185,98 L193,98 M217,98 L229,98 M235,98 L241,98 M275,98 L285,98 M73,105 L85,105 M91,105 L97,105 M131,105 L143,105 M173,105 L183,105 M223,105 L235,105 M269,105 L281,105 M317,105 L323,105 M79,126 L87,126 M319,126 L326,126 M73,133 L79,133 M85,133 L93,133 M183,133 L189,133 M221,133 L231,133 M79,140 L89,140 M267,140 L273,140 M311,140 L323,140 M73,147 L81,147 M87,147 L93,147 M183,147 L193,147 M317,147 L326,147" stroke-width="0.6" opacity="0.32"></path>
+                  <path d="M62,113 L338,113 L334,120 L66,120 Z" stroke-width="1.2" fill="#F7F4EE"></path>
+                  <g stroke-width="1.1"><rect x="96" y="76" width="20" height="28" fill="#F7F4EE"></rect><path d="M106,76 L106,104 M96,85 L116,85 M96,94 L116,94" stroke-width="0.7"></path><path d="M94,105 L118,105" stroke-width="1.6"></path><rect x="141" y="76" width="20" height="28" fill="#F7F4EE"></rect><path d="M151,76 L151,104 M141,85 L161,85 M141,94 L161,94" stroke-width="0.7"></path><path d="M139,105 L163,105" stroke-width="1.6"></path><rect x="190" y="76" width="20" height="28" fill="#F7F4EE"></rect><path d="M200,76 L200,104 M190,85 L210,85 M190,94 L210,94" stroke-width="0.7"></path><path d="M188,105 L212,105" stroke-width="1.6"></path><rect x="239" y="76" width="20" height="28" fill="#F7F4EE"></rect><path d="M249,76 L249,104 M239,85 L259,85 M239,94 L259,94" stroke-width="0.7"></path><path d="M237,105 L261,105" stroke-width="1.6"></path><rect x="284" y="76" width="20" height="28" fill="#F7F4EE"></rect><path d="M294,76 L294,104 M284,85 L304,85 M284,94 L304,94" stroke-width="0.7"></path><path d="M282,105 L306,105" stroke-width="1.6"></path><rect x="102" y="124" width="20" height="28" fill="#F7F4EE"></rect><path d="M112,124 L112,152 M102,133 L122,133 M102,142 L122,142" stroke-width="0.7"></path><path d="M100,153 L124,153" stroke-width="1.6"></path><rect x="93" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="124" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="147" y="124" width="20" height="28" fill="#F7F4EE"></rect><path d="M157,124 L157,152 M147,133 L167,133 M147,142 L167,142" stroke-width="0.7"></path><path d="M145,153 L169,153" stroke-width="1.6"></path><rect x="138" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="169" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="233" y="124" width="20" height="28" fill="#F7F4EE"></rect><path d="M243,124 L243,152 M233,133 L253,133 M233,142 L253,142" stroke-width="0.7"></path><path d="M231,153 L255,153" stroke-width="1.6"></path><rect x="224" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="255" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="278" y="124" width="20" height="28" fill="#F7F4EE"></rect><path d="M288,124 L288,152 M278,133 L298,133 M278,142 L298,142" stroke-width="0.7"></path><path d="M276,153 L300,153" stroke-width="1.6"></path><rect x="269" y="124" width="7" height="28" stroke-width="0.8"></rect><rect x="300" y="124" width="7" height="28" stroke-width="0.8"></rect></g>
+                  <rect x="188" y="124" width="24" height="28" fill="#F7F4EE" stroke-width="1.3"></rect><path d="M188,121 L212,121 M200,124 L200,152" stroke-width="0.9"></path><circle cx="206" cy="139" r="0.9" fill="#16305B"></circle>
+                  <path d="M182,152 L218,152 L218,155 L182,155 Z" stroke-width="1"></path>
+                  <path d="M330,96 L404,96 L404,152 M326,98 L356,78 L382,78 L408,98" stroke-width="1.4"></path>
+                  <g stroke-width="0.7" opacity="0.3"><path d="M334,106 L400,106 M334,114 L400,114 M334,122 L400,122 M334,130 L400,130 M334,138 L400,138 M334,146 L400,146"></path></g>
+                  <rect x="346" y="108" width="18" height="24" fill="#F7F4EE" stroke-width="1"></rect><path d="M355,108 L355,132 M346,120 L364,120" stroke-width="0.7"></path>
+                  <rect x="374" y="118" width="18" height="34" fill="#F7F4EE" stroke-width="1"></rect>
+                </g>
+                <g stroke="#A9873F" stroke-width="1" fill="none">
+                  <path d="M70,168 L404,168"></path><path d="M66,172 L74,164 M400,172 L408,164 M326,172 L334,164"></path><path d="M70,163 L70,173 M330,163 L330,173 M404,163 L404,173" stroke-width="0.8"></path>
+                </g>
               </svg>
           </div>
             <div data-mq="wt-item" style="display:flex; gap:16px; align-items:baseline; border-top:1px solid #D8CFBA; padding:15px 0;">
-              <span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border:1.4px solid #A9873F; border-radius:50%; transform:translateY(1px);"></span>
+              <span class="wt-icw" aria-hidden="true"><svg class="wt-ic wt-walk" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="#16305B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7,28.5 L27,28.5" stroke-width="1" opacity="0.4"></path>
+      <g class="wk-fig">
+        <g class="wk-legs"><path class="wk-l1" d="M16.2,20.2 L13.8,27.6"></path><path class="wk-l2" d="M16.2,20.2 L18.8,27.6"></path></g>
+        <path d="M16.9,13.4 L16.2,20.4"></path>
+        <path class="wk-arm" d="M16.8,15 L13.4,18.8"></path>
+        <path d="M16.8,15 L20,17.4"></path><rect x="19.2" y="14" width="5" height="6.2" rx="0.6" fill="#F7F4EE" stroke-width="1.2"></rect><path d="M20.6,16.2 L22.8,16.2 M20.6,18 L22.4,18" stroke-width="0.8"></path>
+        <circle cx="17.2" cy="10.6" r="2.6" fill="#F7F4EE"></circle>
+        <path d="M13.6,8.6 C13.6,5.4 20.8,5.4 20.8,8.6 Z" fill="#A9873F" stroke="#A9873F" stroke-width="1"></path><path d="M12.6,8.7 L21.8,8.7" stroke="#A9873F" stroke-width="1.5"></path>
+      </g>
+    </svg></span>
               <span style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'Libre Caslon Display', serif; font-size:22px; line-height:1.2; color:#0F1D33;">On site, in person</span><span style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.55; color:#4A4638;">We walk the house with you, room by room.</span></span>
             </div>
             <div data-mq="wt-item" style="display:flex; gap:16px; align-items:baseline; border-top:1px solid #D8CFBA; padding:15px 0;">
-              <span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border:1.4px solid #A9873F; border-radius:50%; transform:translateY(1px);"></span>
+              <span class="wt-icw" aria-hidden="true"><svg class="wt-ic wt-notes" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="#16305B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="6" width="16" height="22" rx="1.6" fill="#F7F4EE"></rect><rect x="11.3" y="4" width="7.4" height="3.8" rx="1" fill="#FFFFFF" stroke-width="1.2"></rect>
+      <path class="nt-l nt-l1" pathLength="1" d="M10.2,12.5 C11.6,11.2 12.8,13.6 14.2,12.4 S16.9,11.2 19.8,12.4" stroke-width="1.1"></path>
+      <path class="nt-l nt-l2" pathLength="1" d="M10.2,16.8 C11.6,15.5 12.8,17.9 14.2,16.7 S16.9,15.5 19.8,16.7" stroke-width="1.1"></path>
+      <path class="nt-l nt-l3" pathLength="1" d="M10.2,21.1 C11.6,19.8 12.8,22.2 14.2,21 S15.6,20.2 16.6,20.9" stroke-width="1.1"></path>
+      <g class="nt-pen"><path d="M20.4,24.6 L27.4,17.6" stroke="#A9873F" stroke-width="2.2"></path><path d="M20.4,24.6 L19.6,26.4 L21.4,25.6" stroke="#A9873F" stroke-width="1"></path></g>
+    </svg></span>
               <span style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'Libre Caslon Display', serif; font-size:22px; line-height:1.2; color:#0F1D33;">Written notes</span><span style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.55; color:#4A4638;">A short summary of what we found.</span></span>
             </div>
             <div data-mq="wt-item" style="display:flex; gap:16px; align-items:baseline; border-top:1px solid #D8CFBA; padding:15px 0;">
-              <span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border:1.4px solid #A9873F; border-radius:50%; transform:translateY(1px);"></span>
+              <span class="wt-icw" aria-hidden="true"><svg class="wt-ic wt-calc" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="#16305B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="4.5" width="16" height="23" rx="2" fill="#F7F4EE"></rect>
+      <rect x="10.6" y="7.2" width="10.8" height="4.6" rx="0.6" fill="#FFFFFF" stroke-width="1.1"></rect><path class="cl-num" d="M12.6,9.5 L19.4,9.5" stroke="#A9873F" stroke-width="1.4"></path>
+      <g stroke-width="1"><rect class="cl-k cl-k0" x="10.8" y="14.4" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k1" x="14.7" y="14.4" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k2" x="18.6" y="14.4" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k3" x="10.8" y="18.3" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k4" x="14.7" y="18.3" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k5" x="18.6" y="18.3" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k6" x="10.8" y="22.2" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k7" x="14.7" y="22.2" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect><rect class="cl-k cl-k8" x="18.6" y="22.2" width="2.8" height="2.4" rx="0.5" fill="#FFFFFF"></rect></g>
+    </svg></span>
               <span style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'Libre Caslon Display', serif; font-size:22px; line-height:1.2; color:#0F1D33;">A budget range</span><span style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.55; color:#4A4638;">A realistic range for the work you&rsquo;re considering.</span></span>
             </div>
             <div data-mq="wt-item" style="display:flex; gap:16px; align-items:baseline; border-top:1px solid #D8CFBA; padding:15px 0;">
-              <span aria-hidden="true" style="flex:none; width:10px; height:10px; box-sizing:border-box; border:1.4px solid #A9873F; border-radius:50%; transform:translateY(1px);"></span>
+              <span class="wt-icw" aria-hidden="true"><svg class="wt-ic wt-ham" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="#16305B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7,28.5 L27,28.5" stroke-width="1" opacity="0.4"></path>
+      <path class="hm-nail" d="M22,28.4 L22,24.2 M20.4,24.2 L23.6,24.2" stroke-width="1.2"></path>
+      <g class="hm-arm"><path d="M8.5,23 L18.6,12.9" stroke-width="2.1"></path><path d="M15.6,9.9 L21.6,15.9" stroke="#A9873F" stroke-width="3.6"></path><path d="M21.6,15.9 L23,14.6" stroke="#A9873F" stroke-width="1.6"></path></g>
+    </svg></span>
               <span style="display:flex; flex-direction:column; gap:4px;"><span style="font-family:'Libre Caslon Display', serif; font-size:22px; line-height:1.2; color:#0F1D33;">What to fix first</span><span style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.55; color:#4A4638;">What&rsquo;s urgent and what can wait.</span></span>
             </div>
         </div>
@@ -1092,8 +1248,9 @@
           <a href="tel:+12155006311" style="font-family:'Libre Caslon Display', serif; font-size:30px; line-height:1.15; color:#F7F4EE;" style-hover="color:#C4A055;">(215) 500-6311</a>
           <span style="font-family:'Libre Caslon Text', serif; font-size:15px; color:rgba(247,244,238,.62);">Call or text</span>
         </div>
-        <div style="padding:18px 0; border-bottom:1px solid rgba(247,244,238,.16); font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.6; color:#F7F4EE;">Based in New Hope, Pennsylvania</div>
-        <div style="padding:18px 0; border-bottom:1px solid rgba(247,244,238,.16); font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.6; color:#F7F4EE;">Serving Bucks County, the Main Line &amp; New Jersey</div>
+        <div data-mq="ct-next" style="display:flex; gap:16px; align-items:baseline; padding:16px 0; border-bottom:1px solid rgba(247,244,238,.16);"><span style="flex:none; width:18px; height:1px; background:#C4A055; transform:translateY(-5px);"></span><span style="font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.55; color:#F7F4EE;">We call or text you back within a business day.</span></div>
+        <div data-mq="ct-next" style="display:flex; gap:16px; align-items:baseline; padding:16px 0; border-bottom:1px solid rgba(247,244,238,.16);"><span style="flex:none; width:18px; height:1px; background:#C4A055; transform:translateY(-5px);"></span><span style="font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.55; color:#F7F4EE;">We come out and see the house and the work in person.</span></div>
+        <div data-mq="ct-next" style="display:flex; gap:16px; align-items:baseline; padding:16px 0; border-bottom:1px solid rgba(247,244,238,.16);"><span style="flex:none; width:18px; height:1px; background:#C4A055; transform:translateY(-5px);"></span><span style="font-family:'Libre Caslon Text', serif; font-size:16.5px; line-height:1.55; color:#F7F4EE;">You get a free estimate for the work.</span></div>
       </div>
     </div>
     <div data-reveal style="background:#F7F4EE; border-radius:6px; padding:44px 44px 40px; display:flex; flex-direction:column; gap:18px; box-shadow:0 34px 80px rgba(5,10,20,.4); align-self:start;">
@@ -1172,21 +1329,29 @@
   <input type="text" name="bot-field">
 </form>
 <!-- FOOTER -->
-<div data-screen-label="Footer" style="background:#0B1628; border-top:1px solid rgba(247,244,238,.1); padding:68px 48px 30px;">
-  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:52px;">
-    <div data-mq="ft-top" style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:64px; align-items:end;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:20px;">
-        <img src="assets/cwenar-logo.png" alt="Cwenar Construction" style="width:150px; height:auto; display:block;">
-        <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:rgba(247,244,238,.62); max-width:34ch; text-wrap:pretty;">Building across Pennsylvania and New Jersey since 1995.</div>
+<div data-screen-label="Footer" style="background:#0B1628; border-top:1px solid rgba(247,244,238,.1); padding:64px 48px 28px;">
+  <div style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
+    <div data-mq="ft-top" style="display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, .7fr) minmax(0, 1.25fr); gap:56px; align-items:start;">
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:18px;">
+        <img src="assets/cwenar-logo.png" alt="Cwenar Construction" style="width:156px; height:auto; display:block;">
+        <div style="font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.7; color:rgba(247,244,238,.72); max-width:34ch; text-wrap:pretty;">Building across Pennsylvania and New Jersey since 1995.</div>
+        <div style="font-family:'Libre Caslon Text', serif; font-size:14px; line-height:1.6; color:rgba(247,244,238,.5);">Licensed and insured in Pennsylvania and New Jersey</div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:10px; max-width:520px; width:100%; justify-self:end;">
-        <div style="font-family:'Libre Caslon Display', serif; font-size:28px; line-height:1.2; color:#F7F4EE;">Notes from the field</div>
-        <div style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.65; color:rgba(247,244,238,.62); text-wrap:pretty;">Once a month: what we&rsquo;re seeing on jobs, building trends worth knowing, and local news for homeowners.</div>
+      <nav aria-label="Footer" data-mq="ft-links" style="display:flex; flex-direction:column; align-items:flex-start; gap:15px; padding-top:6px;">
+        <a href="#field" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.66);" style-hover="color:#FFFFFF;">WORK</a>
+        <a href="#work" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.66);" style-hover="color:#FFFFFF;">WHAT WE BUILD</a>
+        <a href="#walkthrough" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.66);" style-hover="color:#FFFFFF;">WALKTHROUGHS</a>
+        <a href="#about" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.66);" style-hover="color:#FFFFFF;">ABOUT</a>
+        <a href="#contact" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.66);" style-hover="color:#FFFFFF;">CONTACT</a>
+      </nav>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="font-family:'Libre Caslon Display', serif; font-size:26px; line-height:1.2; color:#F7F4EE;">Notes from the field</div>
+        <div style="font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.65; color:rgba(247,244,238,.66); text-wrap:pretty;">Once a month: what we&rsquo;re seeing on jobs, building trends worth knowing, and local news for homeowners.</div>
         <sc-if value="{{ notesOpen }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
             <div data-mq="ft-form" style="display:flex; align-items:center; gap:20px; border-bottom:1px solid rgba(247,244,238,.32); transition:border-color .2s ease;">
-              <input id="cw-n-email" type="email" autocomplete="email" aria-label="Email address" placeholder="Your email" style="flex:1; min-width:0; box-sizing:border-box; font-family:'Archivo', sans-serif; font-size:16px; color:#F7F4EE; background:transparent; border:0; padding:13px 0; outline:none;">
-              <button type="button" onClick="{{ joinNotes }}" style="flex:none; background:none; border:0; padding:13px 0; cursor:pointer; font-family:'Archivo', sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; color:#C4A055; transition:color .2s ease;" style-hover="color:#F7F4EE;">SIGN UP &rarr;</button>
+              <input id="cw-n-email" type="email" autocomplete="email" aria-label="Email address" placeholder="Your email" style="flex:1; min-width:0; box-sizing:border-box; font-family:'Archivo', sans-serif; font-size:16px; color:#F7F4EE; background:transparent; border:0; padding:12px 0; outline:none;">
+              <button type="button" onClick="{{ joinNotes }}" style="flex:none; background:none; border:0; padding:12px 0; cursor:pointer; font-family:'Archivo', sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; color:#C4A055; transition:color .2s ease;" style-hover="color:#F7F4EE;">SIGN UP &rarr;</button>
             </div>
             <sc-if value="{{ notesErr }}" hint-placeholder-val="{{ false }}">
               <div style="font-size:13px; color:#E8B29F;">Please enter a valid email address.</div>
@@ -1194,29 +1359,18 @@
           </div>
         </sc-if>
         <sc-if value="{{ notesDone }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-top:8px; padding:13px 0; border-bottom:1px solid rgba(247,244,238,.32); font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.6; color:#F7F4EE; animation:cwrise .5s ease both;">You&rsquo;re on the list. Thanks for reading.</div>
+          <div style="margin-top:6px; padding:12px 0; border-bottom:1px solid rgba(247,244,238,.32); font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.6; color:#F7F4EE; animation:cwrise .5s ease both;">You&rsquo;re on the list. Thanks for reading.</div>
         </sc-if>
       </div>
     </div>
-    <div style="border-top:1px solid rgba(247,244,238,.12); padding-top:24px; display:flex; flex-direction:column; gap:16px;">
-      <div data-mq="ft-row" style="display:flex; justify-content:space-between; align-items:center; gap:20px 40px; flex-wrap:wrap;">
-        <nav aria-label="Footer" data-mq="ft-links" style="display:flex; align-items:center; gap:30px; flex-wrap:wrap;">
-          <a href="#field" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">WORK</a>
-          <a href="#work" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">WHAT WE BUILD</a>
-          <a href="#walkthrough" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">WALKTHROUGHS</a>
-          <a href="#about" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">ABOUT</a>
-          <a href="#contact" style="font-family:'Archivo', sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.16em; color:rgba(247,244,238,.62);" style-hover="color:#FFFFFF;">CONTACT</a>
-        </nav>
-      </div>
-      <div data-mq="ft-legal" style="display:flex; justify-content:space-between; gap:8px 24px; flex-wrap:wrap; font-size:13px; line-height:1.6; color:rgba(247,244,238,.5);">
-        <div>&copy; 2026 Cwenar Construction &middot; New Hope, Pennsylvania</div>
-        <div>Licensed and insured in Pennsylvania and New Jersey</div>
-      </div>
+    <div data-mq="ft-legal" style="border-top:1px solid rgba(247,244,238,.12); padding-top:22px; display:flex; justify-content:space-between; align-items:center; gap:10px 24px; flex-wrap:wrap; font-size:13px; line-height:1.6; color:rgba(247,244,238,.5);">
+      <div>&copy; 2026 Cwenar Construction &middot; New Hope, Pennsylvania</div>
+      <a href="/privacy.html" style="color:rgba(247,244,238,.62); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(247,244,238,.3);" style-hover="color:#FFFFFF;">Privacy policy</a>
     </div>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"typeface": {"editor": "enum", "options": ["Newsreader + Hanken Grotesk", "All sans (Archivo + Hanken)", "Caslon (current)"], "default": "Newsreader + Hanken Grotesk", "tsType": "string", "section": "Type"}, "phone": {"editor": "text", "default": "(215) 500-6311", "tsType": "string", "section": "Contact"}, "showAnnotations": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "explainOnHover": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "jobStages": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "ambientMotion": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "drawingMotion": {"editor": "enum", "options": ["Line draw (current)", "Quick reveal", "Still"], "default": "Quick reveal", "tsType": "string", "section": "Drawings"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"typeface": {"editor": "enum", "options": ["Newsreader + Hanken Grotesk", "All sans (Archivo + Hanken)", "Caslon (current)"], "default": "Newsreader + Hanken Grotesk", "tsType": "string", "section": "Type"}, "phone": {"editor": "text", "default": "(215) 500-6311", "tsType": "string", "section": "Contact"}, "explainOnHover": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "jobStages": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "ambientMotion": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "drawingMotion": {"editor": "enum", "options": ["Line draw (current)", "Quick reveal", "Still"], "default": "Quick reveal", "tsType": "string", "section": "Drawings"}}'>
 class Component extends DCLogic {
   state = { solid: false, svcClicked: false, stage: 1, hot: '', notesDone: false, notesErr: false, tab: 1, openIdea: -1, menuOpen: false, sent: false, err: false, sentName: '', emailCopied: false, dormerOpen: false, dormerIndex: 2, shotSet: 'dormer' };
 
@@ -1232,7 +1386,7 @@ class Component extends DCLogic {
     // On a phone there is no hover, so once the build finishes the first point opens on its own to show the drawing can be tapped.
     this._stT.push(setTimeout(() => {
       if (window.innerWidth > 760 || !(this.props.explainOnHover ?? true) || this.state.hot) return;
-      const first = (this._dwgData().hots[String(this.state.tab)] || [])[0];
+      const first = this._firstVisible(this.state.tab);
       if (first) this.setState({ hot: first.k });
     }, 3100));
   }
@@ -1240,35 +1394,38 @@ class Component extends DCLogic {
   _showTab(t) {
     // a category click shows the finished drawing right away; on a phone its first point opens too
     this._clearStages();
-    const first = (this._dwgData().hots[String(t)] || [])[0];
+    const first = this._firstVisible(t);
     const phone = window.innerWidth <= 760 && (this.props.explainOnHover ?? true);
     this.setState({ tab: t, svcClicked: true, stage: 4, hot: phone && first ? first.k : '' });
   }
   _touched() { return Date.now() - (this._touchT || 0) < 900; }
+  _firstVisible(t) {
+    // on a phone only the middle building is in frame, so open the first point that can actually be seen
+    const D = this._dwgData();
+    const vb = window.innerWidth <= 760 ? D.vbPhone[String(t)] : D.vbDesk;
+    return (D.hots[String(t)] || []).find((h) => h.x > vb[0] + vb[2] * 0.03 && h.x < vb[0] + vb[2] * 0.97 && h.y > vb[1] && h.y < vb[1] + vb[3]);
+  }
+  _applyVB() {
+    const svg = document.querySelector('#cw-dwg svg');
+    if (!svg) return;
+    const D = this._dwgData();
+    const vb = (window.innerWidth <= 760 ? D.vbPhone[String(this.state.tab)] : D.vbDesk).join(' ');
+    if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
+  }
   _place(k, el) {
-    // put the note in the white space beside the drawing, level with the dot, with a hairline to it
+    // the note floats beside the dot it explains, with a short hairline to it
     const D = document.getElementById('cw-dwg');
-    const S = D && D.querySelector('.cw-svgbox');
-    if (!D || !S || !el || !el.getBoundingClientRect) { this.setState({ hot: k }); return; }
-    const d = D.getBoundingClientRect(), sv = S.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (!D || !el || !el.getBoundingClientRect) { this.setState({ hot: k }); return; }
+    const d = D.getBoundingClientRect(), r = el.getBoundingClientRect();
     const x = r.left + r.width / 2 - d.left, y = r.top + r.height / 2 - d.top;
-    const onLeft = (r.left + r.width / 2) < (sv.left + sv.width / 2);
-    const gut = onLeft ? sv.left - d.left : d.right - sv.right;
-    let co;
-    if (gut >= 230) {
-      const w = Math.min(280, gut - 48);
-      const cl = onLeft ? (sv.left - d.left) - 24 - w : (sv.right - d.left) + 24;
-      const ct = Math.max(10, Math.min(y - 14, d.height - 150));
-      const a = onLeft ? cl + w + 10 : x + 13, b = onLeft ? x - 13 : cl - 10;
-      co = { mode: 'gutter', l: cl, t: ct, w: w, ll: Math.min(a, b), lt: Math.round(ct + 13), lw: Math.max(0, Math.abs(b - a)), ly: y };
-    } else {
-      const w = Math.min(300, d.width - 32);
-      co = { mode: 'overlay', l: onLeft ? d.width - w - 16 : 16, t: 14, w: w, ll: 0, lt: 0, lw: 0, ly: 0 };
-    }
+    const w = Math.min(300, d.width - 24);
+    const above = y > 175;
+    const l = Math.max(16, Math.min(x - 40, d.width - w - 20));
+    const co = { mode: above ? 'above' : 'below', l: l, t: above ? y - 22 : y + 22, w: w, ll: x, ly: above ? y - 22 : y + 9, lw: 13 };
     this.setState({ hot: k, co: co });
   }
   _dwgData() {
-    if (!this._dwg) this._dwg = { hots: {"0": [{"k": "t0-roof", "x": 276, "y": 132, "title": "Standing-seam roof", "body": "Metal panels joined by raised, interlocking seams, with no exposed fasteners. Built to last for decades."}, {"k": "t0-porch", "x": 205, "y": 264, "title": "Covered porch", "body": "A deep porch ties the house to the land around it."}, {"k": "t0-pool", "x": 565, "y": 301, "title": "Outbuildings, built as one", "body": "Barns, guest houses and pool houses, designed and built alongside the main house."}, {"k": "t0-site", "x": 450, "y": 392, "title": "Site work to keys", "body": "Excavation, foundation, framing and finishes, all under one contract."}], "1": [{"k": "t1-shell", "x": 520, "y": 168, "title": "The original shell stays", "body": "We keep the frame and the character that comes with it, then rebuild everything inside."}, {"k": "t1-beam", "x": 380, "y": 256, "title": "Bearing wall out, beam in", "body": "A new beam carries the floor above, so the rooms below can open into one."}, {"k": "t1-plan", "x": 504, "y": 352, "title": "The plan, rethought", "body": "Walls and stairs move to fit the way you actually live in the house."}, {"k": "t1-systems", "x": 232, "y": 326, "title": "New systems, end to end", "body": "Wiring, plumbing and HVAC replaced throughout, not patched onto what was there."}], "2": [{"k": "t2-cab", "x": 246, "y": 184, "title": "Shop-built cabinetry", "body": "Built to the room’s exact dimensions, so every inch of wall gets used."}, {"k": "t2-hood", "x": 512, "y": 168, "title": "A hood that’s ducted out", "body": "Vented outside, so smoke and cooking air actually leave the house."}, {"k": "t2-sink", "x": 402, "y": 290, "title": "The sink stays put", "body": "Keeping the sink where the plumbing already runs holds the budget down."}]}, stages: {"0": ["Site work", "Framed", "Closed in", "Finished"], "1": ["As found", "Opened up", "Framed", "Finished"], "2": ["As found", "Stripped", "Built", "Finished"]} };
+    if (!this._dwg) this._dwg = { hots: {"0": [{"k": "t0-barn", "x": 130, "y": 300, "title": "A barn to match", "body": "Board siding, a gambrel roof and a cupola, built in the same hand as the house so the property reads as one."}, {"k": "t0-roof", "x": 536, "y": 154, "title": "Standing-seam roof", "body": "Metal panels joined by raised seams with concealed fasteners, over ice-and-water underlayment at the eaves and valleys."}, {"k": "t0-porch", "x": 465, "y": 286, "title": "Covered porch", "body": "Framed into the house, not bolted on, and set on footings below the frost line."}, {"k": "t0-site", "x": 710, "y": 414, "title": "Site work to keys", "body": "Survey, excavation, footings and foundation come first. One contract carries it through to the final inspection."}, {"k": "t0-pool", "x": 825, "y": 323, "title": "Pool house", "body": "Built to the same standard as the main house, with power and plumbing run where it needs them."}, {"k": "t0-pav", "x": 1080, "y": 312, "title": "Outdoor pavilion", "body": "Timber posts on concrete piers, a standing-seam roof and a cupola, built to last as long as the house."}], "1": [{"k": "t1-garage", "x": 232, "y": 284, "title": "A garage and breezeway", "body": "A two-bay garage joined to the house by a covered breezeway, with rooflines matched to the original."}, {"k": "t1-systems", "x": 532, "y": 348, "title": "New systems, end to end", "body": "Wiring, plumbing and HVAC replaced throughout, and inspected at rough-in before a single wall closes."}, {"k": "t1-beam", "x": 680, "y": 278, "title": "Bearing wall out, beam in", "body": "The wall comes out under temporary shoring. An engineered beam carries the floor above, and new posts take the load to footings."}, {"k": "t1-plan", "x": 804, "y": 374, "title": "The plan, rethought", "body": "Walls and stairs move to fit how the house is lived in, with stairs rebuilt to current code for rise, run and headroom."}, {"k": "t1-shell", "x": 820, "y": 190, "title": "The original shell stays", "body": "Old framing is opened, checked and sistered where it has tired, so the house keeps its footprint and its character."}, {"k": "t1-add", "x": 1060, "y": 318, "title": "An addition that ties in", "body": "New foundation and framing tied into the old house, with the roof flashed into the original so it reads as one building."}], "2": [{"k": "t2-mud", "x": 247, "y": 290, "title": "A mudroom that works", "body": "Bench, cubbies and hooks right where the family comes in, with flooring that can take wet boots."}, {"k": "t2-cab", "x": 546, "y": 206, "title": "Shop-built cabinetry", "body": "Built to the room’s exact dimensions and scribed to walls that are never perfectly straight."}, {"k": "t2-sink", "x": 702, "y": 312, "title": "The sink stays put", "body": "Keeping the sink on its existing drain and vent lines holds the budget down."}, {"k": "t2-hood", "x": 812, "y": 190, "title": "A hood that’s ducted out", "body": "Vented through the wall or roof and sized to the range, with makeup air where code calls for it."}, {"k": "t2-bath", "x": 1000, "y": 255, "title": "A bath, start to finish", "body": "Waterproofed behind the tile, not just under it, with plumbing and venting inspected before the walls close."}]}, stages: {"0": ["Site work", "Framed", "Closed in", "Finished"], "1": ["As found", "Opened up", "Framed", "Finished"], "2": ["As found", "Stripped", "Built", "Finished"]}, vbDesk: [20, 40, 1200, 420], vbPhone: {"0": [356, 42, 580, 410], "1": [396, 42, 580, 410], "2": [396, 42, 580, 410]} };
     return this._dwg;
   }
 
@@ -1305,6 +1462,17 @@ class Component extends DCLogic {
       this._playStages();
     }
     this._soPrev = this._stagesOn();
+    const sheet = document.querySelector('[data-mq="wt-sheet"]');
+    if (sheet && 'IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      this._wtIO = new IntersectionObserver((es) => es.forEach((en) => {
+        if (en.isIntersecting) { this._wtIO.disconnect(); sheet.setAttribute('data-wt-play', '1'); this._wtT = setTimeout(() => sheet.removeAttribute('data-wt-play'), 2600); }
+      }), { threshold: 0.45 });
+      this._wtIO.observe(sheet);
+    }
+    this._onVB = () => { const p = window.innerWidth <= 760; if (p !== this._vbPhone) { this._vbPhone = p; this.forceUpdate(); } this._applyVB(); };
+    this._applyVB();
+    this._vbPhone = window.innerWidth <= 760;
+    window.addEventListener('resize', this._onVB);
     // mobile: lead Starting points with the first entry open (featured-card feel)
     if (window.innerWidth <= 760 && this.state.openIdea === -1) this.setState({ openIdea: 0 });
     setTimeout(() => {
@@ -1331,6 +1499,7 @@ class Component extends DCLogic {
 
   componentDidUpdate() {
     this._applyType();
+    this._applyVB();
     const so = this._stagesOn();
     if (so !== this._soPrev) { this._soPrev = so; this._playStages(); }
     const open = !!this.state.dormerOpen;
@@ -1353,6 +1522,9 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     if (this._drawIO) this._drawIO.disconnect();
     this._clearStages();
+    if (this._wtIO) this._wtIO.disconnect();
+    clearTimeout(this._wtT);
+    if (this._onVB) window.removeEventListener('resize', this._onVB);
     if (this._raf) cancelAnimationFrame(this._raf);
     document.documentElement.style.overflow = '';
   }
@@ -1420,8 +1592,10 @@ class Component extends DCLogic {
     const st = stagesOn ? this.state.stage : 4;
     const hotKey = this.state.hot || '';
     const list = D.hots[String(t)] || [];
-    const vb = hoverOn ? [96, 20, 580, 410] : [0, 0, 760, 440];
-    const hots = (hoverOn && st === 4) ? list.map((h, i) => ({
+    const phoneView = typeof window !== 'undefined' && window.innerWidth <= 760;
+    const vb = phoneView ? D.vbPhone[String(t)] : D.vbDesk;
+    const inView = (h) => h.x > vb[0] + vb[2] * 0.03 && h.x < vb[0] + vb[2] * 0.97 && h.y > vb[1] && h.y < vb[1] + vb[3];
+    const hots = (hoverOn && st === 4) ? list.filter(inView).map((h, i) => ({
       x: ((h.x - vb[0]) / vb[2] * 100).toFixed(2) + '%', y: ((h.y - vb[1]) / vb[3] * 100).toFixed(2) + '%',
       title: h.title, on: hotKey === h.k, onAttr: hotKey === h.k ? '1' : '0', delay: (0.15 + i * 0.12).toFixed(2) + 's',
       enter: (e) => { if (!this._touched()) this._place(h.k, e && e.currentTarget); },
@@ -1503,8 +1677,8 @@ class Component extends DCLogic {
     return {
       navBg: navSolid ? 'rgba(11,22,40,1)' : 'rgba(11,22,40,0)',
       navLine: navSolid ? 'rgba(253,252,249,.1)' : 'rgba(253,252,249,0)',
-      navH: this.state.solid ? '76px' : '120px',
-      logoW: this.state.solid ? '100px' : '168px',
+      navH: this.state.solid ? '76px' : '138px',
+      logoW: this.state.solid ? '100px' : '216px',
       navSolidAttr: this.state.solid ? '1' : '0',
       menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
       drawMotion: (this.props.jobStages ?? true) ? 'stage' : (motion === 'reveal' && this.state.svcClicked ? 'fade' : motion),
