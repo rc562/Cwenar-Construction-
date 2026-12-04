@@ -346,37 +346,52 @@
     }
     header[data-hide="1"] { transform: translateY(-100%); }
     header[data-hide="1"]:focus-within { transform: none; }
-    .rw-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    .rw-head { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 2px 16px 4px 0; min-width: 0; }
-    .rw-tile { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; margin: 0; padding: 0; border: 0; border-radius: 2px; overflow: hidden; background: #D9D1BF; cursor: zoom-in; font: inherit; -webkit-tap-highlight-color: transparent; }
-    .rw-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
-    .rw-feature { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; }
-    .rw-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 11px; text-align: left; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 14px; line-height: 1.35; color: #FDFCF9; background: linear-gradient(180deg, rgba(11,22,40,0) 0%, rgba(11,22,40,.74) 100%); opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
-    .rw-feature .rw-cap { font-size: 16px; padding: 44px 18px 15px; }
-    @media (hover: hover) { .rw-tile:hover img { transform: scale(1.035); } .rw-tile:hover .rw-cap { opacity: 1; transform: none; } }
+    .rw-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; }
+    .rw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .rw-tile { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; margin: 0; padding: 0; border: 0; border-radius: 2px; overflow: hidden; background: #D9D1BF; cursor: pointer; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+    .rw-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.6,.2,1); }
+    .rw-p0 { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; }
+    .rw-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 20px 17px; display: flex; flex-direction: column; gap: 3px; background: linear-gradient(180deg, rgba(11,22,40,0) 0%, rgba(11,22,40,.34) 45%, rgba(11,22,40,.78) 100%); pointer-events: none; }
+    .rw-name { font-size: 22px; line-height: 1.15; color: #FDFCF9; }
+    .rw-line { font-size: 14px; line-height: 1.4; color: rgba(253,252,249,.78); }
+    .rw-p0 .rw-cap { padding: 90px 28px 24px; }
+    .rw-p0 .rw-name { font-size: 30px; }
+    .rw-p0 .rw-line { font-size: 15px; }
+    @media (hover: hover) { .rw-tile:hover img { transform: scale(1.03); } }
     .rw-tile:focus-visible { outline: 2px solid #A9873F; outline-offset: 3px; }
-    .rw-tile:focus-visible .rw-cap { opacity: 1; transform: none; }
     @media (max-width: 1100px) {
-      .rw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .rw-head { grid-column: span 2; justify-content: flex-end; padding: 0 0 6px; }
+      .rw-grid { gap: 12px; }
+      .rw-cap { padding: 40px 14px 12px; }
+      .rw-name { font-size: 18px; }
+      .rw-line { font-size: 13px; }
+      .rw-p0 .rw-cap { padding: 70px 22px 18px; }
+      .rw-p0 .rw-name { font-size: 26px; }
     }
     @media (max-width: 760px) {
       #field { padding: 50px 22px 54px !important; }
       .rw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .rw-head { grid-column: 1 / -1; padding: 0 0 10px; gap: 8px; }
-      .rw-feature { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; height: auto; }
+      .rw-p0, .rw-p5 { grid-column: 1 / -1; grid-row: auto; height: auto; aspect-ratio: 4 / 3; }
+      .rw-cap { padding: 34px 12px 10px; }
+      .rw-name { font-size: 17px; }
+      .rw-line { display: none; }
+      .rw-p0 .rw-cap, .rw-p5 .rw-cap { padding: 60px 16px 14px; }
+      .rw-p0 .rw-name, .rw-p5 .rw-name { font-size: 22px; }
+      .rw-p0 .rw-line, .rw-p5 .rw-line { display: block; font-size: 14px; }
     }
     .rw-view { position: fixed; inset: 0; z-index: 200; background: rgba(9,17,31,.97); display: flex; flex-direction: column; padding: 64px 48px 28px; box-sizing: border-box; animation: cwfade .25s ease both; }
     .rw-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
     .rw-big { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
-    .rw-bar { flex: none; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .rw-bar { flex: none; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 68px; }
+    .rw-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rw-dots span { width: 6px; height: 6px; border-radius: 99px; background: rgba(253,252,249,.28); transition: background-color .2s ease, width .2s ease; }
+    .rw-dots span[data-on="1"] { width: 18px; background: #C4A055; }
     .rw-arrow { width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(253,252,249,.32); background: transparent; color: #FDFCF9; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
     .rw-arrow:hover { background: #FDFCF9; color: #0F1D33; border-color: #FDFCF9; }
     .rw-x { position: absolute; top: 12px; right: 14px; width: 48px; height: 48px; border: 0; background: transparent; color: rgba(253,252,249,.8); cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .rw-x:hover { color: #FFFFFF; }
     .rw-view button:focus-visible { outline: 2px solid #C4A055; outline-offset: 3px; }
     @media (max-width: 760px) { .rw-view { padding: 60px 0 calc(18px + env(safe-area-inset-bottom)); } .rw-bar { padding: 16px 22px 0; } }
-    @media (prefers-reduced-motion: reduce) { .rw-tile img, .rw-cap { transition: none; } .rw-view { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .rw-tile img { transition: none; } .rw-view { animation: none; } }
     [data-away] { transition: opacity .3s ease, visibility .3s ease, background-color .25s cubic-bezier(.2,.6,.2,1), border-color .25s cubic-bezier(.2,.6,.2,1); }
     [data-away="1"] { opacity: 0; visibility: hidden; pointer-events: none; }
 
@@ -1023,70 +1038,61 @@
 
 <!-- RECENT WORK -->
 <div id="field" data-screen-label="Recent work" style="background:#EDE7DA; padding:clamp(60px,6vw,88px) 48px;">
-  <div class="rw-grid" data-reveal style="max-width:1320px; margin:0 auto;">
+  <div data-reveal style="max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(22px,2.4vw,32px);">
     <div class="rw-head">
-      <h2 style="margin:0; font-family:'Libre Caslon Display', serif; font-weight:400; font-size:clamp(34px, 3.2vw, 48px); line-height:1.04; color:#0F1D33; text-wrap:balance;">Recent work</h2>
-      <p style="margin:0; font-family:'Libre Caslon Text', serif; font-size:15px; line-height:1.6; color:#4A4638; text-wrap:pretty;">Finished houses and work in progress.</p>
+      <h2 style="margin:0; font-family:'Libre Caslon Display', serif; font-weight:400; font-size:50px; line-height:1.1; color:#0F1D33; text-wrap:balance;">Recent work</h2>
+      <p style="margin:0; font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.6; color:#4A4638; text-wrap:pretty;">Finished houses and work in progress.</p>
     </div>
-    <button type="button" id="shot-0" class="rw-tile rw-feature" onClick="{{ openShot0 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Beamed living room. Opens the photo viewer.">
-      <img src="assets/field-13-living.jpg" alt="Living room with timber ceiling beams, deep green walls, a marble fireplace surround and built-in shelves" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Beamed living room</span>
+    <div class="rw-grid">
+    <button type="button" id="shot-0" class="rw-tile rw-p0" onClick="{{ openShot0 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Whole-house interior, kitchen, baths and living spaces. Opens the project photos.">
+      <img src="assets/job2-kitchen-island.jpg" alt="Kitchen with a waterfall-edge stone island, counter stools, pendant lights and a wall of glass doors to the deck" loading="lazy">
+      <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Whole-house interior</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Kitchen, baths and living spaces</span></span>
     </button>
-    <button type="button" id="shot-1" class="rw-tile" onClick="{{ openShot1 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Whole-home rebuild. Opens the photo viewer.">
-      <img src="assets/field-01.jpg" alt="New-build farmhouse exterior with standing-seam metal roof, Bucks County, PA" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Whole-home rebuild</span>
-    </button>
-    <button type="button" id="shot-2" class="rw-tile" onClick="{{ openShot2 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Primary bath. Opens the photo viewer.">
-      <img src="assets/field-03.jpg" alt="Primary bath with marble slab walls, freestanding tub, and brass fixtures" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Primary bath</span>
-    </button>
-    <button type="button" id="shot-3" class="rw-tile" onClick="{{ openShot3 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Modern new build. Opens the photo viewer.">
+    <button type="button" id="shot-1" class="rw-tile rw-p1" onClick="{{ openShot1 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Modern new build, inside and out. Opens the project photos.">
       <img src="assets/field-12-addition.jpg" alt="New two-story modern house in black siding, with walls of windows above a wide wood deck" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Modern new build</span>
+      <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Modern new build</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Inside and out</span></span>
     </button>
-    <button type="button" id="shot-4" class="rw-tile" onClick="{{ openShot4 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Custom kitchen. Opens the photo viewer.">
-      <img src="assets/field-02.jpg" alt="Custom white-oak kitchen with Wolf range and quartzite counters" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Custom kitchen</span>
-    </button>
-    <button type="button" id="shot-5" class="rw-tile" onClick="{{ openShot5 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Outdoor pavilion, with photos of the build. Opens the photo viewer.">
+    <button type="button" id="shot-2" class="rw-tile rw-p2" onClick="{{ openShot2 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Outdoor pavilion, from framing to finish. Opens the project photos.">
       <img src="assets/field-11.jpg" alt="Finished outdoor pavilion with metal roof, cupola, and dining table beside the stone house" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Outdoor pavilion</span>
+      <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Outdoor pavilion</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">From framing to finish</span></span>
     </button>
-    <button type="button" id="shot-6" class="rw-tile" onClick="{{ openShot6 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Kitchen with waterfall island. Opens the photo viewer.">
-      <img src="assets/field-14-kitchen.jpg" alt="Kitchen with a green waterfall-edge island, stone slab backsplash, brass hood and herringbone oak floor" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Kitchen with waterfall island</span>
-    </button>
-    <button type="button" id="shot-7" class="rw-tile" onClick="{{ openShot7 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Garage dormer, with photos of the build. Opens the photo viewer.">
-      <img src="assets/field-07.jpg" alt="Completed three-bay garage with new shingled dormer and upper windows" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Garage dormer</span>
-    </button>
-    <button type="button" id="shot-8" class="rw-tile" onClick="{{ openShot8 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Wet bar built-ins. Opens the photo viewer.">
-      <img src="assets/field-04.jpg" alt="Arched wet-bar built-in with fluted oak cabinetry and quartzite backsplash" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Wet bar built-ins</span>
-    </button>
-    <button type="button" id="shot-9" class="rw-tile" onClick="{{ openShot9 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Cape renovation and garage addition. Opens the photo viewer.">
+    <button type="button" id="shot-3" class="rw-tile rw-p3" onClick="{{ openShot3 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Cape renovation, new dormers and a garage addition. Opens the photo.">
       <img src="assets/cape-strip.jpg" alt="Finished renovation: white brick cape with new dormers and an attached two-car garage addition" loading="lazy" style="object-position:center 42%;">
-      <span class="rw-cap" aria-hidden="true">Cape renovation and garage addition</span>
+      <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Cape renovation</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">New dormers and a garage addition</span></span>
     </button>
-    <button type="button" id="shot-10" class="rw-tile" onClick="{{ openShot10 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Great room, in progress. Opens the photo viewer.">
-      <img src="assets/field-05.jpg" alt="Great room with stacked-stone fireplace and arched built-ins, mid-build" loading="lazy">
-      <span class="rw-cap" aria-hidden="true">Great room, in progress</span>
+    <button type="button" id="shot-4" class="rw-tile rw-p4" onClick="{{ openShot4 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Garage dormer, before, during and after. Opens the project photos.">
+      <img src="assets/field-07.jpg" alt="Completed three-bay garage with new shingled dormer and upper windows" loading="lazy">
+      <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Garage dormer</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Before, during and after</span></span>
     </button>
+    <button type="button" id="shot-5" class="rw-tile rw-p5" onClick="{{ openShot5 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Whole-home rebuild, Bucks County. Opens the photo.">
+      <img src="assets/field-01.jpg" alt="New-build farmhouse exterior with standing-seam metal roof, Bucks County, PA" loading="lazy">
+      <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Whole-home rebuild</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Bucks County</span></span>
+    </button>
+    </div>
   </div>
 </div>
 
 <sc-if value="{{ shotOpen }}" hint-placeholder-val="{{ false }}">
-  <div id="shot-dialog" class="rw-view" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-describedby="shot-caption" tabIndex="-1" onKeyDown="{{ shotKey }}" onClick="{{ shotBackdrop }}" onTouchStart="{{ shotTouchStart }}" onTouchEnd="{{ shotTouchEnd }}">
+  <div id="shot-dialog" class="rw-view" role="dialog" aria-modal="true" aria-label="{{ shotProject }}" aria-describedby="shot-caption" tabIndex="-1" onKeyDown="{{ shotKey }}" onClick="{{ shotBackdrop }}" onTouchStart="{{ shotTouchStart }}" onTouchEnd="{{ shotTouchEnd }}">
     <button type="button" class="rw-x" onClick="{{ closeShot }}" aria-label="Close photo viewer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
     <div class="rw-stage" onClick="{{ shotBackdrop }}">
       <img class="rw-big" src="{{ shotSrc }}" alt="{{ shotAlt }}" loading="lazy" decoding="async">
     </div>
     <div class="rw-bar">
-      <div id="shot-caption" aria-live="polite" style="font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.4; color:#FDFCF9;">{{ shotCaption }}</div>
-      <div style="display:flex; gap:10px; flex:none;">
-        <button type="button" class="rw-arrow" onClick="{{ shotPrev }}" aria-label="Previous photo">&#8592;</button>
-        <button type="button" class="rw-arrow" onClick="{{ shotNext }}" aria-label="Next photo">&#8594;</button>
+      <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+        <div id="shot-caption" aria-live="polite" style="font-family:'Libre Caslon Text', serif; font-size:16px; line-height:1.4; color:#FDFCF9;">{{ shotCaption }}</div>
+        <sc-if value="{{ shotMany }}" hint-placeholder-val="{{ true }}">
+          <div class="rw-dots" aria-hidden="true">
+            <sc-for list="{{ shotDots }}" as="d" hint-placeholder-count="6"><span data-on="{{ d.on }}"></span></sc-for>
+          </div>
+        </sc-if>
       </div>
+      <sc-if value="{{ shotMany }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; gap:10px; flex:none;">
+          <button type="button" class="rw-arrow" onClick="{{ shotPrev }}" aria-label="Previous photo">&#8592;</button>
+          <button type="button" class="rw-arrow" onClick="{{ shotNext }}" aria-label="Next photo">&#8594;</button>
+        </div>
+      </sc-if>
     </div>
   </div>
 </sc-if>
@@ -1340,7 +1346,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"typeface": {"editor": "enum", "options": ["Newsreader + Hanken Grotesk", "All sans (Archivo + Hanken)", "Caslon (current)"], "default": "Newsreader + Hanken Grotesk", "tsType": "string", "section": "Type"}, "phone": {"editor": "text", "default": "(215) 500-6311", "tsType": "string", "section": "Contact"}, "explainOnHover": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "jobStages": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "ambientMotion": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Drawings"}, "drawingMotion": {"editor": "enum", "options": ["Line draw (current)", "Quick reveal", "Still"], "default": "Quick reveal", "tsType": "string", "section": "Drawings"}}'>
 class Component extends DCLogic {
-  state = { solid: false, svcClicked: false, stage: 1, hot: '', notesDone: false, notesErr: false, tab: 1, openIdea: -1, menuOpen: false, sent: false, err: false, sentName: '', emailCopied: false, dormerOpen: false, dormerIndex: 0 };
+  state = { solid: false, svcClicked: false, stage: 1, hot: '', notesDone: false, notesErr: false, tab: 1, openIdea: -1, menuOpen: false, sent: false, err: false, sentName: '', emailCopied: false, dormerOpen: false, dormerIndex: 0, shotProj: 0 };
 
 
   _stagesOn() { return this.props.jobStages ?? true; }
@@ -1502,19 +1508,24 @@ class Component extends DCLogic {
     document.documentElement.style.overflow = '';
   }
 
+  _shotSets() {
+    return this._sets || (this._sets = [[{"src": "assets/job2-kitchen-island.jpg", "alt": "Kitchen with a waterfall-edge stone island, counter stools, pendant lights and a wall of glass doors to the deck", "caption": "Kitchen"}, {"src": "assets/job2-kitchen-range.jpg", "alt": "Custom oak cabinetry to the ceiling around a Wolf range, with a stone slab backsplash and brass pot filler", "caption": "Kitchen, range wall"}, {"src": "assets/job2-living.jpg", "alt": "Open living room with a floating media console, the arched wet bar and kitchen beyond, and a glass-railed stair", "caption": "Living room"}, {"src": "assets/field-04.jpg", "alt": "Arched wet-bar built-in with fluted oak cabinetry and quartzite backsplash", "caption": "Wet bar"}, {"src": "assets/job2-primary-bath.jpg", "alt": "Primary bath with floating oak vanities, marble floors and a glass-enclosed wet room with a freestanding tub", "caption": "Primary bath"}, {"src": "assets/job2-primary-shower.jpg", "alt": "Marble-walled shower with brass fixtures, a floating bench and a frosted-glass pocket door", "caption": "Primary shower"}, {"src": "assets/job2-powder.jpg", "alt": "Powder room with a botanical mural wallcovering, vessel sink, floating oak vanity and brass pendants", "caption": "Powder room"}, {"src": "assets/job2-bath-glow.jpg", "alt": "Bath with a floating oak vanity, lighting beneath it, and plantation shutters", "caption": "Bath with floating vanity"}, {"src": "assets/job2-bath-vanity.jpg", "alt": "Floating oak vanity with a brass-framed mirror and sconces", "caption": "Bath vanity"}, {"src": "assets/field-05.jpg", "alt": "Great room with stacked-stone fireplace and arched built-ins, mid-build", "caption": "Great room, during the build"}], [{"src": "assets/field-12-addition.jpg", "alt": "New two-story modern house in black siding, with walls of windows above a wide wood deck", "caption": "Modern new build"}, {"src": "assets/field-13-living.jpg", "alt": "Living room with timber ceiling beams, deep green walls, a marble fireplace surround and built-in shelves", "caption": "Beamed living room"}, {"src": "assets/field-14-kitchen.jpg", "alt": "Kitchen with a green waterfall-edge island, stone slab backsplash, brass hood and herringbone oak floor", "caption": "Kitchen with waterfall island"}], [{"src": "assets/field-11.jpg", "alt": "Finished outdoor pavilion with metal roof, cupola, and dining table beside the stone house", "caption": "Outdoor pavilion"}, {"src": "assets/field-06.jpg", "alt": "Outdoor pavilion and stone bar under construction", "caption": "Outdoor pavilion, in progress"}, {"src": "assets/field-09.jpg", "alt": "Pavilion wrapped and papered, copper cupola staged on the patio", "caption": "Outdoor pavilion, nearly done"}, {"src": "assets/field-10.jpg", "alt": "Finished outdoor pavilion from the lawn, with cupola, metal roof, and stone base", "caption": "Outdoor pavilion, from the yard"}], [{"src": "assets/cape-strip.jpg", "alt": "Finished renovation: white brick cape with new dormers and an attached two-car garage addition", "caption": "Cape renovation and garage addition"}], [{"src": "assets/field-07.jpg", "alt": "Completed three-bay garage with new shingled dormer and upper windows", "caption": "Garage dormer"}, {"src": "assets/field-07-prep.jpg", "alt": "Three-bay garage tarped and prepped before roof work", "caption": "Garage dormer, prep day"}, {"src": "assets/field-08.jpg", "alt": "Garage roof opened up with new dormer framing going in", "caption": "Garage dormer, framing"}], [{"src": "assets/field-01.jpg", "alt": "New-build farmhouse exterior with standing-seam metal roof, Bucks County, PA", "caption": "Whole-home rebuild"}]]);
+  }
+
   _shotList() {
-    return this._shots || (this._shots = [{"src": "assets/field-13-living.jpg", "alt": "Living room with timber ceiling beams, deep green walls, a marble fireplace surround and built-in shelves", "caption": "Beamed living room"}, {"src": "assets/field-01.jpg", "alt": "New-build farmhouse exterior with standing-seam metal roof, Bucks County, PA", "caption": "Whole-home rebuild"}, {"src": "assets/field-03.jpg", "alt": "Primary bath with marble slab walls, freestanding tub, and brass fixtures", "caption": "Primary bath"}, {"src": "assets/field-12-addition.jpg", "alt": "New two-story modern house in black siding, with walls of windows above a wide wood deck", "caption": "Modern new build"}, {"src": "assets/field-02.jpg", "alt": "Custom white-oak kitchen with Wolf range and quartzite counters", "caption": "Custom kitchen"}, {"src": "assets/field-06.jpg", "alt": "Outdoor pavilion and stone bar under construction", "caption": "Outdoor pavilion, in progress"}, {"src": "assets/field-09.jpg", "alt": "Pavilion wrapped and papered, copper cupola staged on the patio", "caption": "Outdoor pavilion, nearly done"}, {"src": "assets/field-10.jpg", "alt": "Finished outdoor pavilion from the lawn, with cupola, metal roof, and stone base", "caption": "Outdoor pavilion, from the yard"}, {"src": "assets/field-11.jpg", "alt": "Finished outdoor pavilion with metal roof, cupola, and dining table beside the stone house", "caption": "Outdoor pavilion"}, {"src": "assets/field-14-kitchen.jpg", "alt": "Kitchen with a green waterfall-edge island, stone slab backsplash, brass hood and herringbone oak floor", "caption": "Kitchen with waterfall island"}, {"src": "assets/field-07-prep.jpg", "alt": "Three-bay garage tarped and prepped before roof work", "caption": "Garage dormer, prep day"}, {"src": "assets/field-08.jpg", "alt": "Garage roof opened up with new dormer framing going in", "caption": "Garage dormer, framing"}, {"src": "assets/field-07.jpg", "alt": "Completed three-bay garage with new shingled dormer and upper windows", "caption": "Garage dormer"}, {"src": "assets/field-04.jpg", "alt": "Arched wet-bar built-in with fluted oak cabinetry and quartzite backsplash", "caption": "Wet bar built-ins"}, {"src": "assets/cape-strip.jpg", "alt": "Finished renovation: white brick cape with new dormers and an attached two-car garage addition", "caption": "Cape renovation and garage addition"}, {"src": "assets/field-05.jpg", "alt": "Great room with stacked-stone fireplace and arched built-ins, mid-build", "caption": "Great room, in progress"}]);
+    const sets = this._shotSets();
+    return sets[this.state.shotProj || 0] || sets[0];
   }
 
   _shotStep(dir) {
     const n = this._shotList().length;
+    if (n < 2) return;
     this.setState({ dormerIndex: ((this.state.dormerIndex || 0) + dir + n) % n });
   }
 
   _shotOpeners() {
-    const at = [0, 1, 2, 3, 4, 8, 9, 12, 13, 14, 15];
     const o = {};
-    at.forEach((idx, i) => { o['openShot' + i] = () => { this._shotTrigger = 'shot-' + i; this.setState({ dormerOpen: true, dormerIndex: idx }); }; });
+    this._shotSets().forEach((set, i) => { o['openShot' + i] = () => { this._shotTrigger = 'shot-' + i; this.setState({ dormerOpen: true, shotProj: i, dormerIndex: 0 }); }; });
     return o;
   }
 
@@ -1645,9 +1656,12 @@ class Component extends DCLogic {
 
       ...this._shotOpeners(),
       shotOpen: !!this.state.dormerOpen,
+      shotProject: ["Whole-house interior", "Modern new build", "Outdoor pavilion", "Cape renovation", "Garage dormer", "Whole-home rebuild"][this.state.shotProj || 0],
       shotSrc: (this._shotList()[this.state.dormerIndex] || this._shotList()[0]).src,
       shotAlt: (this._shotList()[this.state.dormerIndex] || this._shotList()[0]).alt,
       shotCaption: (this._shotList()[this.state.dormerIndex] || this._shotList()[0]).caption,
+      shotMany: this._shotList().length > 1,
+      shotDots: this._shotList().map((f, i) => ({ on: i === (this.state.dormerIndex || 0) ? '1' : '0' })),
       closeShot: () => this.setState({ dormerOpen: false }),
       shotPrev: () => this._shotStep(-1),
       shotNext: () => this._shotStep(1),
