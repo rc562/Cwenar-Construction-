@@ -357,7 +357,12 @@
     .rw-p0 .rw-cap { padding: 90px 28px 24px; }
     .rw-p0 .rw-name { font-size: 30px; }
     .rw-p0 .rw-line { font-size: 15px; }
-    @media (hover: hover) { .rw-tile:hover img { transform: scale(1.03); } }
+    @media (hover: hover) { .rw-tile:hover img { transform: scale(1.03); } .rw-tile:hover .rw-more-back { transform: translate(1.5px, -1.5px); } }
+    .rw-multi .rw-cap { padding-right: 60px; }
+    .rw-more { position: absolute; right: 18px; bottom: 18px; width: 24px; height: 24px; color: #FDFCF9; filter: drop-shadow(0 1px 3px rgba(11,22,40,.55)); pointer-events: none; }
+    .rw-more svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .rw-more-back { transition: transform .35s cubic-bezier(.2,.6,.2,1); }
+    .rw-p0 .rw-more { right: 26px; bottom: 26px; width: 28px; height: 28px; }
     .rw-tile:focus-visible { outline: 2px solid #A9873F; outline-offset: 3px; }
     @media (max-width: 1100px) {
       .rw-grid { gap: 12px; }
@@ -366,6 +371,8 @@
       .rw-line { font-size: 13px; }
       .rw-p0 .rw-cap { padding: 70px 22px 18px; }
       .rw-p0 .rw-name { font-size: 26px; }
+      .rw-more { right: 14px; bottom: 14px; width: 21px; height: 21px; }
+      .rw-p0 .rw-more { right: 22px; bottom: 20px; width: 26px; height: 26px; }
     }
     @media (max-width: 760px) {
       #field { padding: 50px 22px 54px !important; }
@@ -375,6 +382,9 @@
       .rw-name { font-size: 17px; }
       .rw-line { display: none; }
       .rw-p0 .rw-cap, .rw-p5 .rw-cap { padding: 60px 16px 14px; }
+      .rw-more { right: 10px; bottom: 11px; width: 19px; height: 19px; }
+      .rw-p0 .rw-more { right: 16px; bottom: 16px; width: 23px; height: 23px; }
+      .rw-multi .rw-cap { padding-right: 40px; }
       .rw-p0 .rw-name, .rw-p5 .rw-name { font-size: 22px; }
       .rw-p0 .rw-line, .rw-p5 .rw-line { display: block; font-size: 14px; }
     }
@@ -1044,25 +1054,29 @@
       <p style="margin:0; font-family:'Libre Caslon Text', serif; font-size:15.5px; line-height:1.6; color:#4A4638; text-wrap:pretty;">Finished houses and work in progress.</p>
     </div>
     <div class="rw-grid">
-    <button type="button" id="shot-0" class="rw-tile rw-p0" onClick="{{ openShot0 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Whole-house interior, kitchen, baths and living spaces. Opens the project photos.">
+    <button type="button" id="shot-0" class="rw-tile rw-p0 rw-multi" onClick="{{ openShot0 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Whole-house interior, kitchen, baths and living spaces. Opens the project photos.">
       <img src="assets/job2-kitchen-island.jpg" alt="Kitchen with a waterfall-edge stone island, counter stools, pendant lights and a wall of glass doors to the deck" loading="lazy">
       <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Whole-house interior</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Kitchen, baths and living spaces</span></span>
+      <span class="rw-more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="rw-more-back" d="M7.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 20.5 5v10a1.5 1.5 0 0 1-1.5 1.5h-1.5"></path><rect x="3.5" y="7.5" width="13" height="13" rx="1.5"></rect></svg></span>
     </button>
-    <button type="button" id="shot-1" class="rw-tile rw-p1" onClick="{{ openShot1 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Modern new build, inside and out. Opens the project photos.">
+    <button type="button" id="shot-1" class="rw-tile rw-p1 rw-multi" onClick="{{ openShot1 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Modern new build, inside and out. Opens the project photos.">
       <img src="assets/field-12-addition.jpg" alt="New two-story modern house in black siding, with walls of windows above a wide wood deck" loading="lazy">
       <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Modern new build</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Inside and out</span></span>
+      <span class="rw-more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="rw-more-back" d="M7.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 20.5 5v10a1.5 1.5 0 0 1-1.5 1.5h-1.5"></path><rect x="3.5" y="7.5" width="13" height="13" rx="1.5"></rect></svg></span>
     </button>
-    <button type="button" id="shot-2" class="rw-tile rw-p2" onClick="{{ openShot2 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Outdoor pavilion, from framing to finish. Opens the project photos.">
+    <button type="button" id="shot-2" class="rw-tile rw-p2 rw-multi" onClick="{{ openShot2 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Outdoor pavilion, from framing to finish. Opens the project photos.">
       <img src="assets/field-11.jpg" alt="Finished outdoor pavilion with metal roof, cupola, and dining table beside the stone house" loading="lazy">
       <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Outdoor pavilion</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">From framing to finish</span></span>
+      <span class="rw-more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="rw-more-back" d="M7.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 20.5 5v10a1.5 1.5 0 0 1-1.5 1.5h-1.5"></path><rect x="3.5" y="7.5" width="13" height="13" rx="1.5"></rect></svg></span>
     </button>
     <button type="button" id="shot-3" class="rw-tile rw-p3" onClick="{{ openShot3 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Cape renovation, new dormers and a garage addition. Opens the photo.">
       <img src="assets/cape-strip.jpg" alt="Finished renovation: white brick cape with new dormers and an attached two-car garage addition" loading="lazy" style="object-position:center 42%;">
       <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Cape renovation</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">New dormers and a garage addition</span></span>
     </button>
-    <button type="button" id="shot-4" class="rw-tile rw-p4" onClick="{{ openShot4 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Garage dormer, before, during and after. Opens the project photos.">
+    <button type="button" id="shot-4" class="rw-tile rw-p4 rw-multi" onClick="{{ openShot4 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Garage dormer, before, during and after. Opens the project photos.">
       <img src="assets/field-07.jpg" alt="Completed three-bay garage with new shingled dormer and upper windows" loading="lazy">
       <span class="rw-cap" aria-hidden="true"><span class="rw-name" style="font-family:'Libre Caslon Display', serif;">Garage dormer</span><span class="rw-line" style="font-family:'Libre Caslon Text', serif;">Before, during and after</span></span>
+      <span class="rw-more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="rw-more-back" d="M7.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 20.5 5v10a1.5 1.5 0 0 1-1.5 1.5h-1.5"></path><rect x="3.5" y="7.5" width="13" height="13" rx="1.5"></rect></svg></span>
     </button>
     <button type="button" id="shot-5" class="rw-tile rw-p5" onClick="{{ openShot5 }}" aria-haspopup="dialog" aria-controls="shot-dialog" aria-label="Whole-home rebuild, Bucks County. Opens the photo.">
       <img src="assets/field-01.jpg" alt="New-build farmhouse exterior with standing-seam metal roof, Bucks County, PA" loading="lazy">
