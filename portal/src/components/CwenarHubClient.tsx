@@ -2,12 +2,11 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
-  MessageSquare,
+  Sparkles,
   FileText,
   FolderOpen,
   Calculator,
-  Upload,
-  Sparkles,
+  Plus,
   Trash2,
   ShieldAlert,
   Loader2,
@@ -47,11 +46,9 @@ export function CwenarHubClient() {
   const [loading, setLoading] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // Bot jump context
   const [botJobId, setBotJobId] = useState<string | null>(null);
   const [botPrompt, setBotPrompt] = useState<string | null>(null);
 
-  // Modals
   const [uploadOpen, setUploadOpen] = useState(false);
   const [uploadDefaultJobId, setUploadDefaultJobId] = useState<string | null>(null);
   const [uploadInitialFiles, setUploadInitialFiles] = useState<File[]>([]);
@@ -115,7 +112,7 @@ export function CwenarHubClient() {
   async function handleClearSampleData() {
     if (
       !window.confirm(
-        "Remove the starter sample jobs, sample files, and sample measurements? Any real jobs or files you added stay untouched.",
+        "Remove the starter sample jobs, files, and measurements? Anything you added stays untouched.",
       )
     ) {
       return;
@@ -132,16 +129,18 @@ export function CwenarHubClient() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B1628] text-[#FDFCF9]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/cwenar-logo.png"
-          alt="Cwenar Construction"
-          className="mb-5 h-auto w-44"
-        />
-        <div className="flex items-center gap-2 text-sm text-[#FDFCF9]/80">
-          <Loader2 className="h-4 w-4 animate-spin text-[#C4A055]" />
-          Loading Cwenar Field &amp; File Hub…
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F6]">
+        <div className="rounded-2xl bg-[#0B1628] px-5 py-3 shadow-lg">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/cwenar-logo.png"
+            alt="Cwenar Construction"
+            className="h-auto w-36"
+          />
+        </div>
+        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B8934A]" />
+          Loading Field Hub…
         </div>
       </div>
     );
@@ -149,192 +148,120 @@ export function CwenarHubClient() {
 
   if (unauthorized) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0B1628] p-6 text-[#FDFCF9]">
-        <div className="max-w-md rounded-md border border-[#A9873F]/40 bg-[#0F1D33] p-8 text-center shadow-2xl">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/cwenar-logo.png"
-            alt="Cwenar Construction"
-            className="mx-auto mb-5 h-auto w-44"
-          />
-          <ShieldAlert className="mx-auto mb-3 h-8 w-8 text-[#C4A055]" />
-          <h1 className="font-display text-3xl">Sign-In Required</h1>
-          <p className="mt-2 font-serif-body text-sm leading-relaxed text-[#FDFCF9]/80">
-            This private Cwenar Construction hub is protected. Please sign in through the app gate to view jobs, native files, and Ask Cwenar.
+      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] p-6">
+        <div className="max-w-sm rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl">
+          <div className="mx-auto mb-5 w-fit rounded-2xl bg-[#0B1628] px-4 py-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/cwenar-logo.png"
+              alt="Cwenar Construction"
+              className="h-auto w-36"
+            />
+          </div>
+          <ShieldAlert className="mx-auto mb-2.5 h-7 w-7 text-[#B8934A]" />
+          <h1 className="text-xl font-bold text-[#0B1628]">Sign-In Required</h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-500">
+            This private Cwenar Construction workspace requires sign-in to view jobs, files, and Ask Cwenar.
           </p>
         </div>
       </div>
     );
   }
 
-  const navItems: Array<{ id: TabId; label: string; shortLabel: string; icon: React.ReactNode; count?: number }> = [
-    {
-      id: "bot",
-      label: "Ask Cwenar Bot",
-      shortLabel: "Ask Bot",
-      icon: <MessageSquare className="h-4 w-4" />,
-    },
+  const navItems: Array<{
+    id: TabId;
+    label: string;
+    icon: React.ReactNode;
+    count?: number;
+  }> = [
+    { id: "bot", label: "Ask", icon: <Sparkles className="h-4 w-4" /> },
     {
       id: "files",
-      label: "All Native Files",
-      shortLabel: "Files",
+      label: "Files",
       icon: <FileText className="h-4 w-4" />,
       count: overview?.stats.files,
     },
     {
       id: "jobs",
-      label: "Jobs & Measurements",
-      shortLabel: "Jobs",
+      label: "Jobs",
       icon: <FolderOpen className="h-4 w-4" />,
       count: overview?.stats.jobs,
     },
-    {
-      id: "calculators",
-      label: "Field Calculators",
-      shortLabel: "Calc",
-      icon: <Calculator className="h-4 w-4" />,
-    },
+    { id: "calculators", label: "Tools", icon: <Calculator className="h-4 w-4" /> },
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F4EE]">
-      {/* Branded Cwenar Construction Navy Header */}
-      <header className="cw-blueprint-bg border-b-2 border-[#A9873F] text-[#FDFCF9] shadow-md">
-        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setActiveTab("bot")}
-                className="flex items-center gap-3.5 text-left"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/cwenar-logo.png"
-                  alt="Cwenar Construction, General Contractor"
-                  className="h-auto w-28 sm:w-36"
-                />
-                <div className="hidden border-l border-[#FDFCF9]/20 pl-4 sm:block">
-                  <p className="text-[10.5px] font-bold tracking-[0.22em] text-[#C4A055] uppercase">
-                    Field &amp; File Hub
-                  </p>
-                  <p className="font-serif-body text-sm text-[#FDFCF9]/85">
-                    New Hope &amp; Bucks County, PA · Est. 1995
-                  </p>
-                </div>
-              </button>
-            </div>
+    <div className="cw-ambient flex min-h-screen flex-col pb-20 sm:pb-0">
+      {/* Sleek Single-Row Frosted Glass Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-[#FAF9F6]/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          {/* Brand */}
+          <button
+            type="button"
+            onClick={() => setActiveTab("bot")}
+            className="flex items-center gap-2.5 text-left"
+          >
+            <span className="flex items-center rounded-xl bg-[#0B1628] px-3 py-1 shadow-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/cwenar-logo.png"
+                alt="Cwenar Construction"
+                className="h-8 w-auto sm:h-9"
+              />
+            </span>
+            <span className="hidden leading-tight sm:block">
+              <span className="block text-sm font-bold tracking-tight text-[#0B1628]">
+                Cwenar Construction
+              </span>
+              <span className="block text-[11px] font-medium text-slate-400">
+                Field Hub
+              </span>
+            </span>
+          </button>
 
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              {overview && (
-                <div className="hidden items-center gap-4 rounded border border-[#FDFCF9]/15 bg-[#0F1D33]/80 px-3.5 py-1.5 text-xs md:flex">
-                  <span>
-                    <strong className="text-[#C4A055]">{overview.stats.jobs}</strong>{" "}
-                    <span className="text-[#FDFCF9]/75">Jobs</span>
+          {/* Desktop Center Floating Pill Navigation */}
+          <nav className="hidden items-center gap-1 rounded-full bg-[#ECEAE4]/80 p-1 sm:flex">
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                    active
+                      ? "bg-white text-[#0B1628] shadow-xs"
+                      : "text-slate-600 hover:text-[#0B1628]"
+                  }`}
+                >
+                  <span className={active ? "text-[#B8934A]" : "text-slate-400"}>
+                    {item.icon}
                   </span>
-                  <span className="text-[#FDFCF9]/25">|</span>
-                  <span>
-                    <strong className="text-[#C4A055]">{overview.stats.files}</strong>{" "}
-                    <span className="text-[#FDFCF9]/75">Native Files</span>
-                  </span>
-                  <span className="text-[#FDFCF9]/25">|</span>
-                  <span>
-                    <strong className="text-[#C4A055]">
-                      {overview.stats.measurements}
-                    </strong>{" "}
-                    <span className="text-[#FDFCF9]/75">Measurements</span>
-                  </span>
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={() => handleOpenUpload(selectedJobId)}
-                className="inline-flex items-center gap-2 rounded bg-[#A9873F] px-4 py-2.5 text-xs font-bold tracking-[0.16em] text-[#0B1628] uppercase transition hover:bg-[#C4A055]"
-              >
-                <Upload className="h-4 w-4" />
-                <span>Upload File</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Primary Navigation Bar */}
-          <nav className="mt-3.5 flex items-center justify-between gap-2 border-t border-[#FDFCF9]/12 pt-2.5">
-            <div className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:items-center sm:gap-2">
-              {navItems.map((item) => {
-                const active = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveTab(item.id)}
-                    className={`inline-flex items-center justify-center gap-1 rounded px-1.5 py-2.5 text-[10.5px] font-bold tracking-[0.06em] uppercase transition sm:justify-start sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-[0.14em] ${
-                      active
-                        ? "bg-[#FDFCF9] text-[#0F1D33] shadow-sm"
-                        : "text-[#FDFCF9]/80 hover:bg-white/10 hover:text-white"
-                    }`}
-                  >
-                    <span className={active ? "text-[#A9873F]" : "text-[#C4A055]"}>
-                      {item.icon}
+                  <span>{item.label}</span>
+                  {item.count !== undefined && (
+                    <span className="font-mono-num text-[11px] text-slate-400">
+                      {item.count}
                     </span>
-                    <span className="hidden sm:inline">{item.label}</span>
-                    <span className="truncate sm:hidden">{item.shortLabel}</span>
-                    {item.count !== undefined && (
-                      <span
-                        className={`hidden rounded-full px-1.5 py-0.5 text-[10px] sm:inline-block ${
-                          active
-                            ? "bg-[#0F1D33] text-[#FDFCF9]"
-                            : "bg-white/15 text-[#FDFCF9]"
-                        }`}
-                      >
-                        {item.count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {overview && (
-              <div className="hidden items-center gap-2 text-xs text-[#FDFCF9]/75 lg:flex">
-                <Sparkles className="h-3.5 w-3.5 text-[#C4A055]" />
-                <span>
-                  {overview.aiEnabled ? "GPT AI Active" : "Field Search Active"}
-                </span>
-                {overview.viewer.label && !overview.viewer.simulated && (
-                  <>
-                    <span className="text-[#FDFCF9]/25">·</span>
-                    <span>{overview.viewer.label}</span>
-                  </>
-                )}
-              </div>
-            )}
+                  )}
+                </button>
+              );
+            })}
           </nav>
+
+          {/* Right Quick Action */}
+          <button
+            type="button"
+            onClick={() => handleOpenUpload(selectedJobId)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#162B4D]"
+          >
+            <Plus className="h-3.5 w-3.5 text-[#C9A456]" />
+            <span>Upload</span>
+          </button>
         </div>
       </header>
 
-      {/* Sample Data Notice Banner */}
-      {overview?.stats.hasSampleData && (
-        <div className="border-b border-[#DED6C3] bg-[#ECE6D8]/70">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-[#4A4638] sm:px-6">
-            <span>
-              <strong>Starter Sample Data Loaded:</strong> We pre-loaded 3 sample Bucks County jobs, measurements, and spec files so you and Dad can test Ask Cwenar immediately. Upload your own files anytime or clear the sample items.
-            </span>
-            <button
-              type="button"
-              disabled={clearingSample}
-              onClick={handleClearSampleData}
-              className="inline-flex items-center gap-1 rounded border border-[#CFC6B2] bg-[#FDFCF9] px-2.5 py-1 text-[11px] font-semibold text-[#0F1D33] hover:border-[#0F1D33]"
-            >
-              <Trash2 className="h-3 w-3 text-[#A9873F]" />
-              {clearingSample ? "Clearing…" : "Clear Sample Data"}
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === "bot" && (
           <AskBotPanel
             jobs={jobs}
@@ -378,20 +305,54 @@ export function CwenarHubClient() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#DED6C3] bg-[#FDFCF9] py-4 text-xs text-[#6B6350]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <span className="font-semibold text-[#0F1D33]">
-            Cwenar Construction · General Contractor · New Hope, PA
-          </span>
-          <span>
-            Built for the next hundred years ·{" "}
-            <a href="tel:+12155006311" className="font-semibold text-[#2E6FB4] hover:underline">
-              (215) 500-6311
-            </a>
-          </span>
+      {/* Subtle Minimal Footer with Sample Data Pill */}
+      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:px-6">
+        <span>Cwenar Construction · New Hope, PA</span>
+        <div className="flex items-center gap-3">
+          {overview?.stats.hasSampleData && (
+            <button
+              type="button"
+              disabled={clearingSample}
+              onClick={handleClearSampleData}
+              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80 transition hover:text-[#0B1628]"
+            >
+              <Trash2 className="h-3 w-3 text-[#B8934A]" />
+              {clearingSample ? "Clearing…" : "Clear sample data"}
+            </button>
+          )}
+          <a href="tel:+12155006311" className="hover:text-slate-600">
+            (215) 500-6311
+          </a>
         </div>
       </footer>
+
+      {/* Native-Style Mobile Bottom Tab Bar */}
+      <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:hidden">
+        <div className="grid grid-cols-4 gap-1">
+          {navItems.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition ${
+                  active ? "text-[#0B1628]" : "text-slate-400"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
+                    active ? "bg-[#F7F1E3] text-[#8A6B2D]" : ""
+                  }`}
+                >
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Modals */}
       <UploadModal

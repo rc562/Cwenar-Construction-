@@ -101,8 +101,7 @@ export function UploadModal({
       return data.file as NativeFileRecord;
     }
 
-    // Chunked upload for larger blueprints / PDFs / CAD files (up to 25 MB)
-    setProgress(`Starting chunked upload for ${file.name}…`);
+    setProgress(`Uploading ${file.name}…`);
     const initRes = await fetch("/api/files/upload", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -123,9 +122,7 @@ export function UploadModal({
 
     const totalChunks = Math.ceil(file.size / CHUNK_SIZE_BYTES);
     for (let c = 0; c < totalChunks; c++) {
-      setProgress(
-        `Uploading ${file.name} — part ${c + 1} of ${totalChunks}…`,
-      );
+      setProgress(`Uploading ${file.name} (${c + 1}/${totalChunks})…`);
       const slice = file.slice(c * CHUNK_SIZE_BYTES, (c + 1) * CHUNK_SIZE_BYTES);
       const buf = await slice.arrayBuffer();
       const base64 = arrayBufferToBase64(buf);
@@ -143,7 +140,7 @@ export function UploadModal({
       if (!chunkRes.ok) throw new Error(chunkData.error || "Chunk upload failed");
     }
 
-    setProgress(`Indexing text & specs from ${file.name}…`);
+    setProgress(`Indexing ${file.name}…`);
     const completeRes = await fetch("/api/files/upload", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -183,29 +180,33 @@ export function UploadModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/70 p-4 backdrop-blur-[2px]">
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-md border border-[#DED6C3] bg-[#FDFCF9] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#ECE6D8] bg-[#0F1D33] px-6 py-4 text-[#FDFCF9]">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/45 p-4 backdrop-blur-xs"
+      onClick={() => !uploading && onClose()}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white shadow-2xl ring-1 ring-slate-200/80"
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-[#C4A055] uppercase">
-              Native File Vault
+            <h2 className="text-lg font-bold text-[#0B1628]">Upload Native Files</h2>
+            <p className="text-xs text-slate-500">
+              PDF, Excel, Word, CAD, photos — up to 25 MB each
             </p>
-            <h2 className="font-display text-2xl leading-tight">
-              Upload Native Files
-            </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={uploading}
             aria-label="Close upload dialog"
-            className="rounded p-2 text-[#FDFCF9]/80 hover:bg-white/10 hover:text-white"
+            className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 p-6">
+        <form onSubmit={handleSubmit} className="space-y-4 p-6">
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -215,15 +216,13 @@ export function UploadModal({
             onDrop={(e) => {
               e.preventDefault();
               setDragOver(false);
-              if (e.dataTransfer.files.length > 0) {
-                addFiles(e.dataTransfer.files);
-              }
+              if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
             }}
             onClick={() => inputRef.current?.click()}
-            className={`cursor-pointer rounded-md border-2 border-dashed p-7 text-center transition ${
+            className={`cursor-pointer rounded-2xl border-2 border-dashed p-7 text-center transition ${
               dragOver
-                ? "border-[#A9873F] bg-[#F7F4EE]"
-                : "border-[#CFC6B2] bg-[#F7F4EE]/60 hover:border-[#0F1D33]"
+                ? "border-[#B8934A] bg-[#FAF7F0]"
+                : "border-slate-200 bg-[#FAF9F6] hover:border-slate-400"
             }`}
           >
             <input
@@ -236,68 +235,54 @@ export function UploadModal({
                 e.target.value = "";
               }}
             />
-            <Upload className="mx-auto mb-2.5 h-8 w-8 text-[#A9873F]" />
-            <p className="text-base font-semibold text-[#0F1D33]">
-              Drop blueprints, PDFs, spreadsheets, Word docs, CAD, or site photos
+            <Upload className="mx-auto mb-2 h-7 w-7 text-[#B8934A]" />
+            <p className="text-sm font-semibold text-[#0B1628]">
+              Drop files here or click to browse
             </p>
-            <p className="mt-1 text-sm text-[#5A5546]">
-              Or click to browse · Up to 25 MB per file · PDF, DOCX, XLSX, CSV, DXF &amp; TXT are automatically indexed for the Cwenar Bot
+            <p className="mt-1 text-xs text-slate-500">
+              Text &amp; tables are indexed automatically for Ask Cwenar
             </p>
           </div>
 
           {selectedFiles.length > 0 && (
-            <div className="space-y-2 rounded border border-[#ECE6D8] bg-[#F7F4EE] p-3">
-              <div className="flex items-center justify-between text-xs font-semibold tracking-wider text-[#5A5546] uppercase">
-                <span>Selected ({selectedFiles.length})</span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedFiles([])}
-                  className="text-[#2E6FB4] hover:underline"
+            <ul className="max-h-32 space-y-1.5 overflow-y-auto rounded-2xl bg-[#FAF9F6] p-2.5">
+              {selectedFiles.map((f, idx) => (
+                <li
+                  key={`${f.name}-${idx}`}
+                  className="flex items-center justify-between rounded-xl bg-white px-3 py-2 text-xs ring-1 ring-slate-200/70"
                 >
-                  Clear all
-                </button>
-              </div>
-              <ul className="max-h-36 space-y-1.5 overflow-y-auto">
-                {selectedFiles.map((f, idx) => (
-                  <li
-                    key={`${f.name}-${idx}`}
-                    className="flex items-center justify-between rounded bg-[#FDFCF9] px-3 py-2 text-sm border border-[#ECE6D8]"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <FileText className="h-4 w-4 shrink-0 text-[#A9873F]" />
-                      <span className="truncate font-medium text-[#0F1D33]">
-                        {f.name}
-                      </span>
-                      <span className="shrink-0 text-xs text-[#6B6350]">
-                        {(f.size / 1024).toFixed(0)} KB
-                      </span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <FileText className="h-3.5 w-3.5 shrink-0 text-[#B8934A]" />
+                    <span className="truncate font-medium text-[#0B1628]">{f.name}</span>
+                    <span className="font-mono-num shrink-0 text-slate-400">
+                      {(f.size / 1024).toFixed(0)} KB
                     </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSelectedFiles((prev) => prev.filter((_, i) => i !== idx))
-                      }
-                      className="ml-2 text-[#6B6350] hover:text-red-700"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedFiles((prev) => prev.filter((_, i) => i !== idx))
+                    }
+                    className="ml-2 text-slate-400 hover:text-red-600"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#5A5546] uppercase">
-                Assign to Job
+              <label className="mb-1 block text-xs font-semibold text-slate-600">
+                Job Folder
               </label>
               <select
                 value={jobId}
                 onChange={(e) => setJobId(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2.5 text-[15px] text-[#0F1D33] focus:border-[#0F1D33] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#0B1628]"
               >
-                <option value="">Company / General File</option>
+                <option value="">Company General</option>
                 {jobs.map((j) => (
                   <option key={j.id} value={j.id}>
                     {j.name}
@@ -307,15 +292,15 @@ export function UploadModal({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#5A5546] uppercase">
-                File Category
+              <label className="mb-1 block text-xs font-semibold text-slate-600">
+                Type
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2.5 text-[15px] text-[#0F1D33] focus:border-[#0F1D33] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#0B1628]"
               >
-                <option value="">Auto-detect from filename</option>
+                <option value="">Auto-detect</option>
                 {(Object.keys(FILE_CATEGORY_META) as FileCategory[]).map((key) => (
                   <option key={key} value={key}>
                     {FILE_CATEGORY_META[key].label}
@@ -325,66 +310,56 @@ export function UploadModal({
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#5A5546] uppercase">
-              Tags (optional)
-            </label>
-            <input
-              type="text"
-              value={tags}
-              onChange={(e) => setTags(e.target.value)}
-              placeholder="e.g. kitchen, window schedule, structural, framing"
-              className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2.5 text-[15px] text-[#0F1D33] focus:border-[#0F1D33] focus:outline-none"
-            />
-          </div>
+          <input
+            type="text"
+            value={tags}
+            onChange={(e) => setTags(e.target.value)}
+            placeholder="Tags (optional, e.g. kitchen, window schedule, framing)"
+            className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1628]"
+          />
 
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#5A5546] uppercase">
-              Field Notes / Key Measurements (optional — helps the Bot read scanned plans &amp; photos)
-            </label>
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="e.g. Revised kitchen elevation Rev B — island is 108 in x 42 in, range hood RO 36x30..."
-              className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2.5 text-[15px] text-[#0F1D33] focus:border-[#0F1D33] focus:outline-none"
-            />
-          </div>
+          <textarea
+            rows={2}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Optional notes or key measurements (great for scanned drawings & photos)"
+            className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1628]"
+          />
 
           {error && (
-            <div className="flex items-start gap-2 rounded border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-900">
+            <div className="flex items-start gap-2 rounded-xl bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {progress && (
-            <div className="flex items-center gap-2 rounded border border-[#A9873F]/40 bg-[#F7F4EE] px-3.5 py-2.5 text-sm font-medium text-[#0F1D33]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#A9873F]" />
+            <div className="flex items-center gap-2 rounded-xl bg-[#F7F1E3] px-3.5 py-2.5 text-xs font-medium text-[#0B1628]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#B8934A]" />
               <span>{progress}</span>
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-3 border-t border-[#ECE6D8] pt-4">
+          <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={onClose}
               disabled={uploading}
-              className="rounded border border-[#CFC6B2] bg-white px-5 py-2.5 text-xs font-bold tracking-[0.15em] text-[#0F1D33] uppercase hover:bg-[#F7F4EE]"
+              className="rounded-full px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={uploading || selectedFiles.length === 0}
-              className="inline-flex items-center gap-2 rounded bg-[#A9873F] px-6 py-2.5 text-xs font-bold tracking-[0.15em] text-[#0B1628] uppercase transition hover:bg-[#C4A055] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1628] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#162B4D] disabled:opacity-40"
             >
               {uploading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 text-[#C9A456]" />
               )}
-              {uploading ? "Uploading…" : "Save & Index Files"}
+              {uploading ? "Uploading…" : "Save & Index"}
             </button>
           </div>
         </form>

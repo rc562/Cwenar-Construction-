@@ -13,7 +13,6 @@ export function CalculatorsPanel({
   jobs,
   onSavedMeasurement,
 }: CalculatorsPanelProps) {
-  // Area + Waste calculator
   const [lenFt, setLenFt] = useState("18");
   const [lenIn, setLenIn] = useState("6");
   const [widFt, setWidFt] = useState("14");
@@ -23,7 +22,6 @@ export function CalculatorsPanel({
   const [areaLabel, setAreaLabel] = useState("");
   const [areaSaved, setAreaSaved] = useState(false);
 
-  // Concrete calculator
   const [cLen, setCLen] = useState("20");
   const [cWid, setCWid] = useState("12");
   const [cDepthIn, setCDepthIn] = useState("4");
@@ -92,121 +90,84 @@ export function CalculatorsPanel({
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-bold tracking-[0.2em] text-[#A9873F] uppercase">
-          Jobsite Math &amp; Quick Reference
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1628]">
+          Field Tools
+        </h1>
+        <p className="text-sm text-slate-500">
+          Quick jobsite calculators &amp; reference specs — save any takeoff straight to a job.
         </p>
-        <h2 className="font-display text-3xl text-[#0F1D33]">
-          Field Calculators &amp; Builder Specs
-        </h2>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Area + Waste */}
-        <div className="rounded-md border border-[#DED6C3] bg-[#FDFCF9] p-5 shadow-sm">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#ECE6D8] pb-3">
-            <Ruler className="h-5 w-5 text-[#A9873F]" />
-            <h3 className="font-display text-2xl text-[#0F1D33]">
-              Feet &amp; Inches Area + Waste
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+          <div className="mb-5 flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F1E3] text-[#8A6B2D]">
+              <Ruler className="h-4 w-4" />
+            </span>
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Length (ft)
-              </label>
-              <input
-                type="number"
-                value={lenFt}
-                onChange={(e) => setLenFt(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Length (in)
-              </label>
-              <input
-                type="number"
-                value={lenIn}
-                onChange={(e) => setLenIn(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Width (ft)
-              </label>
-              <input
-                type="number"
-                value={widFt}
-                onChange={(e) => setWidFt(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Width (in)
-              </label>
-              <input
-                type="number"
-                value={widIn}
-                onChange={(e) => setWidIn(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Waste %
-              </label>
-              <input
-                type="number"
-                value={wastePct}
-                onChange={(e) => setWastePct(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
+              <h2 className="text-base font-bold text-[#0B1628]">
+                Area &amp; Waste Takeoff
+              </h2>
+              <p className="text-xs text-slate-500">Feet &amp; inches → sq ft, sheets, squares</p>
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3 rounded border border-[#ECE6D8] bg-[#F7F4EE] p-4 sm:grid-cols-4">
-            <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#6B6350] uppercase">
-                Net Area
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+            {[
+              { label: "Len (ft)", val: lenFt, set: setLenFt },
+              { label: "Len (in)", val: lenIn, set: setLenIn },
+              { label: "Wid (ft)", val: widFt, set: setWidFt },
+              { label: "Wid (in)", val: widIn, set: setWidIn },
+              { label: "Waste %", val: wastePct, set: setWastePct },
+            ].map((field, i) => (
+              <div key={field.label} className={i === 4 ? "col-span-2 sm:col-span-1" : ""}>
+                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                  {field.label}
+                </label>
+                <input
+                  type="number"
+                  value={field.val}
+                  onChange={(e) => field.set(e.target.value)}
+                  className="font-mono-num w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-base font-semibold text-[#0B1628] focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                />
               </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">
-                {netSqFt.toFixed(1)} <span className="text-xs font-normal">sq ft</span>
+            ))}
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#0B1628] p-4 text-white sm:grid-cols-4">
+            <div>
+              <div className="text-[11px] text-slate-400">Net Area</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold">
+                {netSqFt.toFixed(1)}
+                <span className="ml-1 text-[11px] font-normal text-slate-400">sf</span>
               </div>
             </div>
             <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#A9873F] uppercase">
-                With {waste}% Waste
-              </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">
-                {totalSqFt.toFixed(1)} <span className="text-xs font-normal">sq ft</span>
+              <div className="text-[11px] text-[#C9A456]">+{waste}% Waste</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold text-[#F3DFB1]">
+                {totalSqFt.toFixed(1)}
+                <span className="ml-1 text-[11px] font-normal text-[#C9A456]">sf</span>
               </div>
             </div>
             <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#6B6350] uppercase">
-                4×8 Sheets
-              </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">{sheets4x8}</div>
+              <div className="text-[11px] text-slate-400">4×8 Sheets</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold">{sheets4x8}</div>
             </div>
             <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#6B6350] uppercase">
-                Roof Squares
-              </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">
+              <div className="text-[11px] text-slate-400">Squares</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold">
                 {squares.toFixed(2)}
               </div>
             </div>
           </div>
 
           {jobs.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#ECE6D8] pt-4">
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <select
                 value={areaJobId || jobs[0]?.id}
                 onChange={(e) => setAreaJobId(e.target.value)}
-                className="flex-1 rounded border border-[#CFC6B2] bg-white px-2.5 py-2 text-sm"
+                className="min-w-0 flex-1 truncate rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-700"
               >
                 {jobs.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -218,101 +179,86 @@ export function CalculatorsPanel({
                 type="text"
                 value={areaLabel}
                 onChange={(e) => setAreaLabel(e.target.value)}
-                placeholder="Label (e.g. Dining Oak Floor)"
-                className="flex-1 rounded border border-[#CFC6B2] bg-white px-2.5 py-2 text-sm"
+                placeholder="Label (e.g. Oak Floor)"
+                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs text-[#0B1628]"
               />
               <button
                 type="button"
                 onClick={saveAreaToJob}
-                className="inline-flex items-center gap-1.5 rounded bg-[#0F1D33] px-4 py-2 text-xs font-bold tracking-[0.14em] text-[#FDFCF9] uppercase hover:bg-[#16305B]"
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#162B4D]"
               >
                 {areaSaved ? (
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                 ) : (
-                  <Save className="h-3.5 w-3.5 text-[#C4A055]" />
+                  <Save className="h-3.5 w-3.5 text-[#C9A456]" />
                 )}
-                {areaSaved ? "Saved!" : "Save to Job"}
+                {areaSaved ? "Saved" : "Save"}
               </button>
             </div>
           )}
         </div>
 
         {/* Concrete Calculator */}
-        <div className="rounded-md border border-[#DED6C3] bg-[#FDFCF9] p-5 shadow-sm">
-          <div className="mb-4 flex items-center gap-2 border-b border-[#ECE6D8] pb-3">
-            <Calculator className="h-5 w-5 text-[#A9873F]" />
-            <h3 className="font-display text-2xl text-[#0F1D33]">
-              Concrete &amp; Gravel Volume
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+          <div className="mb-5 flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F1E3] text-[#8A6B2D]">
+              <Calculator className="h-4 w-4" />
+            </span>
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Length (ft)
-              </label>
-              <input
-                type="number"
-                value={cLen}
-                onChange={(e) => setCLen(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Width (ft)
-              </label>
-              <input
-                type="number"
-                value={cWid}
-                onChange={(e) => setCWid(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#5A5546] uppercase">
-                Depth (inches)
-              </label>
-              <input
-                type="number"
-                value={cDepthIn}
-                onChange={(e) => setCDepthIn(e.target.value)}
-                className="w-full rounded border border-[#CFC6B2] bg-white px-3 py-2 text-base font-semibold"
-              />
+              <h2 className="text-base font-bold text-[#0B1628]">
+                Concrete &amp; Gravel Volume
+              </h2>
+              <p className="text-xs text-slate-500">Slabs, footings, pads → cubic yards &amp; bags</p>
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-3 rounded border border-[#ECE6D8] bg-[#F7F4EE] p-4">
-            <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#6B6350] uppercase">
-                Exact Yards
+          <div className="grid grid-cols-3 gap-2.5">
+            {[
+              { label: "Length (ft)", val: cLen, set: setCLen },
+              { label: "Width (ft)", val: cWid, set: setCWid },
+              { label: "Depth (in)", val: cDepthIn, set: setCDepthIn },
+            ].map((field) => (
+              <div key={field.label}>
+                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                  {field.label}
+                </label>
+                <input
+                  type="number"
+                  value={field.val}
+                  onChange={(e) => field.set(e.target.value)}
+                  className="font-mono-num w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-base font-semibold text-[#0B1628] focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                />
               </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">
-                {cuYd.toFixed(2)} <span className="text-xs font-normal">cu yd</span>
+            ))}
+          </div>
+
+          <div className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-[#0B1628] p-4 text-white">
+            <div>
+              <div className="text-[11px] text-slate-400">Exact</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold">
+                {cuYd.toFixed(2)}
+                <span className="ml-1 text-[11px] font-normal text-slate-400">yd³</span>
               </div>
             </div>
             <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#A9873F] uppercase">
-                Order (+10%)
-              </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">
-                {cuYdOrder.toFixed(2)} <span className="text-xs font-normal">cu yd</span>
+              <div className="text-[11px] text-[#C9A456]">Order (+10%)</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold text-[#F3DFB1]">
+                {cuYdOrder.toFixed(2)}
+                <span className="ml-1 text-[11px] font-normal text-[#C9A456]">yd³</span>
               </div>
             </div>
             <div>
-              <div className="text-[10.5px] font-semibold tracking-wider text-[#6B6350] uppercase">
-                80 lb Bags
-              </div>
-              <div className="mt-0.5 text-xl font-bold text-[#0F1D33]">~{bags80}</div>
+              <div className="text-[11px] text-slate-400">80 lb Bags</div>
+              <div className="font-mono-num mt-0.5 text-xl font-bold">~{bags80}</div>
             </div>
           </div>
 
           {jobs.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#ECE6D8] pt-4">
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <select
                 value={concJobId || jobs[0]?.id}
                 onChange={(e) => setConcJobId(e.target.value)}
-                className="flex-1 rounded border border-[#CFC6B2] bg-white px-2.5 py-2 text-sm"
+                className="min-w-0 flex-1 truncate rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-700"
               >
                 {jobs.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -324,69 +270,78 @@ export function CalculatorsPanel({
                 type="text"
                 value={concLabel}
                 onChange={(e) => setConcLabel(e.target.value)}
-                placeholder="Label (e.g. Patio Slab Pour)"
-                className="flex-1 rounded border border-[#CFC6B2] bg-white px-2.5 py-2 text-sm"
+                placeholder="Label (e.g. Patio Slab)"
+                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs text-[#0B1628]"
               />
               <button
                 type="button"
                 onClick={saveConcreteToJob}
-                className="inline-flex items-center gap-1.5 rounded bg-[#0F1D33] px-4 py-2 text-xs font-bold tracking-[0.14em] text-[#FDFCF9] uppercase hover:bg-[#16305B]"
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#162B4D]"
               >
                 {concSaved ? (
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                 ) : (
-                  <Save className="h-3.5 w-3.5 text-[#C4A055]" />
+                  <Save className="h-3.5 w-3.5 text-[#C9A456]" />
                 )}
-                {concSaved ? "Saved!" : "Save to Job"}
+                {concSaved ? "Saved" : "Save"}
               </button>
             </div>
           )}
         </div>
       </div>
 
-      {/* Quick Builder Reference Cards */}
+      {/* Minimal Reference Cards */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-md border border-[#DED6C3] bg-[#FDFCF9] p-4">
-          <div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#A9873F] uppercase">
-            <BookOpen className="h-4 w-4" />
-            Lumber: Nominal vs. Actual
+        {[
+          {
+            title: "Lumber Actual Sizes",
+            rows: [
+              ["2×4", '1-1/2" × 3-1/2"'],
+              ["2×6", '1-1/2" × 5-1/2"'],
+              ["2×8", '1-1/2" × 7-1/4"'],
+              ["2×10", '1-1/2" × 9-1/4"'],
+              ["2×12", '1-1/2" × 11-1/4"'],
+            ],
+          },
+          {
+            title: "IRC Stairs & Rough Openings",
+            rows: [
+              ["Max Riser", '7-3/4" (≤3/8" var)'],
+              ["Min Tread", '10" · Head 6\'-8"'],
+              ["Int. Door RO", 'Slab + 2" × +2-1/2"'],
+              ["Ext. Door RO", 'Unit + 2-1/2" × +2-1/2"'],
+              ["PA Frost Line", '36" min (42" Bucks)'],
+            ],
+          },
+          {
+            title: "Roof Pitch Multipliers",
+            rows: [
+              ["4/12 · 5/12", "1.054 · 1.083"],
+              ["6/12 · 7/12", "1.118 · 1.158"],
+              ["8/12 · 9/12", "1.202 · 1.250"],
+              ["10/12 · 12/12", "1.302 · 1.414"],
+              ["1 Square", "100 sq ft (3 bundles)"],
+            ],
+          },
+        ].map((card) => (
+          <div
+            key={card.title}
+            className="rounded-2xl border border-slate-200/80 bg-white p-5"
+          >
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-[#0B1628]">
+              <BookOpen className="h-3.5 w-3.5 text-[#B8934A]" />
+              {card.title}
+            </div>
+            <dl className="space-y-2 text-xs">
+              {card.rows.map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between gap-2">
+                  <dt className="text-slate-500">{k}</dt>
+                  <dd className="font-mono-num font-semibold text-[#0B1628]">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <ul className="space-y-1 text-sm text-[#242C3A]">
-            <li><strong>2×4:</strong> 1-1/2&quot; × 3-1/2&quot;</li>
-            <li><strong>2×6:</strong> 1-1/2&quot; × 5-1/2&quot;</li>
-            <li><strong>2×8:</strong> 1-1/2&quot; × 7-1/4&quot;</li>
-            <li><strong>2×10:</strong> 1-1/2&quot; × 9-1/4&quot;</li>
-            <li><strong>2×12:</strong> 1-1/2&quot; × 11-1/4&quot;</li>
-          </ul>
-        </div>
-
-        <div className="rounded-md border border-[#DED6C3] bg-[#FDFCF9] p-4">
-          <div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#A9873F] uppercase">
-            <BookOpen className="h-4 w-4" />
-            IRC Stairs &amp; Rough Openings
-          </div>
-          <ul className="space-y-1 text-sm text-[#242C3A]">
-            <li><strong>Max Stair Riser:</strong> 7-3/4&quot; (≤3/8&quot; variance)</li>
-            <li><strong>Min Stair Tread:</strong> 10&quot; · <strong>Headroom:</strong> 6&apos;-8&quot;</li>
-            <li><strong>Interior Door RO:</strong> Slab + 2&quot; W × + 2-1/2&quot; H</li>
-            <li><strong>Exterior Door RO:</strong> Unit + 2-1/2&quot; W × + 2-1/2&quot; H</li>
-            <li><strong>PA Frost Depth:</strong> 36&quot; min (42&quot; common Bucks Co.)</li>
-          </ul>
-        </div>
-
-        <div className="rounded-md border border-[#DED6C3] bg-[#FDFCF9] p-4">
-          <div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#A9873F] uppercase">
-            <BookOpen className="h-4 w-4" />
-            Roof Pitch Multipliers
-          </div>
-          <ul className="space-y-1 text-sm text-[#242C3A]">
-            <li><strong>4/12:</strong> 1.054 · <strong>5/12:</strong> 1.083</li>
-            <li><strong>6/12:</strong> 1.118 · <strong>7/12:</strong> 1.158</li>
-            <li><strong>8/12:</strong> 1.202 · <strong>9/12:</strong> 1.250</li>
-            <li><strong>10/12:</strong> 1.302 · <strong>12/12:</strong> 1.414</li>
-            <li><strong>1 Square:</strong> 100 sq ft (3 bundles typical)</li>
-          </ul>
-        </div>
+        ))}
       </div>
     </div>
   );

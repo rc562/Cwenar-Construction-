@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Send,
+  ArrowUp,
   Sparkles,
   Plus,
   Trash2,
@@ -14,7 +14,9 @@ import {
   Mic,
   MicOff,
   Loader2,
-  MessageSquare,
+  History,
+  X,
+  ChevronDown,
 } from "lucide-react";
 import { RichText } from "./RichText";
 import type {
@@ -35,12 +37,26 @@ interface AskBotPanelProps {
 }
 
 const STARTER_PROMPTS = [
-  "What is the range hood and fridge rough opening on River Road?",
-  "How many squares of shingles and sq ft of siding for the Solebury Cape?",
-  "What are the footing depth and concrete yards for the Buckingham pavilion?",
-  "Calculate 18'6\" x 14'4\" in sq ft with 10% waste for hardwood",
-  "What are the IRC stair riser and tread minimums?",
-  "Summarize all active jobs and field notes",
+  {
+    label: "River Road hood & fridge RO",
+    query: "What is the range hood and fridge rough opening on River Road?",
+  },
+  {
+    label: "Solebury roof & siding takeoff",
+    query: "How many squares of shingles and sq ft of siding for the Solebury Cape?",
+  },
+  {
+    label: "Buckingham footing depth",
+    query: "What are the footing depth and concrete yards for the Buckingham pavilion?",
+  },
+  {
+    label: "18'6\" × 14'4\" + 10% waste",
+    query: "Calculate 18'6\" x 14'4\" in sq ft with 10% waste for hardwood",
+  },
+  {
+    label: "IRC stair code specs",
+    query: "What are the IRC stair riser and tread minimums?",
+  },
 ];
 
 type BrowserSpeechRecognition = {
@@ -73,6 +89,7 @@ export function AskBotPanel({
   const [error, setError] = useState("");
   const [listening, setListening] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const endRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
@@ -115,6 +132,7 @@ export function AskBotPanel({
 
   async function selectThread(threadId: string) {
     setActiveThreadId(threadId);
+    setHistoryOpen(false);
     setLoadingThread(true);
     setError("");
     try {
@@ -133,6 +151,7 @@ export function AskBotPanel({
     setActiveThreadId(null);
     setMessages([]);
     setError("");
+    setHistoryOpen(false);
   }
 
   async function deleteThread(id: string, e: React.MouseEvent) {
@@ -229,15 +248,15 @@ export function AskBotPanel({
   function renderCitation(c: BotCitation, idx: number) {
     const icon =
       c.kind === "file" ? (
-        <FileText className="h-3.5 w-3.5 text-[#A9873F]" />
+        <FileText className="h-3.5 w-3.5 text-[#B8934A]" />
       ) : c.kind === "measurement" ? (
-        <Ruler className="h-3.5 w-3.5 text-[#2E6FB4]" />
+        <Ruler className="h-3.5 w-3.5 text-blue-600" />
       ) : c.kind === "job" ? (
-        <FolderOpen className="h-3.5 w-3.5 text-[#0F1D33]" />
+        <FolderOpen className="h-3.5 w-3.5 text-[#0B1628]" />
       ) : c.kind === "calculator" ? (
-        <Calculator className="h-3.5 w-3.5 text-emerald-700" />
+        <Calculator className="h-3.5 w-3.5 text-emerald-600" />
       ) : (
-        <BookOpen className="h-3.5 w-3.5 text-[#6B6350]" />
+        <BookOpen className="h-3.5 w-3.5 text-slate-500" />
       );
 
     const clickable =
@@ -256,272 +275,321 @@ export function AskBotPanel({
             onOpenJob(c.jobId);
           }
         }}
-        className={`flex min-w-0 w-full items-start gap-2 overflow-hidden rounded border border-[#DED6C3] bg-[#F7F4EE] px-3 py-2 text-left transition ${
-          clickable ? "cursor-pointer hover:border-[#A9873F] hover:bg-white" : "cursor-default"
+        className={`inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-left text-xs transition ${
+          clickable
+            ? "cursor-pointer hover:border-[#B8934A] hover:bg-[#FAF7F0]"
+            : "cursor-default"
         }`}
       >
-        <span className="mt-0.5 shrink-0">{icon}</span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-xs font-semibold text-[#0F1D33]">
-            {c.title}
-          </span>
-          {c.subtitle && (
-            <span className="block truncate text-[11px] text-[#6B6350]">
-              {c.subtitle}
-            </span>
-          )}
-        </span>
+        <span className="shrink-0">{icon}</span>
+        <span className="truncate font-medium text-[#0B1628]">{c.title}</span>
       </button>
     );
   }
 
+  const hasMessages = messages.length > 0;
+
   return (
-    <div className="grid min-w-0 gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-      {/* Saved Chats Sidebar */}
-      <aside className="flex min-w-0 flex-col overflow-hidden rounded-md border border-[#DED6C3] bg-[#FDFCF9] p-3.5 lg:h-[72vh]">
-        <button
-          type="button"
-          onClick={startNewThread}
-          className="mb-3 flex w-full items-center justify-center gap-2 rounded bg-[#0F1D33] px-4 py-3 text-xs font-bold tracking-[0.16em] text-[#FDFCF9] uppercase transition hover:bg-[#16305B]"
-        >
-          <Plus className="h-4 w-4 text-[#C4A055]" />
-          New Question
-        </button>
-
-        <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold tracking-[0.16em] text-[#6B6350] uppercase">
-          <span>Recent Questions</span>
-          <span>{threads.length}</span>
-        </div>
-
-        <div className="flex-1 space-y-1 overflow-y-auto max-h-44 lg:max-h-none">
-          {threads.length === 0 ? (
-            <p className="px-2 py-4 text-center text-xs text-[#6B6350]">
-              Past Q&amp;As save here automatically so you and Dad can look them back up anytime.
-            </p>
-          ) : (
-            threads.map((t) => (
-              <div
-                key={t.id}
-                onClick={() => selectThread(t.id)}
-                className={`group flex cursor-pointer items-center justify-between gap-2 rounded px-2.5 py-2.5 text-sm transition ${
-                  activeThreadId === t.id
-                    ? "bg-[#0F1D33] text-[#FDFCF9]"
-                    : "text-[#0F1D33] hover:bg-[#F7F4EE]"
-                }`}
-              >
-                <span className="flex min-w-0 items-center gap-2">
-                  <MessageSquare
-                    className={`h-3.5 w-3.5 shrink-0 ${
-                      activeThreadId === t.id ? "text-[#C4A055]" : "text-[#A9873F]"
-                    }`}
-                  />
-                  <span className="truncate text-[13.5px] font-medium">
-                    {t.title}
-                  </span>
-                </span>
-                <button
-                  type="button"
-                  onClick={(e) => deleteThread(t.id, e)}
-                  aria-label="Delete thread"
-                  className={`rounded p-1 opacity-60 hover:opacity-100 ${
-                    activeThreadId === t.id ? "hover:bg-white/15" : "hover:bg-[#ECE6D8]"
-                  }`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ))
-          )}
-        </div>
-
-        <div className="mt-3 rounded border border-[#ECE6D8] bg-[#F7F4EE] p-3 text-xs text-[#5A5546]">
-          <div className="flex items-center gap-1.5 font-semibold text-[#0F1D33]">
-            <Sparkles className="h-3.5 w-3.5 text-[#A9873F]" />
-            {aiEnabled ? "AI Mode Active (GPT)" : "Built-in Smart Field Search"}
-          </div>
-          <p className="mt-1 leading-relaxed text-[11.5px]">
-            {aiEnabled
-              ? "Reading all jobs, measurements, and extracted PDF/Excel/Word file text with OpenAI."
-              : "Searching all live jobs, measurements, and uploaded files + built-in math calculator. Add OPENAI_API_KEY in App Secrets for full conversational GPT."}
-          </p>
-        </div>
-      </aside>
-
-      {/* Main Ask Cwenar Bot Window */}
-      <section className="flex min-w-0 flex-col overflow-hidden rounded-md border border-[#DED6C3] bg-[#FDFCF9] shadow-sm lg:h-[72vh]">
-        {/* Top Scope Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ECE6D8] bg-[#F7F4EE] px-4 py-3.5 sm:px-5">
-          <div className="min-w-0">
-            <h2 className="font-display text-2xl leading-none text-[#0F1D33]">
-              Ask Cwenar
-            </h2>
-            <p className="mt-1 text-xs text-[#5A5546]">
-              Ask about job measurements, rough openings, uploaded plans, specs, or construction math
-            </p>
-          </div>
-          <div className="flex w-full items-center gap-2 sm:w-auto">
-            <label
-              htmlFor="bot-job-scope"
-              className="shrink-0 text-[11px] font-semibold tracking-[0.14em] text-[#5A5546] uppercase"
-            >
-              Scope:
-            </label>
-            <select
-              id="bot-job-scope"
-              value={jobScope}
-              onChange={(e) => setJobScope(e.target.value)}
-              className="min-w-0 flex-1 rounded border border-[#CFC6B2] bg-white px-3 py-2 text-sm font-medium text-[#0F1D33] focus:border-[#0F1D33] focus:outline-none sm:flex-none"
-            >
-              <option value="">All Jobs &amp; Files</option>
-              {jobs.map((j) => (
-                <option key={j.id} value={j.id}>
-                  {j.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Messages Feed */}
-        <div className="flex-1 overflow-y-auto px-5 py-5">
-          {loadingThread ? (
-            <div className="flex h-48 items-center justify-center gap-2 text-sm text-[#5A5546]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#A9873F]" />
-              Loading conversation…
-            </div>
-          ) : messages.length === 0 ? (
-            <div className="mx-auto max-w-2xl py-4">
-              <div className="rounded-md border border-[#DED6C3] bg-[#F7F4EE] p-5">
-                <p className="text-[11px] font-bold tracking-[0.2em] text-[#A9873F] uppercase">
-                  Ready for the jobsite
-                </p>
-                <h3 className="mt-1 font-display text-3xl text-[#0F1D33]">
-                  What do you need to check on a job?
-                </h3>
-                <p className="mt-2 font-serif-body text-[15.5px] leading-relaxed text-[#4A4638]">
-                  Type any question in plain English — or tap the mic to speak it. I search across every job folder, recorded measurement, and uploaded native file (PDF, Excel, CSV, Word, DXF, and field notes) and link you right back to the source.
-                </p>
-              </div>
-
-              <div className="mt-5">
-                <p className="mb-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#6B6350] uppercase">
-                  Tap a question to try it right now
-                </p>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  {STARTER_PROMPTS.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => sendQuestion(prompt)}
-                      className="rounded border border-[#DED6C3] bg-white px-4 py-3 text-left text-[14px] leading-snug text-[#0F1D33] transition hover:border-[#A9873F] hover:bg-[#F7F4EE]"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="mx-auto max-w-3xl space-y-5">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={
-                    msg.role === "user"
-                      ? "flex justify-end"
-                      : "flex justify-start"
-                  }
-                >
-                  {msg.role === "user" ? (
-                    <div className="max-w-[85%] break-words rounded-md bg-[#0F1D33] px-4 py-3 text-[15.5px] leading-relaxed text-[#FDFCF9] shadow-sm">
-                      {msg.content}
-                    </div>
-                  ) : (
-                    <div className="min-w-0 w-full overflow-hidden break-words rounded-md border border-[#DED6C3] bg-white p-4 shadow-sm">
-                      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#ECE6D8] pb-2">
-                        <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-[#0F1D33] uppercase">
-                          <Sparkles className="h-3.5 w-3.5 text-[#A9873F]" />
-                          Cwenar Assistant
-                        </span>
-                        <span className="rounded bg-[#F7F4EE] px-2 py-0.5 text-[10.5px] font-semibold text-[#6B6350]">
-                          {msg.engine === "openai" ? "GPT AI" : "Smart Field Search"}
-                        </span>
-                      </div>
-
-                      <RichText text={msg.content} />
-
-                      {msg.citations && msg.citations.length > 0 && (
-                        <div className="mt-4 border-t border-[#ECE6D8] pt-3">
-                          <p className="mb-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#6B6350] uppercase">
-                            Sources &amp; Quick Links
-                          </p>
-                          <div className="grid gap-2 sm:grid-cols-2">
-                            {msg.citations.map((c, idx) => renderCitation(c, idx))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {sending && (
-                <div className="flex items-center gap-2.5 rounded-md border border-[#DED6C3] bg-[#F7F4EE] px-4 py-3 text-sm text-[#0F1D33]">
-                  <Loader2 className="h-4 w-4 animate-spin text-[#A9873F]" />
-                  Checking jobs, measurements, and native files…
-                </div>
-              )}
-              <div ref={endRef} />
-            </div>
-          )}
-        </div>
-
-        {/* Input Bar */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            sendQuestion();
-          }}
-          className="border-t border-[#DED6C3] bg-[#F7F4EE] p-3.5 sm:p-4"
-        >
-          {error && (
-            <p className="mb-2 rounded border border-red-300 bg-red-50 px-3 py-1.5 text-xs text-red-900">
-              {error}
-            </p>
-          )}
-          <div className="flex items-center gap-2">
-            {speechSupported && (
-              <button
-                type="button"
-                onClick={toggleVoice}
-                title={listening ? "Stop voice input" : "Speak your question"}
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded border transition ${
-                  listening
-                    ? "border-red-500 bg-red-600 text-white"
-                    : "border-[#CFC6B2] bg-white text-[#0F1D33] hover:border-[#0F1D33]"
-                }`}
-              >
-                {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-              </button>
+    <div className="relative mx-auto flex min-w-0 max-w-3xl flex-col">
+      {/* Minimal Top Utility Row */}
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-slate-300 hover:text-[#0B1628]"
+          >
+            <History className="h-3.5 w-3.5 text-slate-500" />
+            <span>History</span>
+            {threads.length > 0 && (
+              <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                {threads.length}
+              </span>
             )}
+          </button>
+
+          {hasMessages && (
+            <button
+              type="button"
+              onClick={startNewThread}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:text-[#0B1628]"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              New chat
+            </button>
+          )}
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {aiEnabled ? "GPT AI" : "Smart Search"}
+        </span>
+      </div>
+
+      {/* Empty Centered Hero State OR Active Conversation */}
+      {loadingThread ? (
+        <div className="flex h-64 items-center justify-center gap-2 text-sm text-slate-500">
+          <Loader2 className="h-4 w-4 animate-spin text-[#B8934A]" />
+          Loading conversation…
+        </div>
+      ) : !hasMessages ? (
+        <div className="flex flex-col items-center px-1 pt-8 pb-6 text-center sm:pt-14">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F7F1E3] px-3.5 py-1.5 text-xs font-semibold text-[#8A6B2D]">
+            <Sparkles className="h-3.5 w-3.5" />
+            Ask Cwenar
+          </div>
+          <h1 className="max-w-xl text-3xl font-bold tracking-tight text-[#0B1628] sm:text-4xl">
+            Ask anything about your jobs, specs &amp; files.
+          </h1>
+          <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-slate-500">
+            Instant answers from blueprints, spreadsheets, measurements, and built-in field math.
+          </p>
+
+          {/* Elevated Central Prompt Composer */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendQuestion();
+            }}
+            className="mt-7 w-full rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(11,22,40,0.06)] transition focus-within:border-[#B8934A] focus-within:shadow-[0_10px_36px_rgba(184,147,74,0.12)]"
+          >
             <input
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask anything — e.g. 'What's the kitchen island size on River Road?' or '16x22 with 10% waste'"
-              className="h-12 flex-1 rounded border border-[#CFC6B2] bg-white px-4 text-[16px] text-[#0F1D33] placeholder:text-[#8D8776] focus:border-[#0F1D33] focus:outline-none"
+              placeholder="Ask about a measurement, rough opening, file, or math…"
+              className="w-full bg-transparent px-3 py-2.5 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
             />
-            <button
-              type="submit"
-              disabled={sending || !question.trim()}
-              className="inline-flex h-12 shrink-0 items-center gap-2 rounded bg-[#A9873F] px-5 text-xs font-bold tracking-[0.16em] text-[#0B1628] uppercase transition hover:bg-[#C4A055] disabled:opacity-50"
-            >
-              <Send className="h-4 w-4" />
-              <span className="hidden sm:inline">Ask</span>
-            </button>
+            <div className="mt-1 flex items-center justify-between gap-2 px-1.5 pt-1">
+              <div className="relative inline-flex items-center">
+                <FolderOpen className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#B8934A]" />
+                <select
+                  aria-label="Search scope"
+                  value={jobScope}
+                  onChange={(e) => setJobScope(e.target.value)}
+                  className="max-w-[200px] appearance-none rounded-full bg-[#F3F1EC] py-1.5 pr-7 pl-8 text-xs font-medium text-slate-700 transition hover:bg-slate-200/70 focus:outline-none sm:max-w-[260px]"
+                >
+                  <option value="">All Jobs &amp; Files</option>
+                  {jobs.map((j) => (
+                    <option key={j.id} value={j.id}>
+                      {j.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-slate-500" />
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                {speechSupported && (
+                  <button
+                    type="button"
+                    onClick={toggleVoice}
+                    title={listening ? "Stop voice input" : "Speak question"}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
+                      listening
+                        ? "bg-red-500 text-white"
+                        : "text-slate-500 hover:bg-slate-100 hover:text-[#0B1628]"
+                    }`}
+                  >
+                    {listening ? (
+                      <MicOff className="h-4 w-4" />
+                    ) : (
+                      <Mic className="h-4 w-4" />
+                    )}
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  disabled={sending || !question.trim()}
+                  aria-label="Send question"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1628] text-white transition hover:bg-[#162B4D] disabled:opacity-35"
+                >
+                  <ArrowUp className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </form>
+
+          {error && (
+            <p className="mt-3 rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+              {error}
+            </p>
+          )}
+
+          {/* Sleek Suggestion Pills */}
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {STARTER_PROMPTS.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => sendQuestion(item.query)}
+                className="rounded-full border border-slate-200/90 bg-white/90 px-3.5 py-2 text-xs font-medium text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition hover:border-[#B8934A] hover:bg-white hover:text-[#0B1628]"
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
-        </form>
-      </section>
+        </div>
+      ) : (
+        <div className="flex flex-col">
+          {/* Conversation Thread */}
+          <div className="space-y-6 pb-6">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={
+                  msg.role === "user" ? "flex justify-end" : "flex justify-start"
+                }
+              >
+                {msg.role === "user" ? (
+                  <div className="max-w-[85%] break-words rounded-2xl rounded-br-sm bg-[#0B1628] px-4 py-3 text-[15px] leading-relaxed text-white shadow-sm">
+                    {msg.content}
+                  </div>
+                ) : (
+                  <div className="min-w-0 w-full rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+                    <div className="mb-2 flex items-center gap-2">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F1E3] text-[#8A6B2D]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="text-xs font-semibold text-[#0B1628]">
+                        Cwenar Assistant
+                      </span>
+                    </div>
+
+                    <div className="min-w-0 break-words">
+                      <RichText text={msg.content} />
+                    </div>
+
+                    {msg.citations && msg.citations.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
+                        {msg.citations.map((c, idx) => renderCitation(c, idx))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {sending && (
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+                <Loader2 className="h-4 w-4 animate-spin text-[#B8934A]" />
+                Searching jobs &amp; files…
+              </div>
+            )}
+            <div ref={endRef} />
+          </div>
+
+          {/* Sticky Bottom Follow-Up Composer */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendQuestion();
+            }}
+            className="sticky bottom-20 z-20 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-[0_8px_30px_rgba(11,22,40,0.08)] backdrop-blur-md sm:bottom-4"
+          >
+            {error && (
+              <p className="mb-2 rounded-xl bg-red-50 px-3 py-1.5 text-xs text-red-700">
+                {error}
+              </p>
+            )}
+            <div className="flex items-center gap-1.5">
+              {speechSupported && (
+                <button
+                  type="button"
+                  onClick={toggleVoice}
+                  title={listening ? "Stop voice input" : "Speak question"}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                    listening
+                      ? "bg-red-500 text-white"
+                      : "text-slate-500 hover:bg-slate-100 hover:text-[#0B1628]"
+                  }`}
+                >
+                  {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                </button>
+              )}
+              <input
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Ask a follow-up…"
+                className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={sending || !question.trim()}
+                aria-label="Send follow-up"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B1628] text-white transition hover:bg-[#162B4D] disabled:opacity-35"
+              >
+                <ArrowUp className="h-4 w-4" />
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Slide-Over History Drawer */}
+      {historyOpen && (
+        <div
+          className="fixed inset-0 z-50 flex justify-start bg-[#0B1628]/35 backdrop-blur-[2px]"
+          onClick={() => setHistoryOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-full w-full max-w-xs flex-col bg-white p-4 shadow-2xl"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-sm font-bold text-[#0B1628]">Recent Questions</span>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(false)}
+                aria-label="Close history"
+                className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={startNewThread}
+              className="mb-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B1628] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#162B4D]"
+            >
+              <Plus className="h-4 w-4 text-[#C9A456]" />
+              New Question
+            </button>
+
+            <div className="flex-1 space-y-1 overflow-y-auto">
+              {threads.length === 0 ? (
+                <p className="py-8 text-center text-xs text-slate-400">
+                  Your past Q&amp;As save here automatically.
+                </p>
+              ) : (
+                threads.map((t) => (
+                  <div
+                    key={t.id}
+                    onClick={() => selectThread(t.id)}
+                    className={`group flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition ${
+                      activeThreadId === t.id
+                        ? "bg-[#F3F1EC] font-semibold text-[#0B1628]"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-[#0B1628]"
+                    }`}
+                  >
+                    <span className="truncate text-[13.5px]">{t.title}</span>
+                    <button
+                      type="button"
+                      onClick={(e) => deleteThread(t.id, e)}
+                      aria-label="Delete thread"
+                      className="rounded-lg p-1 text-slate-400 opacity-70 hover:bg-red-50 hover:text-red-600 hover:opacity-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

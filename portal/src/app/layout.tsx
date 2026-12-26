@@ -1,32 +1,39 @@
-import type { Metadata } from "next";
-import { Archivo, Libre_Caslon_Display, Libre_Caslon_Text } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-archivo",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
 });
 
-const caslonDisplay = Libre_Caslon_Display({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-caslon-display",
-});
-
-const caslonText = Libre_Caslon_Text({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-caslon-text",
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Cwenar Construction — Field & File Hub",
+  title: "Cwenar Construction — Field Hub",
   description:
-    "Internal job files, measurements, takeoffs, and Ask Cwenar field assistant for Cwenar Construction (New Hope & Bucks County, PA).",
-  icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 18 76 64'%3E%3Cpath d='M32 20 H68 L69 34 H86 L76 80 H24 L14 34 H31 Z' fill='%23A9873F'/%3E%3C/svg%3E",
+    "Job files, field measurements, and Ask Cwenar assistant for Cwenar Construction.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Cwenar Hub",
   },
+  icons: {
+    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 18 76 64'%3E%3Cpath d='M32 20 H68 L69 34 H86 L76 80 H24 L14 34 H31 Z' fill='%23B8934A'/%3E%3C/svg%3E",
+    apple: "/cwenar-logo.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF9F6",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -37,9 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${caslonDisplay.variable} ${caslonText.variable}`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F4EE] text-[#0F1D33] antialiased selection:bg-[#16305B] selection:text-[#F7F4EE]">
+      <body className="min-h-screen bg-[#FAF9F6] text-[#0B1628] antialiased selection:bg-[#0B1628] selection:text-white">
         {children}
       </body>
     </html>

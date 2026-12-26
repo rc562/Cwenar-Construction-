@@ -1,0 +1,16 @@
+{
+  "name": "Cwenar Construction Field Hub",
+  "short_name": "Cwenar Hub",
+  "description": "Native job files, field measurements, and Ask Cwenar bot for Cwenar Construction.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0B1628",
+  "icons": [
+    {
+      "src": "/cwenar-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
