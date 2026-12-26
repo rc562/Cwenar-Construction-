@@ -31,6 +31,7 @@ export async function GET(request: Request) {
     viewer: {
       label: getViewerLabel(viewer),
       kind: viewer.kind,
+      authMode: viewer.authMode,
       simulated: viewer.simulated,
     },
     aiEnabled: (process.env.OPENAI_API_KEY?.trim() ?? "") !== "",

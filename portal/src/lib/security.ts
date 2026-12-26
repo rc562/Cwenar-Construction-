@@ -1,9 +1,17 @@
-import { requireIdentity } from "../../cursor/identity";
+import crypto from "node:crypto";
+import { getIdentity } from "../../cursor/identity";
+import { sql } from "./db";
 
-export type VerifiedViewer = Exclude<
-  Awaited<ReturnType<typeof requireIdentity>>,
-  Response
->;
+export const SESSION_COOKIE_NAME = "cw_session";
+export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
+
+export interface AuthenticatedViewer {
+  sub: string;
+  label: string;
+  kind: "person" | "key" | "passcode";
+  authMode: "cursor" | "passcode";
+  simulated: boolean;
+}
 
 export const PRIVATE_NO_STORE_HEADERS = {
   "cache-control": "private, no-store",
@@ -23,11 +31,48 @@ export function errorResponse(message: string, status = 400): Response {
   );
 }
 
-export function getViewerLabel(identity: VerifiedViewer): string {
-  if (identity.kind === "key") {
-    return identity.name ? `${identity.name} (key)` : "API Key";
+export function getViewerLabel(viewer: AuthenticatedViewer): string {
+  return viewer.label;
+}
+
+export function hashSessionToken(token: string): string {
+  return crypto.createHash("sha256").update(token, "utf8").digest("hex");
+}
+
+export function parseCookieValue(request: Request, name: string): string {
+  const raw = request.headers.get("cookie") ?? "";
+  if (!raw) return "";
+  for (const part of raw.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx < 0) continue;
+    const key = part.slice(0, idx).trim();
+    if (key === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
   }
-  return identity.name || identity.email || "Team Member";
+  return "";
+}
+
+export function buildSessionCookie(
+  request: Request,
+  token: string,
+  maxAgeSeconds: number,
+): string {
+  const isSecure =
+    (process.env.CURSOR_APP_ID?.trim() ?? "") !== "" ||
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.url.startsWith("https://");
+  const parts = [
+    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${maxAgeSeconds}`,
+  ];
+  if (isSecure) {
+    parts.push("Secure");
+  }
+  return parts.join("; ");
 }
 
 /**
@@ -52,19 +97,64 @@ export function verifySameOrigin(request: Request): Response | null {
   return null;
 }
 
+async function getPasscodeSession(
+  request: Request,
+): Promise<AuthenticatedViewer | null> {
+  const token = parseCookieValue(request, SESSION_COOKIE_NAME);
+  if (!token || token.length < 20 || token.length > 200) return null;
+  const tokenHash = hashSessionToken(token);
+  const rows = await sql<{ token_hash: string; label: string }>(
+    `select token_hash, label
+     from auth_sessions
+     where token_hash = $1 and expires_at > now()`,
+    [tokenHash],
+  );
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    sub: `passcode:${row.token_hash.slice(0, 16)}`,
+    label: row.label || "Cwenar Team",
+    kind: "passcode",
+    authMode: "passcode",
+    simulated: false,
+  };
+}
+
 export async function authenticateRequest(
   request: Request,
   options?: { mutate?: boolean },
-): Promise<VerifiedViewer | Response> {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) {
-    return identity;
-  }
+): Promise<AuthenticatedViewer | Response> {
   if (options?.mutate) {
     const csrfError = verifySameOrigin(request);
     if (csrfError) return csrfError;
   }
-  return identity;
+
+  // 1. Passcode session cookie (works for public-link family/team access)
+  const passcodeSession = await getPasscodeSession(request);
+  if (passcodeSession) {
+    return passcodeSession;
+  }
+
+  // 2. Grok Build verified identity (works when app is Private/Team or called with API key)
+  const identity = await getIdentity(request);
+  const hasAdminPassword = (process.env.ADMIN_PASSWORD?.trim() ?? "") !== "";
+  if (identity.verified && (!identity.simulated || !hasAdminPassword)) {
+    const label =
+      identity.kind === "key"
+        ? identity.name
+          ? `${identity.name} (key)`
+          : "API Key"
+        : identity.name || identity.email || "Team Member";
+    return {
+      sub: identity.sub,
+      label,
+      kind: identity.kind,
+      authMode: "cursor",
+      simulated: identity.simulated,
+    };
+  }
+
+  return errorResponse("Authentication required", 401);
 }
 
 export function sanitizeFilename(name: string): string {
@@ -90,22 +180,44 @@ export function canPreviewInline(mimeType: string): boolean {
   return SAFE_INLINE_MIMES.has(base);
 }
 
-// Simple per-viewer sliding-window rate limiter for AI bot requests
-const botRateCache = globalThis as unknown as {
+// Per-viewer / per-IP sliding-window rate limiters
+const rateCache = globalThis as unknown as {
   botHits?: Map<string, number[]>;
+  loginHits?: Map<string, number[]>;
 };
 
 export function checkBotRateLimit(sub: string, limit = 30, windowMs = 60_000): boolean {
-  botRateCache.botHits ??= new Map();
+  rateCache.botHits ??= new Map();
   const now = Date.now();
-  const timestamps = (botRateCache.botHits.get(sub) ?? []).filter(
+  const timestamps = (rateCache.botHits.get(sub) ?? []).filter(
     (t) => now - t < windowMs,
   );
   if (timestamps.length >= limit) {
-    botRateCache.botHits.set(sub, timestamps);
+    rateCache.botHits.set(sub, timestamps);
     return false;
   }
   timestamps.push(now);
-  botRateCache.botHits.set(sub, timestamps);
+  rateCache.botHits.set(sub, timestamps);
+  return true;
+}
+
+export function checkLoginRateLimit(
+  request: Request,
+  limit = 10,
+  windowMs = 15 * 60_000,
+): boolean {
+  rateCache.loginHits ??= new Map();
+  const forwarded = request.headers.get("x-forwarded-for") ?? "";
+  const ip = forwarded.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const timestamps = (rateCache.loginHits.get(ip) ?? []).filter(
+    (t) => now - t < windowMs,
+  );
+  if (timestamps.length >= limit) {
+    rateCache.loginHits.set(ip, timestamps);
+    return false;
+  }
+  timestamps.push(now);
+  rateCache.loginHits.set(ip, timestamps);
   return true;
 }

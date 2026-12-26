@@ -8,8 +8,13 @@ import {
   Calculator,
   Plus,
   Trash2,
-  ShieldAlert,
   Loader2,
+  Lock,
+  Eye,
+  EyeOff,
+  LogOut,
+  Smartphone,
+  X,
 } from "lucide-react";
 import { AskBotPanel } from "./AskBotPanel";
 import { FilesPanel } from "./FilesPanel";
@@ -24,7 +29,8 @@ type TabId = "bot" | "files" | "jobs" | "calculators";
 interface OverviewData {
   viewer: {
     label: string;
-    kind: "person" | "key";
+    kind: "person" | "key" | "passcode";
+    authMode: "cursor" | "passcode";
     simulated: boolean;
   };
   aiEnabled: boolean;
@@ -46,14 +52,24 @@ export function CwenarHubClient() {
   const [loading, setLoading] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
 
+  // Passcode login state
+  const [loginName, setLoginName] = useState("");
+  const [loginPasscode, setLoginPasscode] = useState("");
+  const [showPasscode, setShowPasscode] = useState(false);
+  const [loginError, setLoginError] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  // Bot jump context
   const [botJobId, setBotJobId] = useState<string | null>(null);
   const [botPrompt, setBotPrompt] = useState<string | null>(null);
 
+  // Modals
   const [uploadOpen, setUploadOpen] = useState(false);
   const [uploadDefaultJobId, setUploadDefaultJobId] = useState<string | null>(null);
   const [uploadInitialFiles, setUploadInitialFiles] = useState<File[]>([]);
   const [viewingFileId, setViewingFileId] = useState<string | null>(null);
   const [clearingSample, setClearingSample] = useState(false);
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
 
   const loadWorkspace = useCallback(async () => {
     try {
@@ -84,6 +100,43 @@ export function CwenarHubClient() {
 
   function triggerRefresh() {
     setRefreshKey((k) => k + 1);
+  }
+
+  async function handlePasscodeLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (!loginPasscode.trim() || loggingIn) return;
+    setLoggingIn(true);
+    setLoginError("");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: loginName.trim(),
+          passcode: loginPasscode,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error || "Could not unlock Field Hub.");
+        return;
+      }
+      setLoginPasscode("");
+      setUnauthorized(false);
+      setLoading(true);
+      triggerRefresh();
+    } catch {
+      setLoginError("Connection error. Please try again.");
+    } finally {
+      setLoggingIn(false);
+    }
+  }
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setOverview(null);
+    setJobs([]);
+    setUnauthorized(true);
   }
 
   function handleOpenUpload(jobId?: string | null, droppedFiles?: File[]) {
@@ -148,9 +201,9 @@ export function CwenarHubClient() {
 
   if (unauthorized) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] p-6">
-        <div className="max-w-sm rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl">
-          <div className="mx-auto mb-5 w-fit rounded-2xl bg-[#0B1628] px-4 py-2.5">
+      <div className="cw-ambient flex min-h-screen items-center justify-center bg-[#FAF9F6] p-5">
+        <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_14px_45px_rgba(11,22,40,0.08)]">
+          <div className="mx-auto mb-5 w-fit rounded-2xl bg-[#0B1628] px-5 py-2.5 shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/cwenar-logo.png"
@@ -158,10 +211,91 @@ export function CwenarHubClient() {
               className="h-auto w-36"
             />
           </div>
-          <ShieldAlert className="mx-auto mb-2.5 h-7 w-7 text-[#B8934A]" />
-          <h1 className="text-xl font-bold text-[#0B1628]">Sign-In Required</h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            This private Cwenar Construction workspace requires sign-in to view jobs, files, and Ask Cwenar.
+
+          <div className="text-center">
+            <h1 className="text-xl font-bold tracking-tight text-[#0B1628]">
+              Cwenar Field Hub
+            </h1>
+            <p className="mt-1 text-xs text-slate-500">
+              Enter your team passcode to open jobs, files &amp; Ask Cwenar.
+            </p>
+          </div>
+
+          <form onSubmit={handlePasscodeLogin} className="mt-6 space-y-3.5">
+            <div>
+              <label
+                htmlFor="cw-name"
+                className="mb-1 block text-xs font-semibold text-slate-600"
+              >
+                Your Name (optional)
+              </label>
+              <input
+                id="cw-name"
+                type="text"
+                autoComplete="name"
+                value={loginName}
+                onChange={(e) => setLoginName(e.target.value)}
+                placeholder="e.g. Dad or Bob"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:border-[#B8934A] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="cw-passcode"
+                className="mb-1 block text-xs font-semibold text-slate-600"
+              >
+                Team Passcode
+              </label>
+              <div className="relative">
+                <input
+                  id="cw-passcode"
+                  type={showPasscode ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  value={loginPasscode}
+                  onChange={(e) => setLoginPasscode(e.target.value)}
+                  placeholder="Enter passcode"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-[#FAF9F6] pr-11 pl-3.5 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasscode((v) => !v)}
+                  aria-label={showPasscode ? "Hide passcode" : "Show passcode"}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:text-slate-700"
+                >
+                  {showPasscode ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {loginError && (
+              <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+                {loginError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loggingIn || !loginPasscode}
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0B1628] text-sm font-semibold text-white shadow-sm transition hover:bg-[#162B4D] disabled:opacity-40"
+            >
+              {loggingIn ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Lock className="h-4 w-4 text-[#C9A456]" />
+              )}
+              {loggingIn ? "Unlocking…" : "Unlock Field Hub"}
+            </button>
+          </form>
+
+          <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-400">
+            Stays unlocked for 30 days on your phone. Tap Share →{" "}
+            <strong className="text-slate-500">Add to Home Screen</strong> to keep it like an app.
           </p>
         </div>
       </div>
@@ -195,7 +329,6 @@ export function CwenarHubClient() {
       {/* Sleek Single-Row Frosted Glass Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-[#FAF9F6]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          {/* Brand */}
           <button
             type="button"
             onClick={() => setActiveTab("bot")}
@@ -248,7 +381,6 @@ export function CwenarHubClient() {
             })}
           </nav>
 
-          {/* Right Quick Action */}
           <button
             type="button"
             onClick={() => handleOpenUpload(selectedJobId)}
@@ -305,10 +437,18 @@ export function CwenarHubClient() {
         )}
       </main>
 
-      {/* Subtle Minimal Footer with Sample Data Pill */}
+      {/* Minimal Footer */}
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:px-6">
         <span>Cwenar Construction · New Hope, PA</span>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setInstallHelpOpen(true)}
+            className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80 transition hover:text-[#0B1628]"
+          >
+            <Smartphone className="h-3 w-3 text-[#B8934A]" />
+            Save to Phone
+          </button>
           {overview?.stats.hasSampleData && (
             <button
               type="button"
@@ -318,6 +458,16 @@ export function CwenarHubClient() {
             >
               <Trash2 className="h-3 w-3 text-[#B8934A]" />
               {clearingSample ? "Clearing…" : "Clear sample data"}
+            </button>
+          )}
+          {overview?.viewer.authMode === "passcode" && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80 transition hover:text-red-600"
+            >
+              <LogOut className="h-3 w-3" />
+              Lock
             </button>
           )}
           <a href="tel:+12155006311" className="hover:text-slate-600">
@@ -353,6 +503,52 @@ export function CwenarHubClient() {
           })}
         </div>
       </nav>
+
+      {/* Save to Home Screen Quick Guide Modal */}
+      {installHelpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/45 p-4 backdrop-blur-xs"
+          onClick={() => setInstallHelpOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-slate-200/80"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Smartphone className="h-5 w-5 text-[#B8934A]" />
+                <h2 className="text-base font-bold text-[#0B1628]">
+                  Add Cwenar Hub to Phone
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInstallHelpOpen(false)}
+                aria-label="Close"
+                className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-4 space-y-3 text-sm text-slate-600">
+              <div className="rounded-2xl bg-[#FAF9F6] p-3.5">
+                <p className="text-xs font-bold text-[#0B1628]">iPhone (Safari)</p>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Tap the <strong>Share</strong> icon at the bottom of Safari, scroll down, and tap{" "}
+                  <strong>Add to Home Screen</strong>.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[#FAF9F6] p-3.5">
+                <p className="text-xs font-bold text-[#0B1628]">Android (Chrome)</p>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Tap the <strong>⋮ menu</strong> in the top right and choose{" "}
+                  <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Modals */}
       <UploadModal
