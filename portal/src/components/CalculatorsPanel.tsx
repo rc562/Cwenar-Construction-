@@ -89,31 +89,33 @@ export function CalculatorsPanel({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0B1628]">
-          Field Tools
+      <div className="cw-card rounded-[26px] p-5">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#0B1628]">
+          Field Calculators &amp; Quick Reference
         </h1>
-        <p className="text-sm text-slate-500">
-          Quick jobsite calculators &amp; reference specs — save any takeoff straight to a job.
+        <p className="mt-0.5 text-sm text-slate-500">
+          Fast jobsite math built for phones and tablets — save any takeoff straight into a job folder.
         </p>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid min-w-0 gap-5 lg:grid-cols-2">
         {/* Area + Waste */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-          <div className="mb-5 flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F1E3] text-[#8A6B2D]">
-              <Ruler className="h-4 w-4" />
+        <div className="cw-card min-w-0 overflow-hidden rounded-[28px] p-5 sm:p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F0DF] text-[#9E7B34]">
+              <Ruler className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="text-base font-bold text-[#0B1628]">
+              <h2 className="text-lg font-extrabold text-[#0B1628]">
                 Area &amp; Waste Takeoff
               </h2>
-              <p className="text-xs text-slate-500">Feet &amp; inches → sq ft, sheets, squares</p>
+              <p className="text-xs font-medium text-slate-500">
+                Feet &amp; inches → sq ft, 4×8 sheets, roofing squares
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             {[
               { label: "Len (ft)", val: lenFt, set: setLenFt },
               { label: "Len (in)", val: lenIn, set: setLenIn },
@@ -122,52 +124,52 @@ export function CalculatorsPanel({
               { label: "Waste %", val: wastePct, set: setWastePct },
             ].map((field, i) => (
               <div key={field.label} className={i === 4 ? "col-span-2 sm:col-span-1" : ""}>
-                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                <label className="mb-1.5 block text-xs font-bold text-slate-500">
                   {field.label}
                 </label>
                 <input
                   type="number"
                   value={field.val}
                   onChange={(e) => field.set(e.target.value)}
-                  className="font-mono-num w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-base font-semibold text-[#0B1628] focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                  className="font-mono-num h-13 w-full rounded-2xl bg-[#F3F0EA] px-3.5 text-lg font-bold text-[#0B1628] focus:bg-white focus:ring-2 focus:ring-[#C49D4E] focus:outline-none"
                 />
               </div>
             ))}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#0B1628] p-4 text-white sm:grid-cols-4">
+          <div className="cw-hero-surface mt-5 grid grid-cols-2 gap-4 rounded-[22px] p-5 text-white sm:grid-cols-4">
             <div>
-              <div className="text-[11px] text-slate-400">Net Area</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold">
+              <div className="text-xs text-white/60">Net Area</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold">
                 {netSqFt.toFixed(1)}
-                <span className="ml-1 text-[11px] font-normal text-slate-400">sf</span>
+                <span className="ml-1 text-xs font-normal text-white/60">sf</span>
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#C9A456]">+{waste}% Waste</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold text-[#F3DFB1]">
+              <div className="text-xs font-semibold text-[#E8C97F]">+{waste}% Waste</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold text-[#F7E5B7]">
                 {totalSqFt.toFixed(1)}
-                <span className="ml-1 text-[11px] font-normal text-[#C9A456]">sf</span>
+                <span className="ml-1 text-xs font-normal text-[#E8C97F]">sf</span>
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-400">4×8 Sheets</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold">{sheets4x8}</div>
+              <div className="text-xs text-white/60">4×8 Sheets</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold">{sheets4x8}</div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-400">Squares</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold">
+              <div className="text-xs text-white/60">Squares</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold">
                 {squares.toFixed(2)}
               </div>
             </div>
           </div>
 
           {jobs.length > 0 && (
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
               <select
                 value={areaJobId || jobs[0]?.id}
                 onChange={(e) => setAreaJobId(e.target.value)}
-                className="min-w-0 flex-1 truncate rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-700"
+                className="h-11 min-w-0 flex-1 truncate rounded-2xl bg-[#F3F0EA] px-3.5 text-sm font-semibold text-[#0B1628]"
               >
                 {jobs.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -180,17 +182,17 @@ export function CalculatorsPanel({
                 value={areaLabel}
                 onChange={(e) => setAreaLabel(e.target.value)}
                 placeholder="Label (e.g. Oak Floor)"
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs text-[#0B1628]"
+                className="h-11 min-w-0 flex-1 rounded-2xl bg-[#F3F0EA] px-3.5 text-sm font-medium text-[#0B1628]"
               />
               <button
                 type="button"
                 onClick={saveAreaToJob}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#162B4D]"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#0B1628] px-5 text-sm font-bold text-white transition hover:bg-[#152A4A]"
               >
                 {areaSaved ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 ) : (
-                  <Save className="h-3.5 w-3.5 text-[#C9A456]" />
+                  <Save className="h-4 w-4 text-[#E0BE74]" />
                 )}
                 {areaSaved ? "Saved" : "Save"}
               </button>
@@ -199,66 +201,68 @@ export function CalculatorsPanel({
         </div>
 
         {/* Concrete Calculator */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-          <div className="mb-5 flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F1E3] text-[#8A6B2D]">
-              <Calculator className="h-4 w-4" />
+        <div className="cw-card min-w-0 overflow-hidden rounded-[28px] p-5 sm:p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F0DF] text-[#9E7B34]">
+              <Calculator className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="text-base font-bold text-[#0B1628]">
+              <h2 className="text-lg font-extrabold text-[#0B1628]">
                 Concrete &amp; Gravel Volume
               </h2>
-              <p className="text-xs text-slate-500">Slabs, footings, pads → cubic yards &amp; bags</p>
+              <p className="text-xs font-medium text-slate-500">
+                Slabs, pads, footings → cubic yards &amp; 80 lb bags
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-3">
             {[
               { label: "Length (ft)", val: cLen, set: setCLen },
               { label: "Width (ft)", val: cWid, set: setCWid },
               { label: "Depth (in)", val: cDepthIn, set: setCDepthIn },
             ].map((field) => (
               <div key={field.label}>
-                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                <label className="mb-1.5 block text-xs font-bold text-slate-500">
                   {field.label}
                 </label>
                 <input
                   type="number"
                   value={field.val}
                   onChange={(e) => field.set(e.target.value)}
-                  className="font-mono-num w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-base font-semibold text-[#0B1628] focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                  className="font-mono-num h-13 w-full rounded-2xl bg-[#F3F0EA] px-3.5 text-lg font-bold text-[#0B1628] focus:bg-white focus:ring-2 focus:ring-[#C49D4E] focus:outline-none"
                 />
               </div>
             ))}
           </div>
 
-          <div className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-[#0B1628] p-4 text-white">
+          <div className="cw-hero-surface mt-5 grid grid-cols-3 gap-4 rounded-[22px] p-5 text-white">
             <div>
-              <div className="text-[11px] text-slate-400">Exact</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold">
+              <div className="text-xs text-white/60">Exact</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold">
                 {cuYd.toFixed(2)}
-                <span className="ml-1 text-[11px] font-normal text-slate-400">yd³</span>
+                <span className="ml-1 text-xs font-normal text-white/60">yd³</span>
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#C9A456]">Order (+10%)</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold text-[#F3DFB1]">
+              <div className="text-xs font-semibold text-[#E8C97F]">Order (+10%)</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold text-[#F7E5B7]">
                 {cuYdOrder.toFixed(2)}
-                <span className="ml-1 text-[11px] font-normal text-[#C9A456]">yd³</span>
+                <span className="ml-1 text-xs font-normal text-[#E8C97F]">yd³</span>
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-400">80 lb Bags</div>
-              <div className="font-mono-num mt-0.5 text-xl font-bold">~{bags80}</div>
+              <div className="text-xs text-white/60">80 lb Bags</div>
+              <div className="font-mono-num mt-1 text-2xl font-extrabold">~{bags80}</div>
             </div>
           </div>
 
           {jobs.length > 0 && (
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
               <select
                 value={concJobId || jobs[0]?.id}
                 onChange={(e) => setConcJobId(e.target.value)}
-                className="min-w-0 flex-1 truncate rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-700"
+                className="h-11 min-w-0 flex-1 truncate rounded-2xl bg-[#F3F0EA] px-3.5 text-sm font-semibold text-[#0B1628]"
               >
                 {jobs.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -271,17 +275,17 @@ export function CalculatorsPanel({
                 value={concLabel}
                 onChange={(e) => setConcLabel(e.target.value)}
                 placeholder="Label (e.g. Patio Slab)"
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2 text-xs text-[#0B1628]"
+                className="h-11 min-w-0 flex-1 rounded-2xl bg-[#F3F0EA] px-3.5 text-sm font-medium text-[#0B1628]"
               />
               <button
                 type="button"
                 onClick={saveConcreteToJob}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#162B4D]"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#0B1628] px-5 text-sm font-bold text-white transition hover:bg-[#152A4A]"
               >
                 {concSaved ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 ) : (
-                  <Save className="h-3.5 w-3.5 text-[#C9A456]" />
+                  <Save className="h-4 w-4 text-[#E0BE74]" />
                 )}
                 {concSaved ? "Saved" : "Save"}
               </button>
@@ -290,7 +294,7 @@ export function CalculatorsPanel({
         </div>
       </div>
 
-      {/* Minimal Reference Cards */}
+      {/* Reference Cards */}
       <div className="grid gap-4 md:grid-cols-3">
         {[
           {
@@ -324,19 +328,19 @@ export function CalculatorsPanel({
             ],
           },
         ].map((card) => (
-          <div
-            key={card.title}
-            className="rounded-2xl border border-slate-200/80 bg-white p-5"
-          >
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-[#0B1628]">
-              <BookOpen className="h-3.5 w-3.5 text-[#B8934A]" />
+          <div key={card.title} className="cw-card rounded-[24px] p-5">
+            <div className="mb-3.5 flex items-center gap-2 text-sm font-extrabold text-[#0B1628]">
+              <BookOpen className="h-4 w-4 text-[#9E7B34]" />
               {card.title}
             </div>
-            <dl className="space-y-2 text-xs">
+            <dl className="space-y-2.5 text-sm">
               {card.rows.map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-2">
-                  <dt className="text-slate-500">{k}</dt>
-                  <dd className="font-mono-num font-semibold text-[#0B1628]">{v}</dd>
+                <div
+                  key={k}
+                  className="flex items-center justify-between gap-2 rounded-xl bg-[#F8F6F1] px-3 py-2"
+                >
+                  <dt className="font-medium text-slate-500">{k}</dt>
+                  <dd className="font-mono-num font-bold text-[#0B1628]">{v}</dd>
                 </div>
               ))}
             </dl>

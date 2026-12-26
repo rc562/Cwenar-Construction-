@@ -2,14 +2,12 @@
 
 :root {
   --cw-ink: #0B1628;
-  --cw-ink-soft: #334155;
-  --cw-muted: #64748B;
-  --cw-bg: #FAF9F6;
+  --cw-navy-mid: #132544;
+  --cw-bg: #F3F0EA;
   --cw-surface: #FFFFFF;
-  --cw-subtle: #F3F1EC;
-  --cw-border: rgba(15, 23, 42, 0.08);
-  --cw-brass: #B8934A;
-  --cw-brass-soft: #F7F1E3;
+  --cw-tint: #F8F6F1;
+  --cw-brass: #C49D4E;
+  --cw-brass-deep: #9E7B34;
 }
 
 body {
@@ -23,16 +21,27 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth subtle ambient backdrop glow */
-.cw-ambient {
-  background-image: radial-gradient(
-    ellipse 80% 50% at 50% -15%,
-    rgba(184, 147, 74, 0.11),
-    transparent 65%
-  );
+.cw-hero-surface {
+  background:
+    radial-gradient(ellipse 60% 100% at 100% 0%, rgba(196, 157, 78, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 90% at 0% 100%, rgba(46, 111, 180, 0.22), transparent 55%),
+    linear-gradient(135deg, #091324 0%, #10203C 55%, #0B172C 100%);
 }
 
-/* Hide scrollbars on horizontal pill strips */
+.cw-card {
+  background: #FFFFFF;
+  box-shadow: 0 4px 24px rgba(11, 22, 40, 0.05), 0 1px 2px rgba(11, 22, 40, 0.04);
+}
+
+.cw-card-hover {
+  transition: transform 0.2s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.cw-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(11, 22, 40, 0.09), 0 2px 6px rgba(11, 22, 40, 0.04);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

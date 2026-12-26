@@ -146,35 +146,37 @@ export function FileViewerModal({
     onClose();
   }
 
+  const activeSheet = spreadsheet?.sheets[sheetIdx];
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/45 p-3 backdrop-blur-xs sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/50 p-3 backdrop-blur-xs sm:p-5"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-200/80"
+        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl"
       >
-        {/* Clean Modern Modal Header */}
-        <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Header */}
+        <div className="cw-hero-surface flex flex-col gap-3 px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-                <span className="font-mono-num rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-white/75">
+                <span className="font-mono-num rounded-lg bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#F0D69A] uppercase">
                   {file?.original_ext || "FILE"}
                 </span>
-                <span className="truncate font-medium text-slate-700">
+                <span className="truncate font-semibold text-white">
                   {file?.job_name || "Company General"}
                 </span>
                 {file && (
-                  <span className="font-mono-num text-slate-400">
+                  <span className="font-mono-num text-white/65">
                     {file.size_bytes >= 1024 * 1024
                       ? `${(file.size_bytes / (1024 * 1024)).toFixed(1)} MB`
                       : `${Math.max(1, Math.round(file.size_bytes / 1024))} KB`}
                   </span>
                 )}
               </div>
-              <h2 className="mt-1 break-words text-lg font-bold text-[#0B1628] sm:truncate sm:text-xl">
+              <h2 className="mt-1.5 break-words text-lg font-extrabold sm:truncate sm:text-2xl">
                 {file?.filename || "Loading…"}
               </h2>
             </div>
@@ -182,7 +184,7 @@ export function FileViewerModal({
               type="button"
               onClick={onClose}
               aria-label="Close viewer"
-              className="shrink-0 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 sm:hidden"
+              className="shrink-0 rounded-full p-2 text-white/75 hover:bg-white/10 hover:text-white sm:hidden"
             >
               <X className="h-5 w-5" />
             </button>
@@ -197,16 +199,16 @@ export function FileViewerModal({
                     onAskBotAboutFile(file);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white hover:bg-[#162B4D]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D4AE5E] to-[#B8903D] px-4 text-xs font-bold text-[#091324]"
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-[#C9A456]" />
+                  <MessageSquare className="h-4 w-4" />
                   Ask Bot
                 </button>
                 <a
                   href={`/api/files/${encodeURIComponent(file.id)}/content`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F1EC] px-4 py-2 text-xs font-semibold text-[#0B1628] hover:bg-slate-200/80"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/12 px-4 text-xs font-bold text-white hover:bg-white/20"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-4 w-4" />
                   Download
                 </a>
               </>
@@ -215,22 +217,22 @@ export function FileViewerModal({
               type="button"
               onClick={onClose}
               aria-label="Close viewer"
-              className="hidden rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 sm:inline-flex"
+              className="hidden rounded-full p-2 text-white/75 hover:bg-white/10 hover:text-white sm:inline-flex"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        {/* Segmented Sub-tabs */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-[#FAF9F6] px-5 py-2.5">
-          <div className="inline-flex rounded-full bg-[#ECEAE4] p-0.5">
+        {/* Sub-tabs */}
+        <div className="flex items-center justify-between gap-2 bg-[#F3F0EA] px-5 py-3">
+          <div className="inline-flex gap-1 rounded-2xl bg-white/70 p-1">
             <button
               type="button"
               onClick={() => setActiveTab("preview")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 activeTab === "preview"
-                  ? "bg-white text-[#0B1628] shadow-xs"
+                  ? "bg-[#0B1628] text-white shadow-xs"
                   : "text-slate-600 hover:text-[#0B1628]"
               }`}
             >
@@ -240,9 +242,9 @@ export function FileViewerModal({
             <button
               type="button"
               onClick={() => setActiveTab("text")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 activeTab === "text"
-                  ? "bg-white text-[#0B1628] shadow-xs"
+                  ? "bg-[#0B1628] text-white shadow-xs"
                   : "text-slate-600 hover:text-[#0B1628]"
               }`}
             >
@@ -252,9 +254,9 @@ export function FileViewerModal({
             <button
               type="button"
               onClick={() => setActiveTab("details")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 activeTab === "details"
-                  ? "bg-white text-[#0B1628] shadow-xs"
+                  ? "bg-[#0B1628] text-white shadow-xs"
                   : "text-slate-600 hover:text-[#0B1628]"
               }`}
             >
@@ -267,19 +269,19 @@ export function FileViewerModal({
             <button
               type="button"
               onClick={handleDelete}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50"
+              className="inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4" />
               <span className="hidden sm:inline">Delete</span>
             </button>
           )}
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto bg-[#FAF8F4] p-5">
           {loading || !file ? (
             <div className="flex h-full items-center justify-center gap-2 text-sm text-slate-500">
-              <Loader2 className="h-4 w-4 animate-spin text-[#B8934A]" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#C49D4E]" />
               Loading file…
             </div>
           ) : activeTab === "preview" ? (
@@ -288,35 +290,35 @@ export function FileViewerModal({
                 <iframe
                   title={file.filename}
                   src={`/api/files/${encodeURIComponent(file.id)}/content?inline=1`}
-                  className="h-[64vh] w-full rounded-2xl border border-slate-200 bg-white"
+                  className="h-[64vh] w-full rounded-2xl bg-white shadow-sm"
                 />
               ) : isImage ? (
-                <div className="flex flex-col items-center justify-center rounded-2xl bg-[#FAF9F6] p-4">
+                <div className="flex flex-col items-center justify-center rounded-3xl bg-white p-5 shadow-xs">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/api/files/${encodeURIComponent(file.id)}/content?inline=1`}
                     alt={file.filename}
-                    className="max-h-[60vh] w-auto rounded-xl shadow-md"
+                    className="max-h-[60vh] w-auto rounded-2xl shadow-md"
                   />
                   {file.description && (
-                    <p className="mt-3 max-w-2xl text-center text-sm text-slate-600">
+                    <p className="mt-4 max-w-2xl text-center text-sm text-slate-600">
                       {file.description}
                     </p>
                   )}
                 </div>
-              ) : spreadsheet && spreadsheet.sheets.length > 0 ? (
-                <div className="space-y-3">
-                  {spreadsheet.sheets.length > 1 && (
-                    <div className="flex flex-wrap gap-1.5">
+              ) : activeSheet && activeSheet.rows.length > 0 ? (
+                <div className="space-y-4">
+                  {spreadsheet && spreadsheet.sheets.length > 1 && (
+                    <div className="flex flex-wrap gap-2">
                       {spreadsheet.sheets.map((s, idx) => (
                         <button
                           key={s.name}
                           type="button"
                           onClick={() => setSheetIdx(idx)}
-                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                          className={`rounded-xl px-4 py-2 text-xs font-bold ${
                             sheetIdx === idx
                               ? "bg-[#0B1628] text-white"
-                              : "bg-[#F3F1EC] text-slate-700"
+                              : "bg-white text-slate-700 shadow-xs"
                           }`}
                         >
                           {s.name}
@@ -324,50 +326,58 @@ export function FileViewerModal({
                       ))}
                     </div>
                   )}
-                  <div className="overflow-x-auto rounded-2xl border border-slate-200/90">
-                    <table className="min-w-full border-collapse text-left text-xs sm:text-sm">
-                      <tbody>
-                        {spreadsheet.sheets[sheetIdx]?.rows.map((row, rIdx) => (
-                          <tr
-                            key={rIdx}
-                            className={
-                              rIdx === 0
-                                ? "border-b border-slate-200 bg-[#FAF9F6] font-semibold text-[#0B1628]"
-                                : "border-b border-slate-100 hover:bg-[#FAF9F6]/60"
-                            }
-                          >
-                            {row.map((cell, cIdx) => (
-                              <td
-                                key={cIdx}
-                                className="whitespace-pre-wrap px-3.5 py-2.5 align-top text-slate-700"
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  {/* Visual Item Cards instead of a cold spreadsheet grid */}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {activeSheet.rows.slice(1).map((row, rIdx) => {
+                      const headers = activeSheet.rows[0] ?? [];
+                      return (
+                        <div
+                          key={rIdx}
+                          className="cw-card rounded-2xl p-4"
+                        >
+                          <p className="text-base font-bold text-[#0B1628]">
+                            {row[0] || `Row ${rIdx + 1}`}
+                          </p>
+                          <div className="mt-2.5 flex flex-wrap gap-2">
+                            {row.slice(1).map((cell, cIdx) =>
+                              cell ? (
+                                <span
+                                  key={cIdx}
+                                  className="rounded-xl bg-[#F3F0EA] px-3 py-1.5 text-xs text-slate-700"
+                                >
+                                  {headers[cIdx + 1] && (
+                                    <span className="mr-1 font-bold text-slate-500">
+                                      {headers[cIdx + 1]}:
+                                    </span>
+                                  )}
+                                  <span className="font-semibold text-[#0B1628]">{cell}</span>
+                                </span>
+                              ) : null,
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               ) : file.extracted_text ? (
-                <pre className="font-mono-num whitespace-pre-wrap rounded-2xl border border-slate-200/80 bg-[#FAF9F6] p-5 text-[13px] leading-relaxed text-[#0B1628]">
+                <pre className="font-mono-num cw-card whitespace-pre-wrap rounded-3xl p-6 text-[13.5px] leading-relaxed text-[#0B1628]">
                   {file.extracted_text}
                 </pre>
               ) : (
-                <div className="rounded-3xl bg-[#FAF9F6] p-10 text-center">
-                  <FileText className="mx-auto mb-3 h-9 w-9 text-[#B8934A]" />
-                  <p className="text-base font-bold text-[#0B1628]">
+                <div className="cw-card rounded-3xl p-10 text-center">
+                  <FileText className="mx-auto mb-3 h-10 w-10 text-[#C49D4E]" />
+                  <p className="text-lg font-bold text-[#0B1628]">
                     Original native file stored safely
                   </p>
                   <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
-                    Download the original file anytime, or add notes in <strong>Details</strong> so Ask Cwenar can search it too.
+                    Download the original file anytime, or add notes in <strong>Details</strong> so Ask Cwenar can read it too.
                   </p>
                   <a
                     href={`/api/files/${encodeURIComponent(file.id)}/content`}
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0B1628] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#162B4D]"
+                    className="mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0B1628] px-6 text-sm font-bold text-white"
                   >
-                    <Download className="h-4 w-4 text-[#C9A456]" />
+                    <Download className="h-4 w-4 text-[#E0BE74]" />
                     Download Original
                   </a>
                 </div>
@@ -375,7 +385,7 @@ export function FileViewerModal({
             </div>
           ) : activeTab === "text" ? (
             <div className="space-y-3">
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 This is the searchable text Ask Cwenar reads. Edit or add dimensions from scanned plans below.
               </p>
               <textarea
@@ -383,32 +393,32 @@ export function FileViewerModal({
                 value={extractedText}
                 onChange={(e) => setExtractedText(e.target.value)}
                 placeholder="Paste or type measurements and specs from scanned drawings here…"
-                className="font-mono-num w-full rounded-2xl border border-slate-200 bg-[#FAF9F6] p-4 text-[13px] leading-relaxed text-[#0B1628] focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                className="font-mono-num cw-card w-full rounded-3xl p-5 text-[13.5px] leading-relaxed text-[#0B1628] focus:ring-2 focus:ring-[#C49D4E] focus:outline-none"
               />
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-emerald-700">{savedNotice}</span>
+                <span className="text-sm font-bold text-emerald-700">{savedNotice}</span>
                 <button
                   type="button"
                   disabled={saving}
                   onClick={handleSaveMeta}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1628] px-5 py-2 text-xs font-semibold text-white hover:bg-[#162B4D]"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0B1628] px-6 text-sm font-bold text-white"
                 >
-                  {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5 text-[#C9A456]" />}
+                  {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 text-[#E0BE74]" />}
                   Save Text
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSaveMeta} className="mx-auto max-w-xl space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2">
+            <form onSubmit={handleSaveMeta} className="cw-card mx-auto max-w-xl space-y-4 rounded-3xl p-6">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600">
+                  <label className="mb-1.5 block text-xs font-bold tracking-wide text-slate-500 uppercase">
                     Job Folder
                   </label>
                   <select
                     value={jobId}
                     onChange={(e) => setJobId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#0B1628]"
+                    className="h-12 w-full rounded-2xl bg-[#F3F0EA] px-4 text-sm font-semibold text-[#0B1628]"
                   >
                     <option value="">Company General</option>
                     {jobs.map((j) => (
@@ -419,13 +429,13 @@ export function FileViewerModal({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600">
+                  <label className="mb-1.5 block text-xs font-bold tracking-wide text-slate-500 uppercase">
                     Category
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as FileCategory)}
-                    className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#0B1628]"
+                    className="h-12 w-full rounded-2xl bg-[#F3F0EA] px-4 text-sm font-semibold text-[#0B1628]"
                   >
                     {(Object.keys(FILE_CATEGORY_META) as FileCategory[]).map((key) => (
                       <option key={key} value={key}>
@@ -437,37 +447,37 @@ export function FileViewerModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                <label className="mb-1.5 block text-xs font-bold tracking-wide text-slate-500 uppercase">
                   Tags
                 </label>
                 <input
                   type="text"
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1628]"
+                  className="h-12 w-full rounded-2xl bg-[#F3F0EA] px-4 text-sm font-medium text-[#0B1628]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                <label className="mb-1.5 block text-xs font-bold tracking-wide text-slate-500 uppercase">
                   Field Notes
                 </label>
                 <textarea
                   rows={4}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1628]"
+                  className="w-full rounded-2xl bg-[#F3F0EA] px-4 py-3 text-sm text-[#0B1628]"
                 />
               </div>
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-xs font-semibold text-emerald-700">{savedNotice}</span>
+                <span className="text-sm font-bold text-emerald-700">{savedNotice}</span>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1628] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#162B4D]"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0B1628] px-6 text-sm font-bold text-white"
                 >
-                  {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5 text-[#C9A456]" />}
+                  {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 text-[#E0BE74]" />}
                   Save Changes
                 </button>
               </div>

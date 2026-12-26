@@ -6,7 +6,7 @@ import {
   FileText,
   FolderOpen,
   Calculator,
-  Plus,
+  Upload,
   Trash2,
   Loader2,
   Lock,
@@ -52,18 +52,15 @@ export function CwenarHubClient() {
   const [loading, setLoading] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // Passcode login state
   const [loginName, setLoginName] = useState("");
   const [loginPasscode, setLoginPasscode] = useState("");
   const [showPasscode, setShowPasscode] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  // Bot jump context
   const [botJobId, setBotJobId] = useState<string | null>(null);
   const [botPrompt, setBotPrompt] = useState<string | null>(null);
 
-  // Modals
   const [uploadOpen, setUploadOpen] = useState(false);
   const [uploadDefaultJobId, setUploadDefaultJobId] = useState<string | null>(null);
   const [uploadInitialFiles, setUploadInitialFiles] = useState<File[]>([]);
@@ -182,18 +179,16 @@ export function CwenarHubClient() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F6]">
-        <div className="rounded-2xl bg-[#0B1628] px-5 py-3 shadow-lg">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/cwenar-logo.png"
-            alt="Cwenar Construction"
-            className="h-auto w-36"
-          />
-        </div>
-        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B8934A]" />
-          Loading Field Hub…
+      <div className="cw-hero-surface flex min-h-screen flex-col items-center justify-center p-6 text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/cwenar-logo.png"
+          alt="Cwenar Construction"
+          className="h-auto w-56 drop-shadow-2xl"
+        />
+        <div className="mt-5 flex items-center gap-2 text-sm font-medium text-white/75">
+          <Loader2 className="h-4 w-4 animate-spin text-[#C49D4E]" />
+          Opening Field Hub…
         </div>
       </div>
     );
@@ -201,31 +196,31 @@ export function CwenarHubClient() {
 
   if (unauthorized) {
     return (
-      <div className="cw-ambient flex min-h-screen items-center justify-center bg-[#FAF9F6] p-5">
-        <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_14px_45px_rgba(11,22,40,0.08)]">
-          <div className="mx-auto mb-5 w-fit rounded-2xl bg-[#0B1628] px-5 py-2.5 shadow-sm">
+      <div className="cw-hero-surface flex min-h-screen items-center justify-center p-5">
+        <div className="w-full max-w-md rounded-[28px] bg-white p-8 shadow-2xl">
+          <div className="mx-auto mb-6 flex justify-center rounded-2xl bg-[#0B1628] px-6 py-4 shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/cwenar-logo.png"
               alt="Cwenar Construction"
-              className="h-auto w-36"
+              className="h-auto w-48"
             />
           </div>
 
           <div className="text-center">
-            <h1 className="text-xl font-bold tracking-tight text-[#0B1628]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#0B1628]">
               Cwenar Field Hub
             </h1>
-            <p className="mt-1 text-xs text-slate-500">
-              Enter your team passcode to open jobs, files &amp; Ask Cwenar.
+            <p className="mt-1.5 text-sm text-slate-500">
+              Enter your team passcode to access jobs, files &amp; Ask Cwenar.
             </p>
           </div>
 
-          <form onSubmit={handlePasscodeLogin} className="mt-6 space-y-3.5">
+          <form onSubmit={handlePasscodeLogin} className="mt-6 space-y-4">
             <div>
               <label
                 htmlFor="cw-name"
-                className="mb-1 block text-xs font-semibold text-slate-600"
+                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-600 uppercase"
               >
                 Your Name (optional)
               </label>
@@ -236,14 +231,14 @@ export function CwenarHubClient() {
                 value={loginName}
                 onChange={(e) => setLoginName(e.target.value)}
                 placeholder="e.g. Dad or Bob"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                className="h-12 w-full rounded-2xl bg-[#F3F0EA] px-4 text-[16px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#C49D4E] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cw-passcode"
-                className="mb-1 block text-xs font-semibold text-slate-600"
+                className="mb-1.5 block text-xs font-bold tracking-wide text-slate-600 uppercase"
               >
                 Team Passcode
               </label>
@@ -256,25 +251,21 @@ export function CwenarHubClient() {
                   value={loginPasscode}
                   onChange={(e) => setLoginPasscode(e.target.value)}
                   placeholder="Enter passcode"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-[#FAF9F6] pr-11 pl-3.5 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:border-[#B8934A] focus:bg-white focus:outline-none"
+                  className="h-12 w-full rounded-2xl bg-[#F3F0EA] pr-12 pl-4 text-[16px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#C49D4E] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPasscode((v) => !v)}
                   aria-label={showPasscode ? "Hide passcode" : "Show passcode"}
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:text-slate-700"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-xl p-2 text-slate-400 hover:text-slate-700"
                 >
-                  {showPasscode ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                  {showPasscode ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
             {loginError && (
-              <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+              <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                 {loginError}
               </p>
             )}
@@ -282,20 +273,20 @@ export function CwenarHubClient() {
             <button
               type="submit"
               disabled={loggingIn || !loginPasscode}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0B1628] text-sm font-semibold text-white shadow-sm transition hover:bg-[#162B4D] disabled:opacity-40"
+              className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#0B1628] text-[15px] font-bold text-white shadow-lg shadow-[#0B1628]/20 transition hover:bg-[#152A4A] disabled:opacity-40"
             >
               {loggingIn ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-5 w-5 animate-spin" />
               ) : (
-                <Lock className="h-4 w-4 text-[#C9A456]" />
+                <Lock className="h-4 w-4 text-[#C49D4E]" />
               )}
               {loggingIn ? "Unlocking…" : "Unlock Field Hub"}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-400">
-            Stays unlocked for 30 days on your phone. Tap Share →{" "}
-            <strong className="text-slate-500">Add to Home Screen</strong> to keep it like an app.
+          <p className="mt-5 text-center text-xs leading-relaxed text-slate-400">
+            Stays unlocked for 30 days. Tap Share →{" "}
+            <strong className="text-slate-600">Add to Home Screen</strong> on your phone.
           </p>
         </div>
       </div>
@@ -305,55 +296,81 @@ export function CwenarHubClient() {
   const navItems: Array<{
     id: TabId;
     label: string;
+    shortLabel: string;
     icon: React.ReactNode;
     count?: number;
   }> = [
-    { id: "bot", label: "Ask", icon: <Sparkles className="h-4 w-4" /> },
+    {
+      id: "bot",
+      label: "Ask Cwenar",
+      shortLabel: "Ask",
+      icon: <Sparkles className="h-5 w-5" />,
+    },
     {
       id: "files",
-      label: "Files",
-      icon: <FileText className="h-4 w-4" />,
+      label: "Native Files",
+      shortLabel: "Files",
+      icon: <FileText className="h-5 w-5" />,
       count: overview?.stats.files,
     },
     {
       id: "jobs",
-      label: "Jobs",
-      icon: <FolderOpen className="h-4 w-4" />,
+      label: "Job Folders",
+      shortLabel: "Jobs",
+      icon: <FolderOpen className="h-5 w-5" />,
       count: overview?.stats.jobs,
     },
-    { id: "calculators", label: "Tools", icon: <Calculator className="h-4 w-4" /> },
+    {
+      id: "calculators",
+      label: "Field Tools",
+      shortLabel: "Tools",
+      icon: <Calculator className="h-5 w-5" />,
+    },
   ];
 
   return (
-    <div className="cw-ambient flex min-h-screen flex-col pb-20 sm:pb-0">
-      {/* Sleek Single-Row Frosted Glass Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-[#FAF9F6]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <button
-            type="button"
-            onClick={() => setActiveTab("bot")}
-            className="flex items-center gap-2.5 text-left"
-          >
-            <span className="flex items-center rounded-xl bg-[#0B1628] px-3 py-1 shadow-xs">
+    <div className="flex min-h-screen flex-col bg-[#F3F0EA] pb-24 sm:pb-6">
+      {/* Bold, Seamless Floating Command Header — Zero Divider Lines */}
+      <div className="mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6 sm:pt-5">
+        <header className="cw-hero-surface rounded-[26px] px-5 py-4 text-white shadow-[0_14px_40px_rgba(11,22,40,0.18)] sm:px-7 sm:py-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            {/* Large, Proud Cwenar Construction Logo */}
+            <button
+              type="button"
+              onClick={() => setActiveTab("bot")}
+              className="flex items-center gap-4 text-left transition hover:opacity-95"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/cwenar-logo.png"
-                alt="Cwenar Construction"
-                className="h-8 w-auto sm:h-9"
+                alt="Cwenar Construction, General Contractor"
+                className="h-12 w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)] sm:h-15"
               />
-            </span>
-            <span className="hidden leading-tight sm:block">
-              <span className="block text-sm font-bold tracking-tight text-[#0B1628]">
-                Cwenar Construction
-              </span>
-              <span className="block text-[11px] font-medium text-slate-400">
-                Field Hub
-              </span>
-            </span>
-          </button>
+              <div className="hidden md:block">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#F0D69A]">
+                  Field &amp; File Hub
+                </span>
+                <p className="mt-1 text-xs font-medium text-white/65">
+                  New Hope &amp; Bucks County, PA
+                </p>
+              </div>
+            </button>
 
-          {/* Desktop Center Floating Pill Navigation */}
-          <nav className="hidden items-center gap-1 rounded-full bg-[#ECEAE4]/80 p-1 sm:flex">
+            {/* Primary Upload Button */}
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleOpenUpload(selectedJobId)}
+                className="inline-flex h-12 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AE5E] to-[#B8903D] px-5 text-sm font-bold text-[#091324] shadow-lg shadow-[#C49D4E]/25 transition hover:brightness-105 active:scale-[0.98]"
+              >
+                <Upload className="h-4 w-4 stroke-[2.5]" />
+                <span>Upload File</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Large, Tactile Desktop Navigation Tiles */}
+          <nav className="mt-5 hidden grid-cols-4 gap-2.5 sm:grid">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -361,18 +378,34 @@ export function CwenarHubClient() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition ${
                     active
-                      ? "bg-white text-[#0B1628] shadow-xs"
-                      : "text-slate-600 hover:text-[#0B1628]"
+                      ? "bg-white text-[#0B1628] shadow-lg"
+                      : "bg-white/[0.07] text-white/85 hover:bg-white/[0.13] hover:text-white"
                   }`}
                 >
-                  <span className={active ? "text-[#B8934A]" : "text-slate-400"}>
-                    {item.icon}
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                        active
+                          ? "bg-[#F7F0DF] text-[#9E7B34]"
+                          : "bg-white/10 text-[#E0BE74]"
+                      }`}
+                    >
+                      {item.icon}
+                    </span>
+                    <span className="text-[15px] font-bold tracking-tight">
+                      {item.label}
+                    </span>
                   </span>
-                  <span>{item.label}</span>
                   {item.count !== undefined && (
-                    <span className="font-mono-num text-[11px] text-slate-400">
+                    <span
+                      className={`font-mono-num rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                        active
+                          ? "bg-[#0B1628] text-white"
+                          : "bg-white/12 text-white/90"
+                      }`}
+                    >
                       {item.count}
                     </span>
                   )}
@@ -380,20 +413,11 @@ export function CwenarHubClient() {
               );
             })}
           </nav>
-
-          <button
-            type="button"
-            onClick={() => handleOpenUpload(selectedJobId)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1628] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#162B4D]"
-          >
-            <Plus className="h-3.5 w-3.5 text-[#C9A456]" />
-            <span>Upload</span>
-          </button>
-        </div>
-      </header>
+        </header>
+      </div>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-6 sm:py-7">
         {activeTab === "bot" && (
           <AskBotPanel
             jobs={jobs}
@@ -437,16 +461,21 @@ export function CwenarHubClient() {
         )}
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:px-6">
-        <span>Cwenar Construction · New Hope, PA</span>
-        <div className="flex flex-wrap items-center gap-2.5">
+      {/* Line-Free Subtle Footer */}
+      <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 sm:px-6">
+        <span className="font-semibold text-slate-600">
+          Cwenar Construction · New Hope, PA ·{" "}
+          <a href="tel:+12155006311" className="text-[#0B1628] hover:underline">
+            (215) 500-6311
+          </a>
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setInstallHelpOpen(true)}
-            className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80 transition hover:text-[#0B1628]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1628] shadow-xs transition hover:bg-[#F8F6F1]"
           >
-            <Smartphone className="h-3 w-3 text-[#B8934A]" />
+            <Smartphone className="h-3.5 w-3.5 text-[#B8903D]" />
             Save to Phone
           </button>
           {overview?.stats.hasSampleData && (
@@ -454,9 +483,9 @@ export function CwenarHubClient() {
               type="button"
               disabled={clearingSample}
               onClick={handleClearSampleData}
-              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80 transition hover:text-[#0B1628]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-xs transition hover:text-[#0B1628]"
             >
-              <Trash2 className="h-3 w-3 text-[#B8934A]" />
+              <Trash2 className="h-3.5 w-3.5 text-[#B8903D]" />
               {clearingSample ? "Clearing…" : "Clear sample data"}
             </button>
           )}
@@ -464,20 +493,17 @@ export function CwenarHubClient() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80 transition hover:text-red-600"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-xs transition hover:text-red-600"
             >
-              <LogOut className="h-3 w-3" />
+              <LogOut className="h-3.5 w-3.5" />
               Lock
             </button>
           )}
-          <a href="tel:+12155006311" className="hover:text-slate-600">
-            (215) 500-6311
-          </a>
         </div>
       </footer>
 
-      {/* Native-Style Mobile Bottom Tab Bar */}
-      <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:hidden">
+      {/* Bold, Easy-to-Tap Mobile Bottom Dock — Floating with Shadow, Zero Hard Line */}
+      <nav className="fixed right-3 bottom-3 left-3 z-30 rounded-[24px] bg-[#0B1628]/95 p-1.5 shadow-[0_12px_36px_rgba(11,22,40,0.32)] backdrop-blur-xl sm:hidden">
         <div className="grid grid-cols-4 gap-1">
           {navItems.map((item) => {
             const active = activeTab === item.id;
@@ -486,60 +512,60 @@ export function CwenarHubClient() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition ${
-                  active ? "text-[#0B1628]" : "text-slate-400"
+                className={`flex flex-col items-center justify-center gap-1 rounded-[18px] py-2.5 text-xs font-bold transition ${
+                  active
+                    ? "bg-white text-[#0B1628] shadow-sm"
+                    : "text-white/70 hover:text-white"
                 }`}
               >
-                <span
-                  className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
-                    active ? "bg-[#F7F1E3] text-[#8A6B2D]" : ""
-                  }`}
-                >
+                <span className={active ? "text-[#9E7B34]" : "text-[#E0BE74]"}>
                   {item.icon}
                 </span>
-                <span>{item.label}</span>
+                <span>{item.shortLabel}</span>
               </button>
             );
           })}
         </div>
       </nav>
 
-      {/* Save to Home Screen Quick Guide Modal */}
+      {/* Save to Phone Quick Guide Modal */}
       {installHelpOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/45 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/50 p-4 backdrop-blur-xs"
           onClick={() => setInstallHelpOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-slate-200/80"
+            className="w-full max-w-sm rounded-[28px] bg-white p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Smartphone className="h-5 w-5 text-[#B8934A]" />
-                <h2 className="text-base font-bold text-[#0B1628]">
-                  Add Cwenar Hub to Phone
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F7F0DF] text-[#9E7B34]">
+                  <Smartphone className="h-5 w-5" />
+                </span>
+                <h2 className="text-lg font-bold text-[#0B1628]">
+                  Add to Home Screen
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setInstallHelpOpen(false)}
                 aria-label="Close"
-                className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-2 text-slate-400 hover:bg-slate-100"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
             <div className="mt-4 space-y-3 text-sm text-slate-600">
-              <div className="rounded-2xl bg-[#FAF9F6] p-3.5">
-                <p className="text-xs font-bold text-[#0B1628]">iPhone (Safari)</p>
+              <div className="rounded-2xl bg-[#F3F0EA] p-4">
+                <p className="text-sm font-bold text-[#0B1628]">iPhone (Safari)</p>
                 <p className="mt-1 text-xs leading-relaxed">
                   Tap the <strong>Share</strong> icon at the bottom of Safari, scroll down, and tap{" "}
                   <strong>Add to Home Screen</strong>.
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#FAF9F6] p-3.5">
-                <p className="text-xs font-bold text-[#0B1628]">Android (Chrome)</p>
+              <div className="rounded-2xl bg-[#F3F0EA] p-4">
+                <p className="text-sm font-bold text-[#0B1628]">Android (Chrome)</p>
                 <p className="mt-1 text-xs leading-relaxed">
                   Tap the <strong>⋮ menu</strong> in the top right and choose{" "}
                   <strong>Add to Home screen</strong> or <strong>Install app</strong>.

@@ -17,6 +17,10 @@ import {
   History,
   X,
   ChevronDown,
+  ArrowRight,
+  Compass,
+  Layers,
+  Hammer,
 } from "lucide-react";
 import { RichText } from "./RichText";
 import type {
@@ -36,26 +40,48 @@ interface AskBotPanelProps {
   onOpenJob: (jobId: string) => void;
 }
 
-const STARTER_PROMPTS = [
+const QUICK_ASK_CARDS = [
   {
-    label: "River Road hood & fridge RO",
+    title: "Rough Openings",
+    subtitle: "Range hood & fridge RO on River Road",
     query: "What is the range hood and fridge rough opening on River Road?",
+    icon: Ruler,
+    tint: "bg-blue-50 text-blue-700",
   },
   {
-    label: "Solebury roof & siding takeoff",
+    title: "Roof & Siding Takeoff",
+    subtitle: "Shingle squares & Hardie siding for Solebury",
     query: "How many squares of shingles and sq ft of siding for the Solebury Cape?",
+    icon: Layers,
+    tint: "bg-[#F7F0DF] text-[#9E7B34]",
   },
   {
-    label: "Buckingham footing depth",
+    title: "Footings & Concrete",
+    subtitle: "Frost depth & concrete yards for Buckingham",
     query: "What are the footing depth and concrete yards for the Buckingham pavilion?",
+    icon: Hammer,
+    tint: "bg-emerald-50 text-emerald-700",
   },
   {
-    label: "18'6\" × 14'4\" + 10% waste",
+    title: "Instant Area + Waste",
+    subtitle: "Calculate 18'6\" × 14'4\" with 10% waste",
     query: "Calculate 18'6\" x 14'4\" in sq ft with 10% waste for hardwood",
+    icon: Calculator,
+    tint: "bg-amber-50 text-amber-800",
   },
   {
-    label: "IRC stair code specs",
+    title: "Stair Code Specs",
+    subtitle: "IRC riser, tread & headroom minimums",
     query: "What are the IRC stair riser and tread minimums?",
+    icon: Compass,
+    tint: "bg-slate-100 text-[#0B1628]",
+  },
+  {
+    title: "All Active Jobs",
+    subtitle: "Quick summary of current builds & notes",
+    query: "Summarize all active jobs and field notes",
+    icon: FolderOpen,
+    tint: "bg-indigo-50 text-indigo-700",
   },
 ];
 
@@ -129,6 +155,15 @@ export function AskBotPanel({
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, sending]);
+
+  useEffect(() => {
+    if (!historyOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setHistoryOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [historyOpen]);
 
   async function selectThread(threadId: string) {
     setActiveThreadId(threadId);
@@ -248,15 +283,15 @@ export function AskBotPanel({
   function renderCitation(c: BotCitation, idx: number) {
     const icon =
       c.kind === "file" ? (
-        <FileText className="h-3.5 w-3.5 text-[#B8934A]" />
+        <FileText className="h-4 w-4 text-[#9E7B34]" />
       ) : c.kind === "measurement" ? (
-        <Ruler className="h-3.5 w-3.5 text-blue-600" />
+        <Ruler className="h-4 w-4 text-blue-600" />
       ) : c.kind === "job" ? (
-        <FolderOpen className="h-3.5 w-3.5 text-[#0B1628]" />
+        <FolderOpen className="h-4 w-4 text-[#0B1628]" />
       ) : c.kind === "calculator" ? (
-        <Calculator className="h-3.5 w-3.5 text-emerald-600" />
+        <Calculator className="h-4 w-4 text-emerald-600" />
       ) : (
-        <BookOpen className="h-3.5 w-3.5 text-slate-500" />
+        <BookOpen className="h-4 w-4 text-slate-500" />
       );
 
     const clickable =
@@ -275,14 +310,12 @@ export function AskBotPanel({
             onOpenJob(c.jobId);
           }
         }}
-        className={`inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-left text-xs transition ${
-          clickable
-            ? "cursor-pointer hover:border-[#B8934A] hover:bg-[#FAF7F0]"
-            : "cursor-default"
+        className={`inline-flex max-w-full items-center gap-2 rounded-2xl bg-[#F3F0EA] px-3.5 py-2.5 text-left text-xs font-semibold text-[#0B1628] transition ${
+          clickable ? "cursor-pointer hover:bg-[#EAE3D3]" : "cursor-default"
         }`}
       >
         <span className="shrink-0">{icon}</span>
-        <span className="truncate font-medium text-[#0B1628]">{c.title}</span>
+        <span className="truncate">{c.title}</span>
       </button>
     );
   }
@@ -290,19 +323,19 @@ export function AskBotPanel({
   const hasMessages = messages.length > 0;
 
   return (
-    <div className="relative mx-auto flex min-w-0 max-w-3xl flex-col">
-      {/* Minimal Top Utility Row */}
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+    <div className="space-y-6">
+      {/* Top Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-slate-300 hover:text-[#0B1628]"
+            className="cw-card inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#0B1628] transition hover:bg-[#F8F6F1]"
           >
-            <History className="h-3.5 w-3.5 text-slate-500" />
-            <span>History</span>
+            <History className="h-4 w-4 text-[#9E7B34]" />
+            <span>Past Questions</span>
             {threads.length > 0 && (
-              <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+              <span className="font-mono-num rounded-full bg-[#0B1628] px-2 py-0.5 text-xs font-bold text-white">
                 {threads.length}
               </span>
             )}
@@ -312,128 +345,193 @@ export function AskBotPanel({
             <button
               type="button"
               onClick={startNewThread}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:text-[#0B1628]"
+              className="cw-card inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#0B1628] transition hover:bg-[#F8F6F1]"
             >
-              <Plus className="h-3.5 w-3.5" />
-              New chat
+              <Plus className="h-4 w-4 text-[#9E7B34]" />
+              New Question
             </button>
           )}
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200/80">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          {aiEnabled ? "GPT AI" : "Smart Search"}
+        <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-600 shadow-xs">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          {aiEnabled ? "GPT AI Assistant Ready" : "Live Field Search Ready"}
         </span>
       </div>
 
-      {/* Empty Centered Hero State OR Active Conversation */}
       {loadingThread ? (
         <div className="flex h-64 items-center justify-center gap-2 text-sm text-slate-500">
-          <Loader2 className="h-4 w-4 animate-spin text-[#B8934A]" />
+          <Loader2 className="h-5 w-5 animate-spin text-[#C49D4E]" />
           Loading conversation…
         </div>
       ) : !hasMessages ? (
-        <div className="flex flex-col items-center px-1 pt-8 pb-6 text-center sm:pt-14">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F7F1E3] px-3.5 py-1.5 text-xs font-semibold text-[#8A6B2D]">
-            <Sparkles className="h-3.5 w-3.5" />
-            Ask Cwenar
-          </div>
-          <h1 className="max-w-xl text-3xl font-bold tracking-tight text-[#0B1628] sm:text-4xl">
-            Ask anything about your jobs, specs &amp; files.
-          </h1>
-          <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-slate-500">
-            Instant answers from blueprints, spreadsheets, measurements, and built-in field math.
-          </p>
-
-          {/* Elevated Central Prompt Composer */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendQuestion();
-            }}
-            className="mt-7 w-full rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(11,22,40,0.06)] transition focus-within:border-[#B8934A] focus-within:shadow-[0_10px_36px_rgba(184,147,74,0.12)]"
-          >
-            <input
-              type="text"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about a measurement, rough opening, file, or math…"
-              className="w-full bg-transparent px-3 py-2.5 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
-            />
-            <div className="mt-1 flex items-center justify-between gap-2 px-1.5 pt-1">
-              <div className="relative inline-flex items-center">
-                <FolderOpen className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#B8934A]" />
-                <select
-                  aria-label="Search scope"
-                  value={jobScope}
-                  onChange={(e) => setJobScope(e.target.value)}
-                  className="max-w-[200px] appearance-none rounded-full bg-[#F3F1EC] py-1.5 pr-7 pl-8 text-xs font-medium text-slate-700 transition hover:bg-slate-200/70 focus:outline-none sm:max-w-[260px]"
-                >
-                  <option value="">All Jobs &amp; Files</option>
-                  {jobs.map((j) => (
-                    <option key={j.id} value={j.id}>
-                      {j.name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-slate-500" />
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                {speechSupported && (
-                  <button
-                    type="button"
-                    onClick={toggleVoice}
-                    title={listening ? "Stop voice input" : "Speak question"}
-                    className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
-                      listening
-                        ? "bg-red-500 text-white"
-                        : "text-slate-500 hover:bg-slate-100 hover:text-[#0B1628]"
-                    }`}
-                  >
-                    {listening ? (
-                      <MicOff className="h-4 w-4" />
-                    ) : (
-                      <Mic className="h-4 w-4" />
-                    )}
-                  </button>
-                )}
-                <button
-                  type="submit"
-                  disabled={sending || !question.trim()}
-                  aria-label="Send question"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1628] text-white transition hover:bg-[#162B4D] disabled:opacity-35"
-                >
-                  <ArrowUp className="h-4 w-4" />
-                </button>
+        <div className="space-y-6">
+          {/* Commanding Prompt Composer Card */}
+          <div className="cw-card rounded-[28px] p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h1 className="text-2xl font-extrabold tracking-tight text-[#0B1628] sm:text-3xl">
+                  Ask Cwenar anything on the job
+                </h1>
+                <p className="mt-1 text-sm text-slate-500">
+                  Pull measurements, check rough openings, search plans &amp; specs, or run field math in seconds.
+                </p>
               </div>
             </div>
-          </form>
 
-          {error && (
-            <p className="mt-3 rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
-              {error}
-            </p>
-          )}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendQuestion();
+              }}
+              className="mt-5 rounded-3xl bg-[#F3F0EA] p-2.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#C49D4E]"
+            >
+              <input
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Type or speak a question — e.g. 'What's the kitchen island size on River Road?'"
+                className="w-full bg-transparent px-4 py-3 text-[17px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
+              />
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5 px-2 pb-1">
+                <div className="relative inline-flex min-w-0 items-center">
+                  <FolderOpen className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9E7B34]" />
+                  <select
+                    aria-label="Search scope"
+                    value={jobScope}
+                    onChange={(e) => setJobScope(e.target.value)}
+                    className="h-11 max-w-[230px] appearance-none truncate rounded-2xl bg-white pr-9 pl-10 text-sm font-semibold text-[#0B1628] shadow-xs transition hover:bg-[#FAF8F4] focus:outline-none sm:max-w-[300px]"
+                  >
+                    <option value="">All Jobs &amp; Files</option>
+                    {jobs.map((j) => (
+                      <option key={j.id} value={j.id}>
+                        {j.name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-slate-400" />
+                </div>
 
-          {/* Sleek Suggestion Pills */}
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {STARTER_PROMPTS.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => sendQuestion(item.query)}
-                className="rounded-full border border-slate-200/90 bg-white/90 px-3.5 py-2 text-xs font-medium text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition hover:border-[#B8934A] hover:bg-white hover:text-[#0B1628]"
-              >
-                {item.label}
-              </button>
-            ))}
+                <div className="flex items-center gap-2">
+                  {speechSupported && (
+                    <button
+                      type="button"
+                      onClick={toggleVoice}
+                      title={listening ? "Stop voice input" : "Speak question"}
+                      className={`flex h-11 w-11 items-center justify-center rounded-2xl shadow-xs transition ${
+                        listening
+                          ? "bg-red-500 text-white"
+                          : "bg-white text-[#0B1628] hover:bg-[#FAF8F4]"
+                      }`}
+                    >
+                      {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+                    </button>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={sending || !question.trim()}
+                    className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0B1628] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[#152A4A] disabled:opacity-35"
+                  >
+                    <span>Ask</span>
+                    <ArrowUp className="h-4 w-4 text-[#E0BE74]" />
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            {error && (
+              <p className="mt-3 rounded-2xl bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
+                {error}
+              </p>
+            )}
           </div>
+
+          {/* Big, Tappable Quick-Ask Action Cards */}
+          <div>
+            <h2 className="mb-3 px-1 text-sm font-bold tracking-wide text-slate-500 uppercase">
+              Quick Prompts
+            </h2>
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              {QUICK_ASK_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <button
+                    key={card.title}
+                    type="button"
+                    onClick={() => sendQuestion(card.query)}
+                    className="cw-card cw-card-hover group flex items-start gap-4 rounded-[24px] p-5 text-left"
+                  >
+                    <span
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${card.tint}`}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[15.5px] font-bold text-[#0B1628] group-hover:text-[#9E7B34]">
+                          {card.title}
+                        </span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#9E7B34]" />
+                      </div>
+                      <p className="mt-1 text-sm leading-snug text-slate-500">
+                        {card.subtitle}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Active Jobs Quick-Jump Strip */}
+          {jobs.length > 0 && (
+            <div>
+              <h2 className="mb-3 px-1 text-sm font-bold tracking-wide text-slate-500 uppercase">
+                Jump Into a Job
+              </h2>
+              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                {jobs.slice(0, 3).map((job) => (
+                  <button
+                    key={job.id}
+                    type="button"
+                    onClick={() => onOpenJob(job.id)}
+                    className="cw-card cw-card-hover group flex flex-col justify-between rounded-[24px] p-5 text-left"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F0EA] px-3 py-1 text-xs font-bold text-[#0B1628] capitalize">
+                          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                          {job.status.replace("_", " ")}
+                        </span>
+                        <ArrowRight className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#0B1628]" />
+                      </div>
+                      <h3 className="mt-3 text-base font-bold text-[#0B1628]">
+                        {job.name}
+                      </h3>
+                      {job.address && (
+                        <p className="mt-1 truncate text-xs text-slate-500">
+                          {job.address}
+                        </p>
+                      )}
+                    </div>
+                    <div className="mt-4 flex items-center gap-2">
+                      <span className="rounded-xl bg-[#F3F0EA] px-3 py-1.5 text-xs font-bold text-[#0B1628]">
+                        {job.file_count ?? 0} {(job.file_count ?? 0) === 1 ? "file" : "files"}
+                      </span>
+                      <span className="rounded-xl bg-[#F7F0DF] px-3 py-1.5 text-xs font-bold text-[#8A6826]">
+                        {job.measurement_count ?? 0}{" "}
+                        {(job.measurement_count ?? 0) === 1 ? "spec" : "specs"}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
-        <div className="flex flex-col">
-          {/* Conversation Thread */}
-          <div className="space-y-6 pb-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="space-y-5 pb-6">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -442,16 +540,16 @@ export function AskBotPanel({
                 }
               >
                 {msg.role === "user" ? (
-                  <div className="max-w-[85%] break-words rounded-2xl rounded-br-sm bg-[#0B1628] px-4 py-3 text-[15px] leading-relaxed text-white shadow-sm">
+                  <div className="max-w-[85%] break-words rounded-[24px] rounded-br-md bg-[#0B1628] px-5 py-3.5 text-[16px] font-medium leading-relaxed text-white shadow-md">
                     {msg.content}
                   </div>
                 ) : (
-                  <div className="min-w-0 w-full rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-                    <div className="mb-2 flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F1E3] text-[#8A6B2D]">
-                        <Sparkles className="h-3.5 w-3.5" />
+                  <div className="cw-card min-w-0 w-full rounded-[26px] p-6">
+                    <div className="mb-3 flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F7F0DF] text-[#9E7B34]">
+                        <Sparkles className="h-4 w-4" />
                       </span>
-                      <span className="text-xs font-semibold text-[#0B1628]">
+                      <span className="text-sm font-bold text-[#0B1628]">
                         Cwenar Assistant
                       </span>
                     </div>
@@ -461,7 +559,7 @@ export function AskBotPanel({
                     </div>
 
                     {msg.citations && msg.citations.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
+                      <div className="mt-5 flex flex-wrap gap-2">
                         {msg.citations.map((c, idx) => renderCitation(c, idx))}
                       </div>
                     )}
@@ -471,56 +569,56 @@ export function AskBotPanel({
             ))}
 
             {sending && (
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
-                <Loader2 className="h-4 w-4 animate-spin text-[#B8934A]" />
+              <div className="cw-card inline-flex items-center gap-2.5 rounded-2xl px-5 py-3.5 text-sm font-semibold text-[#0B1628]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#C49D4E]" />
                 Searching jobs &amp; files…
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          {/* Sticky Bottom Follow-Up Composer */}
+          {/* Sticky Bottom Follow-Up Bar */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               sendQuestion();
             }}
-            className="sticky bottom-20 z-20 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-[0_8px_30px_rgba(11,22,40,0.08)] backdrop-blur-md sm:bottom-4"
+            className="cw-card sticky bottom-24 z-20 rounded-[24px] p-2.5 sm:bottom-5"
           >
             {error && (
-              <p className="mb-2 rounded-xl bg-red-50 px-3 py-1.5 text-xs text-red-700">
+              <p className="mb-2 rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
                 {error}
               </p>
             )}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               {speechSupported && (
                 <button
                   type="button"
                   onClick={toggleVoice}
                   title={listening ? "Stop voice input" : "Speak question"}
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition ${
                     listening
                       ? "bg-red-500 text-white"
-                      : "text-slate-500 hover:bg-slate-100 hover:text-[#0B1628]"
+                      : "bg-[#F3F0EA] text-[#0B1628] hover:bg-[#EAE3D3]"
                   }`}
                 >
-                  {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                  {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
                 </button>
               )}
               <input
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask a follow-up…"
-                className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-[16px] text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
+                placeholder="Ask a follow-up question…"
+                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[16px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={sending || !question.trim()}
                 aria-label="Send follow-up"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B1628] text-white transition hover:bg-[#162B4D] disabled:opacity-35"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0B1628] text-white shadow-sm transition hover:bg-[#152A4A] disabled:opacity-35"
               >
-                <ArrowUp className="h-4 w-4" />
+                <ArrowUp className="h-5 w-5 text-[#E0BE74]" />
               </button>
             </div>
           </form>
@@ -530,58 +628,58 @@ export function AskBotPanel({
       {/* Slide-Over History Drawer */}
       {historyOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-start bg-[#0B1628]/35 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-start bg-[#0B1628]/45 backdrop-blur-xs"
           onClick={() => setHistoryOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-xs flex-col bg-white p-4 shadow-2xl"
+            className="flex h-full w-full max-w-sm flex-col bg-white p-5 shadow-2xl"
           >
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-bold text-[#0B1628]">Recent Questions</span>
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-base font-bold text-[#0B1628]">Past Questions</span>
               <button
                 type="button"
                 onClick={() => setHistoryOpen(false)}
                 aria-label="Close history"
-                className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
             <button
               type="button"
               onClick={startNewThread}
-              className="mb-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B1628] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#162B4D]"
+              className="mb-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0B1628] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#152A4A]"
             >
-              <Plus className="h-4 w-4 text-[#C9A456]" />
+              <Plus className="h-4 w-4 text-[#E0BE74]" />
               New Question
             </button>
 
-            <div className="flex-1 space-y-1 overflow-y-auto">
+            <div className="flex-1 space-y-1.5 overflow-y-auto">
               {threads.length === 0 ? (
-                <p className="py-8 text-center text-xs text-slate-400">
-                  Your past Q&amp;As save here automatically.
+                <p className="py-10 text-center text-sm text-slate-400">
+                  Your saved Q&amp;As appear here automatically.
                 </p>
               ) : (
                 threads.map((t) => (
                   <div
                     key={t.id}
                     onClick={() => selectThread(t.id)}
-                    className={`group flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition ${
+                    className={`group flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-4 py-3 text-sm transition ${
                       activeThreadId === t.id
-                        ? "bg-[#F3F1EC] font-semibold text-[#0B1628]"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-[#0B1628]"
+                        ? "bg-[#F3F0EA] font-bold text-[#0B1628]"
+                        : "text-slate-600 hover:bg-[#FAF8F4] hover:text-[#0B1628]"
                     }`}
                   >
-                    <span className="truncate text-[13.5px]">{t.title}</span>
+                    <span className="truncate">{t.title}</span>
                     <button
                       type="button"
                       onClick={(e) => deleteThread(t.id, e)}
                       aria-label="Delete thread"
-                      className="rounded-lg p-1 text-slate-400 opacity-70 hover:bg-red-50 hover:text-red-600 hover:opacity-100"
+                      className="rounded-xl p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 ))
