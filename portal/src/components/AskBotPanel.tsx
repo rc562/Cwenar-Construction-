@@ -17,10 +17,6 @@ import {
   History,
   X,
   ChevronDown,
-  ArrowRight,
-  Compass,
-  Layers,
-  Hammer,
 } from "lucide-react";
 import { RichText } from "./RichText";
 import type {
@@ -40,49 +36,10 @@ interface AskBotPanelProps {
   onOpenJob: (jobId: string) => void;
 }
 
-const QUICK_ASK_CARDS = [
-  {
-    title: "Rough Openings",
-    subtitle: "Range hood & fridge RO on River Road",
-    query: "What is the range hood and fridge rough opening on River Road?",
-    icon: Ruler,
-    tint: "bg-blue-50 text-blue-700",
-  },
-  {
-    title: "Roof & Siding Takeoff",
-    subtitle: "Shingle squares & Hardie siding for Solebury",
-    query: "How many squares of shingles and sq ft of siding for the Solebury Cape?",
-    icon: Layers,
-    tint: "bg-[#F7F0DF] text-[#9E7B34]",
-  },
-  {
-    title: "Footings & Concrete",
-    subtitle: "Frost depth & concrete yards for Buckingham",
-    query: "What are the footing depth and concrete yards for the Buckingham pavilion?",
-    icon: Hammer,
-    tint: "bg-emerald-50 text-emerald-700",
-  },
-  {
-    title: "Instant Area + Waste",
-    subtitle: "Calculate 18'6\" × 14'4\" with 10% waste",
-    query: "Calculate 18'6\" x 14'4\" in sq ft with 10% waste for hardwood",
-    icon: Calculator,
-    tint: "bg-amber-50 text-amber-800",
-  },
-  {
-    title: "Stair Code Specs",
-    subtitle: "IRC riser, tread & headroom minimums",
-    query: "What are the IRC stair riser and tread minimums?",
-    icon: Compass,
-    tint: "bg-slate-100 text-[#0B1628]",
-  },
-  {
-    title: "All Active Jobs",
-    subtitle: "Quick summary of current builds & notes",
-    query: "Summarize all active jobs and field notes",
-    icon: FolderOpen,
-    tint: "bg-indigo-50 text-indigo-700",
-  },
+const EXAMPLE_QUESTIONS = [
+  "What is the range hood and fridge rough opening on River Road?",
+  "How many squares of shingles and sq ft of siding for the Solebury Cape?",
+  "Calculate 18'6\" x 14'4\" in sq ft with 10% waste for hardwood",
 ];
 
 type BrowserSpeechRecognition = {
@@ -98,7 +55,6 @@ type BrowserSpeechRecognition = {
 
 export function AskBotPanel({
   jobs,
-  aiEnabled,
   initialJobId,
   initialPrompt,
   onConsumeInitialPrompt,
@@ -310,7 +266,7 @@ export function AskBotPanel({
             onOpenJob(c.jobId);
           }
         }}
-        className={`inline-flex max-w-full items-center gap-2 rounded-2xl bg-[#F3F0EA] px-3.5 py-2.5 text-left text-xs font-semibold text-[#0B1628] transition ${
+        className={`inline-flex max-w-full items-center gap-2 rounded-2xl bg-[#F3F0EA] px-4 py-2.5 text-left text-xs font-bold text-[#0B1628] transition ${
           clickable ? "cursor-pointer hover:bg-[#EAE3D3]" : "cursor-default"
         }`}
       >
@@ -323,214 +279,138 @@ export function AskBotPanel({
   const hasMessages = messages.length > 0;
 
   return (
-    <div className="space-y-6">
-      {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setHistoryOpen(true)}
-            className="cw-card inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#0B1628] transition hover:bg-[#F8F6F1]"
-          >
-            <History className="h-4 w-4 text-[#9E7B34]" />
-            <span>Past Questions</span>
-            {threads.length > 0 && (
-              <span className="font-mono-num rounded-full bg-[#0B1628] px-2 py-0.5 text-xs font-bold text-white">
-                {threads.length}
-              </span>
-            )}
-          </button>
+    <div className="mx-auto max-w-3xl">
+      {loadingThread ? (
+        <div className="flex h-64 items-center justify-center gap-2 text-sm text-slate-500">
+          <Loader2 className="h-5 w-5 animate-spin text-[#C49D4E]" />
+          Loading…
+        </div>
+      ) : !hasMessages ? (
+        <div className="pt-4 sm:pt-10">
+          {/* Calm, Simple Centered Focus */}
+          <div className="text-center">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#0B1628] sm:text-4xl">
+              Ask Cwenar
+            </h1>
+            <p className="mt-2 text-base text-slate-500">
+              Ask about any job, measurement, rough opening, or uploaded file.
+            </p>
+          </div>
 
-          {hasMessages && (
+          {/* Big, Comfortable Prompt Box */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendQuestion();
+            }}
+            className="cw-card mt-7 rounded-[28px] p-3.5 transition focus-within:ring-2 focus-within:ring-[#C49D4E]"
+          >
+            <input
+              type="text"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Type or speak your question…"
+              className="w-full bg-transparent px-4 py-3.5 text-[18px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
+            />
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5 px-2 pb-1">
+              <div className="relative inline-flex min-w-0 items-center">
+                <FolderOpen className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9E7B34]" />
+                <select
+                  aria-label="Job scope"
+                  value={jobScope}
+                  onChange={(e) => setJobScope(e.target.value)}
+                  className="h-11 max-w-[230px] appearance-none truncate rounded-2xl bg-[#F3F0EA] pr-9 pl-10 text-sm font-bold text-[#0B1628] transition hover:bg-[#EAE3D3] focus:outline-none sm:max-w-[300px]"
+                >
+                  <option value="">All Jobs</option>
+                  {jobs.map((j) => (
+                    <option key={j.id} value={j.id}>
+                      {j.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-slate-500" />
+              </div>
+
+              <div className="flex items-center gap-2">
+                {threads.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setHistoryOpen(true)}
+                    className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-[#F3F0EA] px-4 text-sm font-bold text-[#0B1628] transition hover:bg-[#EAE3D3]"
+                  >
+                    <History className="h-4 w-4 text-[#9E7B34]" />
+                    <span className="hidden sm:inline">Past</span>
+                  </button>
+                )}
+                {speechSupported && (
+                  <button
+                    type="button"
+                    onClick={toggleVoice}
+                    title={listening ? "Stop voice input" : "Speak question"}
+                    className={`flex h-11 w-11 items-center justify-center rounded-2xl transition ${
+                      listening
+                        ? "bg-red-500 text-white"
+                        : "bg-[#F3F0EA] text-[#0B1628] hover:bg-[#EAE3D3]"
+                    }`}
+                  >
+                    {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  disabled={sending || !question.trim()}
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0B1628] px-6 text-[15px] font-bold text-white shadow-md transition hover:bg-[#152A4A] disabled:opacity-35"
+                >
+                  <span>Ask</span>
+                  <ArrowUp className="h-4 w-4 text-[#E0BE74]" />
+                </button>
+              </div>
+            </div>
+          </form>
+
+          {error && (
+            <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+              {error}
+            </p>
+          )}
+
+          {/* Just 3 Big, Clean Example Questions */}
+          <div className="mt-6 space-y-2.5">
+            {EXAMPLE_QUESTIONS.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => sendQuestion(q)}
+                className="cw-card cw-card-hover flex w-full items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left text-[15px] font-semibold text-[#0B1628]"
+              >
+                <span>{q}</span>
+                <ArrowUp className="h-4 w-4 shrink-0 rotate-45 text-[#9E7B34]" />
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div>
+          {/* Clean Top Bar for Active Chat */}
+          <div className="mb-5 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={startNewThread}
-              className="cw-card inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#0B1628] transition hover:bg-[#F8F6F1]"
+              className="cw-card inline-flex h-11 items-center gap-2 rounded-2xl px-4 text-sm font-bold text-[#0B1628] hover:bg-[#FAF8F4]"
             >
               <Plus className="h-4 w-4 text-[#9E7B34]" />
               New Question
             </button>
-          )}
-        </div>
-
-        <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-600 shadow-xs">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          {aiEnabled ? "GPT AI Assistant Ready" : "Live Field Search Ready"}
-        </span>
-      </div>
-
-      {loadingThread ? (
-        <div className="flex h-64 items-center justify-center gap-2 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-[#C49D4E]" />
-          Loading conversation…
-        </div>
-      ) : !hasMessages ? (
-        <div className="space-y-6">
-          {/* Commanding Prompt Composer Card */}
-          <div className="cw-card rounded-[28px] p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-[#0B1628] sm:text-3xl">
-                  Ask Cwenar anything on the job
-                </h1>
-                <p className="mt-1 text-sm text-slate-500">
-                  Pull measurements, check rough openings, search plans &amp; specs, or run field math in seconds.
-                </p>
-              </div>
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                sendQuestion();
-              }}
-              className="mt-5 rounded-3xl bg-[#F3F0EA] p-2.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#C49D4E]"
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(true)}
+              className="cw-card inline-flex h-11 items-center gap-2 rounded-2xl px-4 text-sm font-bold text-[#0B1628] hover:bg-[#FAF8F4]"
             >
-              <input
-                type="text"
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Type or speak a question — e.g. 'What's the kitchen island size on River Road?'"
-                className="w-full bg-transparent px-4 py-3 text-[17px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
-              />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5 px-2 pb-1">
-                <div className="relative inline-flex min-w-0 items-center">
-                  <FolderOpen className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9E7B34]" />
-                  <select
-                    aria-label="Search scope"
-                    value={jobScope}
-                    onChange={(e) => setJobScope(e.target.value)}
-                    className="h-11 max-w-[230px] appearance-none truncate rounded-2xl bg-white pr-9 pl-10 text-sm font-semibold text-[#0B1628] shadow-xs transition hover:bg-[#FAF8F4] focus:outline-none sm:max-w-[300px]"
-                  >
-                    <option value="">All Jobs &amp; Files</option>
-                    {jobs.map((j) => (
-                      <option key={j.id} value={j.id}>
-                        {j.name}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-slate-400" />
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {speechSupported && (
-                    <button
-                      type="button"
-                      onClick={toggleVoice}
-                      title={listening ? "Stop voice input" : "Speak question"}
-                      className={`flex h-11 w-11 items-center justify-center rounded-2xl shadow-xs transition ${
-                        listening
-                          ? "bg-red-500 text-white"
-                          : "bg-white text-[#0B1628] hover:bg-[#FAF8F4]"
-                      }`}
-                    >
-                      {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-                    </button>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={sending || !question.trim()}
-                    className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0B1628] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[#152A4A] disabled:opacity-35"
-                  >
-                    <span>Ask</span>
-                    <ArrowUp className="h-4 w-4 text-[#E0BE74]" />
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            {error && (
-              <p className="mt-3 rounded-2xl bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
-                {error}
-              </p>
-            )}
+              <History className="h-4 w-4 text-[#9E7B34]" />
+              Past ({threads.length})
+            </button>
           </div>
 
-          {/* Big, Tappable Quick-Ask Action Cards */}
-          <div>
-            <h2 className="mb-3 px-1 text-sm font-bold tracking-wide text-slate-500 uppercase">
-              Quick Prompts
-            </h2>
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              {QUICK_ASK_CARDS.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <button
-                    key={card.title}
-                    type="button"
-                    onClick={() => sendQuestion(card.query)}
-                    className="cw-card cw-card-hover group flex items-start gap-4 rounded-[24px] p-5 text-left"
-                  >
-                    <span
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${card.tint}`}
-                    >
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[15.5px] font-bold text-[#0B1628] group-hover:text-[#9E7B34]">
-                          {card.title}
-                        </span>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#9E7B34]" />
-                      </div>
-                      <p className="mt-1 text-sm leading-snug text-slate-500">
-                        {card.subtitle}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Active Jobs Quick-Jump Strip */}
-          {jobs.length > 0 && (
-            <div>
-              <h2 className="mb-3 px-1 text-sm font-bold tracking-wide text-slate-500 uppercase">
-                Jump Into a Job
-              </h2>
-              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                {jobs.slice(0, 3).map((job) => (
-                  <button
-                    key={job.id}
-                    type="button"
-                    onClick={() => onOpenJob(job.id)}
-                    className="cw-card cw-card-hover group flex flex-col justify-between rounded-[24px] p-5 text-left"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F0EA] px-3 py-1 text-xs font-bold text-[#0B1628] capitalize">
-                          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                          {job.status.replace("_", " ")}
-                        </span>
-                        <ArrowRight className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#0B1628]" />
-                      </div>
-                      <h3 className="mt-3 text-base font-bold text-[#0B1628]">
-                        {job.name}
-                      </h3>
-                      {job.address && (
-                        <p className="mt-1 truncate text-xs text-slate-500">
-                          {job.address}
-                        </p>
-                      )}
-                    </div>
-                    <div className="mt-4 flex items-center gap-2">
-                      <span className="rounded-xl bg-[#F3F0EA] px-3 py-1.5 text-xs font-bold text-[#0B1628]">
-                        {job.file_count ?? 0} {(job.file_count ?? 0) === 1 ? "file" : "files"}
-                      </span>
-                      <span className="rounded-xl bg-[#F7F0DF] px-3 py-1.5 text-xs font-bold text-[#8A6826]">
-                        {job.measurement_count ?? 0}{" "}
-                        {(job.measurement_count ?? 0) === 1 ? "spec" : "specs"}
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="mx-auto max-w-4xl">
           <div className="space-y-5 pb-6">
             {messages.map((msg) => (
               <div
@@ -550,7 +430,7 @@ export function AskBotPanel({
                         <Sparkles className="h-4 w-4" />
                       </span>
                       <span className="text-sm font-bold text-[#0B1628]">
-                        Cwenar Assistant
+                        Cwenar Bot
                       </span>
                     </div>
 
@@ -571,13 +451,13 @@ export function AskBotPanel({
             {sending && (
               <div className="cw-card inline-flex items-center gap-2.5 rounded-2xl px-5 py-3.5 text-sm font-semibold text-[#0B1628]">
                 <Loader2 className="h-4 w-4 animate-spin text-[#C49D4E]" />
-                Searching jobs &amp; files…
+                Looking that up…
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          {/* Sticky Bottom Follow-Up Bar */}
+          {/* Sticky Bottom Follow-Up */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -609,8 +489,8 @@ export function AskBotPanel({
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask a follow-up question…"
-                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[16px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
+                placeholder="Ask a follow-up…"
+                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[17px] font-medium text-[#0B1628] placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="submit"
@@ -625,7 +505,7 @@ export function AskBotPanel({
         </div>
       )}
 
-      {/* Slide-Over History Drawer */}
+      {/* Slide-Over Past Chats Drawer */}
       {historyOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-start bg-[#0B1628]/45 backdrop-blur-xs"
@@ -659,7 +539,7 @@ export function AskBotPanel({
             <div className="flex-1 space-y-1.5 overflow-y-auto">
               {threads.length === 0 ? (
                 <p className="py-10 text-center text-sm text-slate-400">
-                  Your saved Q&amp;As appear here automatically.
+                  Your saved questions appear here.
                 </p>
               ) : (
                 threads.map((t) => (

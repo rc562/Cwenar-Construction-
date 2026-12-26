@@ -188,7 +188,7 @@ export function CwenarHubClient() {
         />
         <div className="mt-5 flex items-center gap-2 text-sm font-medium text-white/75">
           <Loader2 className="h-4 w-4 animate-spin text-[#C49D4E]" />
-          Opening Field Hub…
+          Opening…
         </div>
       </div>
     );
@@ -212,7 +212,7 @@ export function CwenarHubClient() {
               Cwenar Field Hub
             </h1>
             <p className="mt-1.5 text-sm text-slate-500">
-              Enter your team passcode to access jobs, files &amp; Ask Cwenar.
+              Enter your passcode to open jobs, files &amp; Ask Cwenar.
             </p>
           </div>
 
@@ -280,7 +280,7 @@ export function CwenarHubClient() {
               ) : (
                 <Lock className="h-4 w-4 text-[#C49D4E]" />
               )}
-              {loggingIn ? "Unlocking…" : "Unlock Field Hub"}
+              {loggingIn ? "Unlocking…" : "Unlock"}
             </button>
           </form>
 
@@ -296,81 +296,46 @@ export function CwenarHubClient() {
   const navItems: Array<{
     id: TabId;
     label: string;
-    shortLabel: string;
     icon: React.ReactNode;
     count?: number;
   }> = [
-    {
-      id: "bot",
-      label: "Ask Cwenar",
-      shortLabel: "Ask",
-      icon: <Sparkles className="h-5 w-5" />,
-    },
+    { id: "bot", label: "Ask", icon: <Sparkles className="h-4 w-4" /> },
     {
       id: "files",
-      label: "Native Files",
-      shortLabel: "Files",
-      icon: <FileText className="h-5 w-5" />,
+      label: "Files",
+      icon: <FileText className="h-4 w-4" />,
       count: overview?.stats.files,
     },
     {
       id: "jobs",
-      label: "Job Folders",
-      shortLabel: "Jobs",
-      icon: <FolderOpen className="h-5 w-5" />,
+      label: "Jobs",
+      icon: <FolderOpen className="h-4 w-4" />,
       count: overview?.stats.jobs,
     },
-    {
-      id: "calculators",
-      label: "Field Tools",
-      shortLabel: "Tools",
-      icon: <Calculator className="h-5 w-5" />,
-    },
+    { id: "calculators", label: "Tools", icon: <Calculator className="h-4 w-4" /> },
   ];
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F3F0EA] pb-24 sm:pb-6">
-      {/* Bold, Seamless Floating Command Header — Zero Divider Lines */}
-      <div className="mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6 sm:pt-5">
-        <header className="cw-hero-surface rounded-[26px] px-5 py-4 text-white shadow-[0_14px_40px_rgba(11,22,40,0.18)] sm:px-7 sm:py-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Large, Proud Cwenar Construction Logo */}
-            <button
-              type="button"
-              onClick={() => setActiveTab("bot")}
-              className="flex items-center gap-4 text-left transition hover:opacity-95"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/cwenar-logo.png"
-                alt="Cwenar Construction, General Contractor"
-                className="h-12 w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)] sm:h-15"
-              />
-              <div className="hidden md:block">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#F0D69A]">
-                  Field &amp; File Hub
-                </span>
-                <p className="mt-1 text-xs font-medium text-white/65">
-                  New Hope &amp; Bucks County, PA
-                </p>
-              </div>
-            </button>
+      {/* One Clean, Simple Navy Header Bar — Big Logo, Big Tabs, Zero Lines */}
+      <header className="cw-hero-surface sticky top-0 z-30 text-white shadow-[0_8px_30px_rgba(11,22,40,0.16)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 sm:py-4">
+          {/* Big Proud Cwenar Logo */}
+          <button
+            type="button"
+            onClick={() => setActiveTab("bot")}
+            className="flex shrink-0 items-center transition hover:opacity-95"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/cwenar-logo.png"
+              alt="Cwenar Construction, General Contractor"
+              className="h-12 w-auto drop-shadow-[0_3px_10px_rgba(0,0,0,0.3)] sm:h-14"
+            />
+          </button>
 
-            {/* Primary Upload Button */}
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => handleOpenUpload(selectedJobId)}
-                className="inline-flex h-12 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AE5E] to-[#B8903D] px-5 text-sm font-bold text-[#091324] shadow-lg shadow-[#C49D4E]/25 transition hover:brightness-105 active:scale-[0.98]"
-              >
-                <Upload className="h-4 w-4 stroke-[2.5]" />
-                <span>Upload File</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Large, Tactile Desktop Navigation Tiles */}
-          <nav className="mt-5 hidden grid-cols-4 gap-2.5 sm:grid">
+          {/* Clean, Big Single-Row Navigation */}
+          <nav className="hidden items-center gap-1.5 rounded-2xl bg-white/[0.08] p-1.5 sm:flex">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -378,32 +343,20 @@ export function CwenarHubClient() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition ${
+                  className={`inline-flex h-11 items-center gap-2 rounded-xl px-5 text-[15px] font-bold transition ${
                     active
-                      ? "bg-white text-[#0B1628] shadow-lg"
-                      : "bg-white/[0.07] text-white/85 hover:bg-white/[0.13] hover:text-white"
+                      ? "bg-white text-[#0B1628] shadow-sm"
+                      : "text-white/80 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                        active
-                          ? "bg-[#F7F0DF] text-[#9E7B34]"
-                          : "bg-white/10 text-[#E0BE74]"
-                      }`}
-                    >
-                      {item.icon}
-                    </span>
-                    <span className="text-[15px] font-bold tracking-tight">
-                      {item.label}
-                    </span>
+                  <span className={active ? "text-[#9E7B34]" : "text-[#E0BE74]"}>
+                    {item.icon}
                   </span>
+                  <span>{item.label}</span>
                   {item.count !== undefined && (
                     <span
-                      className={`font-mono-num rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                        active
-                          ? "bg-[#0B1628] text-white"
-                          : "bg-white/12 text-white/90"
+                      className={`font-mono-num text-xs font-bold ${
+                        active ? "text-slate-400" : "text-white/55"
                       }`}
                     >
                       {item.count}
@@ -413,11 +366,21 @@ export function CwenarHubClient() {
               );
             })}
           </nav>
-        </header>
-      </div>
+
+          {/* Single Primary Action */}
+          <button
+            type="button"
+            onClick={() => handleOpenUpload(selectedJobId)}
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AE5E] to-[#B8903D] px-5 text-sm font-bold text-[#091324] shadow-md transition hover:brightness-105"
+          >
+            <Upload className="h-4 w-4 stroke-[2.5]" />
+            <span>Upload</span>
+          </button>
+        </div>
+      </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-6 sm:py-7">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === "bot" && (
           <AskBotPanel
             jobs={jobs}
@@ -461,19 +424,16 @@ export function CwenarHubClient() {
         )}
       </main>
 
-      {/* Line-Free Subtle Footer */}
-      <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 sm:px-6">
+      {/* Clean Minimal Footer */}
+      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 sm:px-6">
         <span className="font-semibold text-slate-600">
-          Cwenar Construction · New Hope, PA ·{" "}
-          <a href="tel:+12155006311" className="text-[#0B1628] hover:underline">
-            (215) 500-6311
-          </a>
+          Cwenar Construction · New Hope, PA
         </span>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setInstallHelpOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1628] shadow-xs transition hover:bg-[#F8F6F1]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1628] shadow-xs transition hover:bg-[#FAF8F4]"
           >
             <Smartphone className="h-3.5 w-3.5 text-[#B8903D]" />
             Save to Phone
@@ -502,8 +462,8 @@ export function CwenarHubClient() {
         </div>
       </footer>
 
-      {/* Bold, Easy-to-Tap Mobile Bottom Dock — Floating with Shadow, Zero Hard Line */}
-      <nav className="fixed right-3 bottom-3 left-3 z-30 rounded-[24px] bg-[#0B1628]/95 p-1.5 shadow-[0_12px_36px_rgba(11,22,40,0.32)] backdrop-blur-xl sm:hidden">
+      {/* Floating Mobile Bottom Dock */}
+      <nav className="fixed right-3 bottom-3 left-3 z-30 rounded-[22px] bg-[#0B1628]/95 p-1.5 shadow-[0_12px_36px_rgba(11,22,40,0.32)] backdrop-blur-xl sm:hidden">
         <div className="grid grid-cols-4 gap-1">
           {navItems.map((item) => {
             const active = activeTab === item.id;
@@ -512,23 +472,23 @@ export function CwenarHubClient() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 rounded-[18px] py-2.5 text-xs font-bold transition ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-[16px] py-2.5 text-xs font-bold transition ${
                   active
                     ? "bg-white text-[#0B1628] shadow-sm"
-                    : "text-white/70 hover:text-white"
+                    : "text-white/75 hover:text-white"
                 }`}
               >
                 <span className={active ? "text-[#9E7B34]" : "text-[#E0BE74]"}>
                   {item.icon}
                 </span>
-                <span>{item.shortLabel}</span>
+                <span>{item.label}</span>
               </button>
             );
           })}
         </div>
       </nav>
 
-      {/* Save to Phone Quick Guide Modal */}
+      {/* Save to Phone Modal */}
       {installHelpOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/50 p-4 backdrop-blur-xs"
@@ -560,7 +520,7 @@ export function CwenarHubClient() {
               <div className="rounded-2xl bg-[#F3F0EA] p-4">
                 <p className="text-sm font-bold text-[#0B1628]">iPhone (Safari)</p>
                 <p className="mt-1 text-xs leading-relaxed">
-                  Tap the <strong>Share</strong> icon at the bottom of Safari, scroll down, and tap{" "}
+                  Tap the <strong>Share</strong> icon at the bottom of Safari, then tap{" "}
                   <strong>Add to Home Screen</strong>.
                 </p>
               </div>
@@ -568,7 +528,7 @@ export function CwenarHubClient() {
                 <p className="text-sm font-bold text-[#0B1628]">Android (Chrome)</p>
                 <p className="mt-1 text-xs leading-relaxed">
                   Tap the <strong>⋮ menu</strong> in the top right and choose{" "}
-                  <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+                  <strong>Add to Home screen</strong>.
                 </p>
               </div>
             </div>
@@ -576,7 +536,6 @@ export function CwenarHubClient() {
         </div>
       )}
 
-      {/* Modals */}
       <UploadModal
         open={uploadOpen}
         jobs={jobs}
